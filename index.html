@@ -2457,6 +2457,19 @@ dialog::backdrop {
 .project-card:active, .mini-project:active, .metric-item:active { border-radius: 52px 20px 52px 20px; }
 @media (prefers-contrast: more) { .sky-tint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .reveal-wait { border-radius: var(--radius-card); } #shapeSky { display: none; } }
+/* Trang đầu bài báo và phần tóm tắt */
+.group-item.has-page { grid-template-columns: 148px minmax(0, 1fr); gap: 22px; align-items: start; }
+.paper-body { display: grid; gap: 10px; }
+.paper-page { aspect-ratio: 1317 / 1924; border-radius: 12px; background: #FFFFFF; border: 1px solid var(--glass-outline); box-shadow: 0 8px 22px rgba(3, 7, 18, 0.22); transition: border-radius .8s var(--spring-bounce), transform .5s var(--spring); }
+.paper-page img { object-position: top; }
+@media (hover: hover) { .paper-page:hover { border-radius: 34px 10px 34px 10px; transform: translateY(-3px) rotate(-1deg); } }
+.paper-abs summary { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .875rem; font-weight: 600; cursor: pointer; list-style: none; }
+.paper-abs summary::-webkit-details-marker { display: none; }
+.paper-abs summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .45s var(--spring-bounce); }
+.paper-abs[open] summary::after { transform: translateY(1px) rotate(225deg); }
+.paper-abs p { margin-top: 12px; font-size: .9375rem; line-height: 1.62; color: var(--muted); max-width: 74ch; }
+.paper-abs[open] p { animation: nowIn .5s var(--spring-smooth); }
+@media (max-width: 560px) { .group-item.has-page { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; } .paper-abs p { margin-left: -106px; } }
 </style>
 </head>
 <body>
@@ -2813,7 +2826,7 @@ dialog::backdrop {
         <article class="card project-card">
           <div class="project-visual">
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh giao diện VaccineNLP" data-cap-vi="Giao diện VaccineNLP" data-cap-en="VaccineNLP interface">
-              <img src="images/sp-vaccine.jpg" width="818" height="552" loading="lazy" alt="Giao diện VaccineNLP">
+              <img src="images/sp-vaccine-chinh-thuc.jpg" width="1541" height="963" loading="lazy" alt="Giao diện VaccineNLP">
             </button>
           </div>
           <div class="project-body">
@@ -3118,7 +3131,11 @@ dialog::backdrop {
 
       <h3 class="sub-heading first"><span lang="vi">Hội nghị quốc tế</span><span lang="en">International conferences</span></h3>
       <div class="card group-card">
-        <article class="group-item">
+        <article class="group-item has-page">
+          <button class="zoom-btn paper-page" type="button" aria-label="Xem trang đầu bài báo ICTA 2026" data-cap-vi="Trang đầu bài báo ICTA 2026 (bản thảo của tác giả)" data-cap-en="First page of the ICTA 2026 paper (author manuscript)">
+            <img src="images/papers/icta-2026.jpg" width="1317" height="1924" loading="lazy" alt="Trang đầu bài báo ICTA 2026">
+          </button>
+          <div class="paper-body">
           <div class="pub-top">
             <span class="badge badge-accent"><span lang="vi">Tác giả đầu</span><span lang="en">First author</span></span>
             <span class="badge badge-neutral">ICTA 2026</span>
@@ -3130,9 +3147,18 @@ dialog::backdrop {
             <span lang="vi">Lecture Notes in Networks and Systems. Hội nghị quốc tế ICTA lần thứ 5, Đại học Hải Phòng, 27 đến 28/11/2026.</span>
             <span lang="en">Lecture Notes in Networks and Systems. 5th ICTA International Conference, Hai Phong University, 27 to 28 November 2026.</span>
           </p>
+          <details class="paper-abs">
+            <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
+            <p lang="en-x">Frame-level scores can overstate rehabilitation-video performance when adjacent frames from the same person enter training and test sets. We evaluated a traceable MediaPipe-based pipeline on 45,446 frames from eight videos of the four participants, out of eight enrolled outpatients, with a complete record set. Five classifiers were compared across five seeds under stratified 80/20 frame splits and leave-one-participant-out (LOPO) evaluation. XGBoost reached 0.964 ± 0.002 macro-F1 on the frame holdout but 0.652 ± 0.004 under LOPO, against 0.657 ± 0.007 for Histogram Gradient Boosting; their overlapping variation supports no superiority claim. With the participant as the unit of analysis, XGBoost macro-F1 averaged 0.635 across the four held-out participants (between-participant SD 0.066; range 0.538–0.681), an interval far too wide to separate models. Full-pipeline coverage was 99.7% for Codman and 87.6% for stick-assisted exercise, with 4,221 stick-assisted frames retained as UNKNOWN. Because targets were generated from pose-derived angular rules and related pose variables were model inputs, these experiments measure rule-label reproduction rather than independent clinical validity. The system supports professional review and data-quality triage; clinical effectiveness and usability were not evaluated.</p>
+          </details>
+          </div>
         </article>
 
-        <article class="group-item">
+        <article class="group-item has-page">
+          <button class="zoom-btn paper-page" type="button" aria-label="Xem trang đầu bài báo EAI FISAT 2026" data-cap-vi="Trang đầu bài báo EAI FISAT 2026 (bản thảo của tác giả)" data-cap-en="First page of the EAI FISAT 2026 paper (author manuscript)">
+            <img src="images/papers/fisat-risk-aware.jpg" width="1317" height="1924" loading="lazy" alt="Trang đầu bài báo EAI FISAT 2026">
+          </button>
+          <div class="paper-body">
           <div class="pub-top">
             <span class="badge badge-accent"><span lang="vi">Tác giả đầu</span><span lang="en">First author</span></span>
             <span class="badge badge-neutral">EAI FISAT 2026</span>
@@ -3143,9 +3169,18 @@ dialog::backdrop {
             <span lang="vi">Trong chương trình hội nghị, tháng 11/2026.</span>
             <span lang="en">Listed in the conference programme, November 2026.</span>
           </p>
+          <details class="paper-abs">
+            <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
+            <p lang="en-x">Rehabilitation-video systems require a policy for withholding unreliable predictions. We evaluated confidence thresholds and learned error routers using eight recordings from four participants, with protocol-label disagreement as the endpoint. Historical participant-held-out predictions comprised 41,186 complete frames. Logistic routing retained 551 errors among 9,179 accepted frames (6.00% risk; 22.29% coverage), but accepted no BN03 frames and only eight BN01 frames. The conditional participant-bootstrap 95% interval was 0.10–37.50%, and paired comparisons did not establish superiority. A provenance audit identified changed frame exports and indirect dependence in the original inner calibration. These historical estimates are therefore distinguished from a fully nested refit on the saved 38,765-frame snapshot, which yielded 37.04% logistic risk at 10.90% coverage. Feature and weighting checks further exposed unstable operating points. Three retrospective dispositions— recapture, expert review, and automatic summary—remain traceable to source evidence. The study demonstrates why pooled risk must be accompanied by participant-level coverage, clustered uncertainty, and versioned evaluation; it does not establish clinical safety or completed clinician adjudication.</p>
+          </details>
+          </div>
         </article>
 
-        <article class="group-item">
+        <article class="group-item has-page">
+          <button class="zoom-btn paper-page" type="button" aria-label="Xem trang đầu bài báo VaccineNLP, EAI FISAT 2026" data-cap-vi="Trang đầu bài báo VaccineNLP, EAI FISAT 2026 (bản thảo của tác giả)" data-cap-en="First page of the VaccineNLP, EAI FISAT 2026 paper (author manuscript)">
+            <img src="images/papers/fisat-vaccinenlp.jpg" width="1317" height="1924" loading="lazy" alt="Trang đầu bài báo VaccineNLP, EAI FISAT 2026">
+          </button>
+          <div class="paper-body">
           <div class="pub-top">
             <span class="badge badge-neutral"><span lang="vi">Đồng tác giả</span><span lang="en">Co-author</span></span>
             <span class="badge badge-neutral">EAI FISAT 2026</span>
@@ -3156,6 +3191,11 @@ dialog::backdrop {
             <span lang="vi">Trong chương trình hội nghị, tháng 11/2026.</span>
             <span lang="en">Listed in the conference programme, November 2026.</span>
           </p>
+          <details class="paper-abs">
+            <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
+            <p lang="en-x">Vaccine misinformation has become a public-health informatics challenge in Vietnamese digital environments, where social-media posts, comments, and informal vaccine narratives shape vaccine confidence. This paper presents VaccineNLP, an explainable human-in-the-loop (HITL) multi-task NLP framework for Vietnamese vaccine misinformation surveillance. We collected 1,856 Vietnamese vaccine-related texts from online news, Facebook, YouTube, Reddit, and public forums (2020-2026), applied an eight-step Vietnamese preprocessing pipeline, and annotated three axes: misinformation, stance, and sentiment. On a 186-sample expert-validated Gold Test Set, PhoBERT-v2 achieved the highest average Macro F1 (0.6967), XLM-RoBERTa the best misinformation Macro F1 (0.7038), and a QLoRA-tuned Gemma-4 4B the best sentiment Macro F1 (0.7700). Temperature Scaling reduced Expected Calibration Error by 44-56% across the three axes. However, agreement between the LLM annotator and expert labels was very low for misinformation (Cohen’s κ = 0.0525), indicating that LLMs should support, not replace, expert medical fact-checking. Statistical tests further showed that anti-vaccine stance and negative sentiment were strongly associated with misinformation risk. The results support a cautious trustworthy-AI design for Vietnamese infodemic monitoring.</p>
+          </details>
+          </div>
         </article>
       </div>
 
@@ -3904,7 +3944,7 @@ dialog::backdrop {
 </template>
 
 <template id="d2">
-  <div class="sheet-media"><img src="images/sp-vaccine.jpg" width="818" height="552" alt="Giao diện VaccineNLP"></div>
+  <div class="sheet-media"><img src="images/sp-vaccine-chinh-thuc.jpg" width="1541" height="963" alt="Giao diện VaccineNLP"></div>
   <h3 id="sh"><span lang="vi">VaccineNLP: phát hiện thông tin sai lệch về vaccine</span><span lang="en">VaccineNLP: detecting vaccine misinformation</span></h3>
   <p><span lang="vi">Đồ án tốt nghiệp cùng Kim Mạnh Hưng, hướng dẫn: TS. Trần Lâm Quân. PhoBERT phân loại ba trục: thông tin sai lệch, quan điểm và cảm xúc; Gemma giải thích kết quả.</span><span lang="en">Graduation thesis with Kim Manh Hung, advised by Dr. Tran Lam Quan. PhoBERT classifies misinformation, stance and sentiment; Gemma explains the results.</span></p>
   <div class="tag-list"><span class="tag">2026</span><span class="tag">NLP</span><span class="tag">Explainable AI</span></div>
