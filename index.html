@@ -2536,6 +2536,20 @@ dialog::backdrop {
 .sky-tint { opacity: .42; }
 .wall-scrim, :root[data-theme="dark"] .wall-scrim { background: none; }
 #starSky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Mục mô hình AI */
+.model-card { cursor: default; }
+.model-list { display: grid; gap: 8px; margin-top: 4px; }
+.model-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 18px; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; border-radius: 18px; background: var(--seg-track); border: 1px solid var(--glass-outline); color: var(--ink); text-decoration: none; transition: border-radius .7s var(--spring-bounce), background-color .25s ease; }
+.model-row b { font-weight: 700; white-space: nowrap; }
+.model-row span { color: var(--muted); font-size: .9062rem; line-height: 1.35; }
+.model-row em { font-style: normal; font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.model-row em span { color: inherit; font-size: inherit; }
+.model-row svg { grid-column: 4; width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--spring-bounce); }
+.model-row:hover { color: var(--ink); background: var(--accent-soft); border-radius: 26px 10px 26px 10px; }
+.model-row:hover svg { transform: translate(3px, -3px); }
+.model-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px 32px; align-items: center; padding: 24px 26px; }
+.model-wide p { margin-top: 8px; color: var(--muted); font-size: .94rem; }
+@media (max-width: 860px) { .model-wide { grid-template-columns: minmax(0, 1fr); padding: 20px; } }
 </style>
 </head>
 <body>
@@ -2562,6 +2576,7 @@ dialog::backdrop {
       <span class="nav-blob" id="navBlob" aria-hidden="true"></span>
       <a href="#gioi-thieu"><span lang="vi">Giới thiệu</span><span lang="en">About</span></a>
       <a href="#cong-trinh"><span lang="vi">Dự án</span><span lang="en">Projects</span></a>
+      <a href="#mo-hinh"><span lang="vi">Mô hình</span><span lang="en">Models</span></a>
       <a href="#bai-bao"><span lang="vi">Công bố</span><span lang="en">Publications</span></a>
       <a href="#kinh-nghiem"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></a>
       <a href="#giai-thuong"><span lang="vi">Giải thưởng</span><span lang="en">Awards</span></a>
@@ -2619,6 +2634,7 @@ dialog::backdrop {
   <nav id="mobileDrawer" class="mobile-drawer" inert aria-label="Điều hướng di động" data-vi="Điều hướng di động" data-en="Mobile navigation">
     <a href="#gioi-thieu"><span lang="vi">Giới thiệu</span><span lang="en">About</span></a>
     <a href="#cong-trinh"><span lang="vi">Dự án</span><span lang="en">Projects</span></a>
+    <a href="#mo-hinh"><span lang="vi">Mô hình</span><span lang="en">Models</span></a>
     <a href="#bai-bao"><span lang="vi">Công bố</span><span lang="en">Publications</span></a>
     <a href="#kinh-nghiem"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></a>
     <a href="#giai-thuong"><span lang="vi">Giải thưởng</span><span lang="en">Awards</span></a>
@@ -2725,7 +2741,7 @@ dialog::backdrop {
           <span class="metric-label"><span lang="vi">Bài báo hội nghị quốc tế</span><span lang="en">International conference papers</span></span>
         </a>
 
-        <a class="metric-item" href="https://huggingface.co/quynhphuong1209" target="_blank" rel="noopener noreferrer">
+        <a class="metric-item" href="#mo-hinh">
           <div class="metric-top">
             <b class="metric-num" data-count="8">8</b>
             <span class="squircle sq-teal" aria-hidden="true">
@@ -2843,86 +2859,6 @@ dialog::backdrop {
                 </a>
               </div>
               <button class="btn btn-secondary btn-sm sheet-trigger" type="button" data-i="20">
-                <span lang="vi">Chi tiết</span><span lang="en">Details</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-visual">
-            <button class="zoom-btn" type="button" aria-label="Phóng to ảnh giao diện RehabMotion Playground" data-cap-vi="Giao diện RehabMotion Playground" data-cap-en="RehabMotion Playground interface">
-              <img src="images/sp-motion.jpg" width="1280" height="800" loading="lazy" alt="Giao diện RehabMotion Playground">
-            </button>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="badge badge-accent"><span lang="vi">Mô hình AI</span><span lang="en">AI model</span></span>
-              <span>2026</span>
-            </div>
-            <h3>
-              <span lang="vi">RehabMotion Lite 2D và Fusion 3D</span>
-              <span lang="en">RehabMotion Lite 2D and Fusion 3D</span>
-            </h3>
-            <p><span lang="vi">Hai mô hình phân tích động tác vai từ video điện thoại: Lite 2D chạy trên CPU, Fusion 3D dùng thêm dữ liệu 3D.</span><span lang="en">Two models that analyse shoulder motion from phone video: Lite 2D runs on CPU, Fusion 3D adds 3D data.</span></p>
-            <div class="tag-list">
-              <span class="tag">Pose Estimation</span>
-              <span class="tag">PyTorch</span>
-            </div>
-            <div class="project-footer">
-              <div class="project-links">
-                <a class="link-ext" href="https://huggingface.co/spaces/quynhphuong1209/RehabMotion-Playground" target="_blank" rel="noopener noreferrer">
-                  <span lang="vi">Dùng thử</span><span lang="en">Live demo</span>
-                </a>
-                <a class="link-ext" href="https://huggingface.co/quynhphuong1209/RehabMotion-Lite-2D" target="_blank" rel="noopener noreferrer">Lite 2D</a>
-                <a class="link-ext" href="https://huggingface.co/quynhphuong1209/RehabMotion-Fusion-3D" target="_blank" rel="noopener noreferrer">Fusion 3D</a>
-              </div>
-              <button class="btn btn-secondary btn-sm sheet-trigger" type="button" data-i="0">
-                <span lang="vi">Chi tiết</span><span lang="en">Details</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-visual">
-            <div class="spec-visual" aria-label="Thông số các phiên bản Rehab-Qwen3.5 GGUF" data-vi="Thông số các phiên bản Rehab-Qwen3.5 GGUF" data-en="Rehab-Qwen3.5 GGUF model sizes">
-              <div class="spec-top">
-                <span class="spec-label">GGUF Local LLM</span>
-                <span class="spec-sub">Rehab AI Monitor</span>
-              </div>
-              <div class="spec-main">
-                <div class="spec-title">Rehab-Qwen3.5</div>
-                <div class="spec-tiers">
-                  <span class="spec-tier">2B</span>
-                  <span class="spec-tier">4B</span>
-                  <span class="spec-tier">9B</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="badge badge-accent"><span lang="vi">Mô hình AI</span><span lang="en">AI model</span></span>
-              <span>2026</span>
-            </div>
-            <h3>
-              <span lang="vi">Rehab-Qwen3.5: trợ lý hỏi đáp phục hồi chức năng</span>
-              <span lang="en">Rehab-Qwen3.5: a rehabilitation assistant</span>
-            </h3>
-            <p><span lang="vi">Trợ lý hỏi đáp tinh chỉnh cho Rehab AI Monitor, ba cỡ, chạy ngay trên máy.</span><span lang="en">A fine-tuned assistant for Rehab AI Monitor, in three sizes, running locally.</span></p>
-            <div class="tag-list">
-              <span class="tag">LLM</span>
-              <span class="tag">Fine-tuning</span>
-              <span class="tag">GGUF</span>
-            </div>
-            <div class="project-footer">
-              <div class="project-links">
-                <a class="link-ext" href="https://huggingface.co/quynhphuong1209/Rehab-Qwen3.5-2B-GGUF" target="_blank" rel="noopener noreferrer">2B</a>
-                <a class="link-ext" href="https://huggingface.co/quynhphuong1209/Rehab-Qwen3.5-4B-GGUF" target="_blank" rel="noopener noreferrer">4B</a>
-                <a class="link-ext" href="https://huggingface.co/quynhphuong1209/Rehab-Qwen3.5-9B-GGUF" target="_blank" rel="noopener noreferrer">9B</a>
-              </div>
-              <button class="btn btn-secondary btn-sm sheet-trigger" type="button" data-i="1">
                 <span lang="vi">Chi tiết</span><span lang="en">Details</span>
               </button>
             </div>
@@ -3138,6 +3074,104 @@ dialog::backdrop {
       <div class="more-row"><button class="btn btn-secondary" id="toggleProjects" type="button" aria-expanded="false" aria-controls="moreProjects"><span class="p-more"><span lang="vi">Xem thêm 5 dự án</span><span lang="en">Show 5 more</span></span><span class="p-less" hidden><span lang="vi">Thu gọn</span><span lang="en">Show less</span></span></button></div>
     </div>
   </section>
+
+  <!-- Mô hình AI -->
+  <section class="section" id="mo-hinh">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span lang="vi">Mô hình AI mình làm</span><span lang="en">AI models I built</span></h2>
+        <a class="link-ext" href="https://huggingface.co/quynhphuong1209/" target="_blank" rel="noopener noreferrer"><span lang="vi">Xem trên Hugging Face</span><span lang="en">See on Hugging Face</span></a>
+      </div>
+      <div class="projects-flagship">
+        <article class="card project-card model-card">
+          <div class="project-visual">
+            <button class="zoom-btn" type="button" aria-label="Phóng to ảnh giao diện RehabMotion Playground" data-cap-vi="Giao diện RehabMotion Playground" data-cap-en="RehabMotion Playground interface">
+              <img src="images/sp-motion.jpg" width="1280" height="800" loading="lazy" alt="Giao diện RehabMotion Playground">
+            </button>
+          </div>
+          <div class="project-body">
+            <h3><span lang="vi">RehabMotion: phân tích động tác vai</span><span lang="en">RehabMotion: shoulder motion analysis</span></h3>
+            <p><span lang="vi">Đưa video điện thoại vào, nhận lại khung xương, góc khớp và đánh giá động tác.</span><span lang="en">Turns a phone video into a skeleton, joint angles and a movement assessment.</span></p>
+            <div class="model-list">
+              <a class="model-row" href="https://huggingface.co/quynhphuong1209/RehabMotion-Lite-2D" target="_blank" rel="noopener noreferrer">
+                <b>Lite 2D</b><span><span lang="vi">118 đặc trưng, chạy bằng CPU</span><span lang="en">118 motion features, runs on CPU</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+              <a class="model-row" href="https://huggingface.co/quynhphuong1209/RehabMotion-Fusion-3D" target="_blank" rel="noopener noreferrer">
+                <b>Fusion 3D</b><span><span lang="vi">MotionBERT-Lite, ST-GCN++</span><span lang="en">MotionBERT-Lite, ST-GCN++</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+            <div class="project-footer">
+              <div class="project-links"><a class="link-ext" href="https://huggingface.co/spaces/quynhphuong1209/RehabMotion-Playground" target="_blank" rel="noopener noreferrer"><span lang="vi">Dùng thử</span><span lang="en">Live demo</span></a></div>
+              <button class="btn btn-secondary btn-sm sheet-trigger" type="button" data-i="0"><span lang="vi">Chi tiết</span><span lang="en">Details</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card project-card model-card">
+          <div class="project-visual">
+            <div class="spec-visual" aria-label="Thông số các phiên bản Rehab-Qwen3.5 GGUF" data-vi="Thông số các phiên bản Rehab-Qwen3.5 GGUF" data-en="Rehab-Qwen3.5 GGUF model sizes">
+              <div class="spec-top">
+                <span class="spec-label">GGUF Local LLM</span>
+                <span class="spec-sub">Rehab AI Monitor</span>
+              </div>
+              <div class="spec-main">
+                <div class="spec-title">Rehab-Qwen3.5</div>
+                <div class="spec-tiers">
+                  <span class="spec-tier">2B</span>
+                  <span class="spec-tier">4B</span>
+                  <span class="spec-tier">9B</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3><span lang="vi">Rehab-Qwen3.5: trợ lý hỏi đáp phục hồi chức năng</span><span lang="en">Rehab-Qwen3.5: a rehabilitation assistant</span></h3>
+            <p><span lang="vi">Tinh chỉnh từ Qwen3.5, trả lời tiếng Việt và tiếng Anh, chạy ngay trên máy cho Rehab AI Monitor.</span><span lang="en">Fine-tuned from Qwen3.5, answers in Vietnamese and English, runs locally for Rehab AI Monitor.</span></p>
+            <div class="model-list">
+              <a class="model-row" href="https://huggingface.co/quynhphuong1209/Rehab-Qwen3.5-2B-GGUF" target="_blank" rel="noopener noreferrer">
+                <b>2B</b><span><span lang="vi">Nhẹ nhất</span><span lang="en">Lightest</span></span><em><span lang="vi">1,32 GB</span><span lang="en">1.32 GB</span></em>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+              <a class="model-row" href="https://huggingface.co/quynhphuong1209/Rehab-Qwen3.5-4B-GGUF" target="_blank" rel="noopener noreferrer">
+                <b>4B</b><span><span lang="vi">Cỡ vừa</span><span lang="en">Medium</span></span><em><span lang="vi">2,82 GB</span><span lang="en">2.82 GB</span></em>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+              <a class="model-row" href="https://huggingface.co/quynhphuong1209/Rehab-Qwen3.5-9B-GGUF" target="_blank" rel="noopener noreferrer">
+                <b>9B</b><span><span lang="vi">Lớn nhất</span><span lang="en">Largest</span></span><em><span lang="vi">5,83 GB</span><span lang="en">5.83 GB</span></em>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+            <div class="project-footer">
+              <div class="project-links"><a class="link-ext" href="https://rehab-ai-monitor.com/" target="_blank" rel="noopener noreferrer">Rehab AI Monitor</a></div>
+              <button class="btn btn-secondary btn-sm sheet-trigger" type="button" data-i="1"><span lang="vi">Chi tiết</span><span lang="en">Details</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card model-card model-wide">
+          <div>
+            <h3><span lang="vi">Các model của VaccineNLP</span><span lang="en">VaccineNLP models</span></h3>
+            <p><span lang="vi">Phát hiện thông tin sai lệch về vaccine. Đồ án tốt nghiệp, làm cùng Kim Mạnh Hưng.</span><span lang="en">Detecting vaccine misinformation. Graduation project with Kim Manh Hung.</span></p>
+          </div>
+          <div class="model-list">
+              <a class="model-row" href="https://huggingface.co/quynhphuong1209/phobert-multitask" target="_blank" rel="noopener noreferrer">
+                <b>PhoBERT</b><span><span lang="vi">Phân loại ba trục</span><span lang="en">Classifies three axes</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+              <a class="model-row" href="https://huggingface.co/quynhphuong1209/xlmr-multitask" target="_blank" rel="noopener noreferrer">
+                <b>XLM-R</b><span><span lang="vi">Phân loại ba trục</span><span lang="en">Classifies three axes</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+              <a class="model-row" href="https://huggingface.co/quynhphuong1209/gemma-4-E4B-unsloth-vaccine-xai" target="_blank" rel="noopener noreferrer">
+                <b>Gemma 4</b><span><span lang="vi">Giải thích kết quả</span><span lang="en">Explains the results</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
 
   <!-- Publications & Conference Reports (iOS Grouped Inset Lists) -->
   <section class="section" id="bai-bao">
@@ -4144,7 +4178,11 @@ dialog::backdrop {
       return Promise.resolve();
     }
     try {
-      activeVT = document.startViewTransition(fn);
+      var ran = false;
+      var vt = activeVT = document.startViewTransition(function () { ran = true; fn(); });
+      /* Hiệu ứng bị kẹt thì bỏ qua để nội dung vẫn mở ngay */
+      setTimeout(function () { if (!ran) { try { vt.skipTransition(); } catch (e) {} } }, 350);
+      if (vt.ready) vt.ready.catch(function () {});
       return Promise.race([
         activeVT.finished.catch(function () {}),
         new Promise(function (resolve) { setTimeout(resolve, 900); })
@@ -4312,7 +4350,7 @@ dialog::backdrop {
 
   /* Scrollspy + Scroll Progress Bar */
   var scrollBar = $('scrollBar');
-  var sectionIds = ['gioi-thieu', 'cong-trinh', 'bai-bao', 'kinh-nghiem', 'giai-thuong', 'lien-he'];
+  var sectionIds = ['gioi-thieu', 'cong-trinh', 'mo-hinh', 'bai-bao', 'kinh-nghiem', 'giai-thuong', 'lien-he'];
   var sections = sectionIds.map(function (id) { return $(id); }).filter(Boolean);
   function updateActiveNav(id) {
     if (currentNavId === id) return;
