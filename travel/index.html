@@ -31,6 +31,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bar button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-weight: 700; font-size: .875rem; }
 h1 { margin: 18px 0 4px; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.12; letter-spacing: -.03em; }
 .lead { margin: 0 0 24px; color: var(--muted); }
+.lead > span { margin-right: 8px; }
+.lead .ig { display: inline-block; padding: 10px 0; color: inherit; font-weight: 600; text-underline-offset: 3px; }
 .layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 24px; align-items: start; }
 .map, .place { background: var(--card); border: 1px solid var(--line); border-radius: 26px; }
 .map { position: sticky; top: 16px; padding: 14px; }
@@ -69,7 +71,7 @@ dialog button { display: block; margin: 0 auto; min-height: 44px; padding: 0 22p
   </div>
   <main>
     <h1><span lang="vi">Nơi mình đã đến</span><span lang="en">Places I have been</span></h1>
-    <p class="lead"><span lang="vi">Bấm một điểm trên bản đồ để xem ảnh.</span><span lang="en">Select a point on the map to see photos.</span></p>
+    <p class="lead"><span lang="vi">Bấm một điểm trên bản đồ để xem ảnh.</span><span lang="en">Select a point on the map to see photos.</span> <a class="ig" href="https://www.instagram.com/iamquynh.___/" target="_blank" rel="noopener noreferrer"><span lang="vi">Xem thêm ảnh trên Instagram</span><span lang="en">More photos on Instagram</span></a></p>
     <div class="layout">
       <div class="map">
         <svg id="map" viewBox="-6 4 424 500" role="group" aria-label="Bản đồ Việt Nam">
