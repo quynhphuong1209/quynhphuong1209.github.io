@@ -3902,7 +3902,7 @@ dialog::backdrop {
         <div class="contact-actions">
           <div class="contact-primary">
             <a class="btn btn-primary" href="https://www.linkedin.com/in/qu%E1%BB%B3nh-ph%C6%B0%C6%A1ng-0440b3246/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn btn-secondary" href="#lien-he" target="_blank" rel="noopener noreferrer">Zalo </a>
+            <button class="btn btn-secondary" id="zaloBtn" type="button" data-z="NjE5NTY2MjgzMA==">Zalo</button>
             <a class="btn btn-secondary" href="https://github.com/quynhphuong1209/" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a class="btn btn-secondary" href="https://huggingface.co/quynhphuong1209/" target="_blank" rel="noopener noreferrer">Hugging Face</a>
             <!-- Thêm Email và CV PDF tại đây khi sẵn sàng:
@@ -5226,6 +5226,11 @@ dialog::backdrop {
   addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
   requestAnimationFrame(tick);
 })();
+</script>
+<script id="zalo-script">
+document.getElementById('zaloBtn').addEventListener('click', function () {
+  window.open('https://zalo.me/' + atob(this.dataset.z).split('').reverse().join(''), '_blank', 'noopener');
+});
 </script>
 </body>
 </html>
