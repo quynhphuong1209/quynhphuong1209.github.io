@@ -2499,6 +2499,31 @@ dialog::backdrop {
 .view-off { display: none !important; }
 @media (max-width: 960px) { #galleryGrid:not(.ring) { columns: 2; } }
 @media (max-width: 560px) { #galleryGrid:not(.ring) { columns: 1; } #galleryGrid.ring { height: 350px; perspective: 900px; } .album-ctl { width: 100%; } .view-seg { margin-left: auto; } }
+/* Kỹ năng: chùm bong bóng, chọn nhóm thì nhóm đó lớn lên và trôi lên trước */
+.skill-sky { padding: 22px 24px 20px; }
+.skill-sky .seg-scroll { margin-bottom: 18px; }
+.g-d { --g: var(--accent); --gs: var(--accent-soft); } .g-a { --g: var(--indigo); --gs: var(--indigo-soft); } .g-v { --g: var(--teal); --gs: var(--teal-soft); } .g-y { --g: var(--amber); --gs: var(--amber-soft); }
+.g-dot { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--g); }
+.bubbles { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 10px; margin: 0; padding: 4px 0; list-style: none; }
+.bubble { animation: bob 7s ease-in-out infinite; }
+.bubble:nth-child(3n) { animation-delay: -2.3s; } .bubble:nth-child(3n+1) { animation-delay: -4.6s; } .bubble:nth-child(4n) { animation-duration: 8.5s; }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.bubble > * { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 17px; border-radius: 24px; background: var(--gs); border: 1px solid var(--glass-outline); color: var(--ink); font-size: .9688rem; font-weight: 600; line-height: 1.2; transition: border-radius .7s var(--spring-bounce), background-color .35s ease; }
+.bubble button::after { content: ""; width: 11px; height: 11px; background: var(--g); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); transition: rotate .7s var(--spring-bounce), scale .5s var(--spring-bounce); }
+@media (hover: hover) { .bubble button:hover { border-radius: 26px 10px 26px 10px; } .bubble button:hover::after { rotate: 90deg; scale: 1.35; } }
+.bubble button[aria-pressed="true"] { border-radius: 26px 10px 26px 10px; border-color: var(--g); box-shadow: inset 0 0 0 1px var(--g); }
+.bubble button[aria-pressed="true"]::after { rotate: 180deg; scale: 1.5; }
+.bubbles.picked .bubble:not(.on) > * { min-height: 36px; padding: 0 12px; font-size: .8125rem; background: var(--seg-track); }
+.bubbles.picked .bubble.on > * { min-height: 54px; padding: 0 23px; font-size: 1.125rem; border-radius: 30px; }
+.bubbles.picked .bubble.on button[aria-pressed="true"], .bubbles.picked .bubble.on button:hover { border-radius: 32px 12px 32px 12px; }
+.skill-use { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 48px; margin-bottom: 14px; }
+.use-hint { font-size: .9375rem; color: var(--muted); }
+.skill-use b { font-weight: 650; }
+.skill-use a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--surface-pill); border: 1px solid var(--glass-outline); color: var(--accent); font-size: .9062rem; font-weight: 600; text-decoration: none; animation: nowIn .5s var(--spring-smooth) both; }
+.skill-use a:nth-of-type(2) { animation-delay: .07s; } .skill-use a:nth-of-type(3) { animation-delay: .14s; }
+.timeline-row.found { animation: found 2.4s ease-out; }
+@keyframes found { 0%, 45% { background: var(--accent-soft); } }
+@media (max-width: 560px) { .skill-sky { padding: 18px 16px; } .bubbles { gap: 10px 8px; } .bubble > * { padding: 0 14px; font-size: .9062rem; } .bubbles.picked .bubble:not(.on) { display: none; } .bubbles.picked .bubble.on > * { min-height: 48px; padding: 0 18px; font-size: 1rem; } }
 </style>
 </head>
 <body>
@@ -3355,7 +3380,7 @@ dialog::backdrop {
           </div>
         </article>
 
-        <article class="timeline-row" data-k="nc">
+        <article id="job-adb" class="timeline-row" data-k="nc">
           <div class="timeline-date">03/2025 - 06/2025</div>
           <div class="org-logo bleed"><img src="images/logos/adb.jpg" width="44" height="44" loading="lazy" alt="Asian Development Bank"></div>
           <div class="timeline-body">
@@ -3367,7 +3392,7 @@ dialog::backdrop {
           </div>
         </article>
 
-        <article class="timeline-row" data-k="nc">
+        <article id="job-pnt" class="timeline-row" data-k="nc">
           <div class="timeline-date">11/2024 - 07/2025</div>
           <div class="org-logo"><img src="images/logos/pham-ngoc-thach.png" width="44" height="44" loading="lazy" alt="Bệnh viện Đa khoa Phạm Ngọc Thạch"></div>
           <div class="timeline-body">
@@ -3379,7 +3404,7 @@ dialog::backdrop {
           </div>
         </article>
 
-        <article class="timeline-row" data-k="da">
+        <article id="job-helmet" class="timeline-row" data-k="da">
           <div class="timeline-date">10/2024 - 12/2024</div>
           <div class="org-logo bleed"><img src="images/logos/kaggle.jpg" width="44" height="44" loading="lazy" alt="Kaggle"></div>
           <div class="timeline-body">
@@ -3403,7 +3428,7 @@ dialog::backdrop {
           </div>
         </article>
 
-        <article class="timeline-row" data-k="tt">
+        <article id="job-ghd" class="timeline-row" data-k="tt">
           <div class="timeline-date">06/2024 - 10/2024</div>
           <div class="org-logo"><img src="images/logos/ghd.png" width="44" height="44" loading="lazy" alt="Công ty Cổ phần Đầu tư và Công nghệ GHD"></div>
           <div class="timeline-body">
@@ -3415,7 +3440,7 @@ dialog::backdrop {
           </div>
         </article>
 
-        <article class="timeline-row" data-k="tt">
+        <article id="job-huph" class="timeline-row" data-k="tt">
           <div class="timeline-date">05/2024 - 06/2024</div>
           <div class="org-logo"><img src="images/logos/huph.jpg" width="44" height="44" loading="lazy" alt="HUPH"></div>
           <div class="timeline-body">
@@ -3622,80 +3647,53 @@ dialog::backdrop {
       </article>
 
       <h3 class="sub-heading"><span lang="vi">Kỹ năng chuyên môn</span><span lang="en">Technical skills</span></h3>
-      <div class="skills-grid">
-        <div class="card skill-card">
-          <div class="skill-head">
-            <span class="squircle sq-blue" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
-            </span>
-            <h3><span lang="vi">Ngôn ngữ và dữ liệu</span><span lang="en">Languages and data</span></h3>
-          </div>
-          <div class="tag-list">
-            <span class="tag">Python</span>
-            <span class="tag">R</span>
-            <span class="tag">RStudio</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">SQL Server</span>
-            <span class="tag">REDCap</span>
-            <span class="tag">MyCap</span>
-            <span class="tag">Excel</span>
+      <div class="card skill-sky" id="skillSky">
+        <div class="seg-scroll">
+          <div class="ios-seg" id="skillFilter" role="group" aria-label="Lọc kỹ năng" data-vi="Lọc kỹ năng" data-en="Filter skills">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button class="filter-btn" type="button" data-g="" aria-pressed="true"><span lang="vi">Tất cả (30)</span><span lang="en">All (30)</span></button>
+            <button class="filter-btn" type="button" data-g="d" aria-pressed="false"><i class="g-dot g-d" aria-hidden="true"></i><span lang="vi">Ngôn ngữ và dữ liệu</span><span lang="en">Languages and data</span></button>
+            <button class="filter-btn" type="button" data-g="a" aria-pressed="false"><i class="g-dot g-a" aria-hidden="true"></i><span lang="vi">AI, thị giác máy tính và NLP</span><span lang="en">AI, computer vision and NLP</span></button>
+            <button class="filter-btn" type="button" data-g="v" aria-pressed="false"><i class="g-dot g-v" aria-hidden="true"></i><span lang="vi">Trực quan hóa và ứng dụng</span><span lang="en">Visualization and apps</span></button>
+            <button class="filter-btn" type="button" data-g="y" aria-pressed="false"><i class="g-dot g-y" aria-hidden="true"></i><span lang="vi">Chuyên môn y tế</span><span lang="en">Healthcare domain</span></button>
           </div>
         </div>
-
-        <div class="card skill-card">
-          <div class="skill-head">
-            <span class="squircle sq-indigo" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
-            </span>
-            <h3><span lang="vi">AI, thị giác máy tính và NLP</span><span lang="en">AI, computer vision and NLP</span></h3>
-          </div>
-          <div class="tag-list">
-            <span class="tag">PyTorch</span>
-            <span class="tag">MediaPipe Pose</span>
-            <span class="tag">LLM</span>
-            <span class="tag">LLMOps</span>
-            <span class="tag">Fine-tuning</span>
-            <span class="tag">TensorFlow</span>
-            <span class="tag"><span lang="vi">Chuỗi thời gian</span><span lang="en">Time series</span></span>
-            <span class="tag"><span lang="vi">Cây quyết định</span><span lang="en">Decision trees</span></span>
-          </div>
+        <div class="skill-use" id="skillUse" aria-live="polite">
+          <p class="use-hint"><span lang="vi">Bấm kỹ năng có ngôi sao để xem mình đã dùng ở đâu.</span><span lang="en">Tap a starred skill to see where I used it.</span></p>
         </div>
-
-        <div class="card skill-card">
-          <div class="skill-head">
-            <span class="squircle sq-teal" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16v-4M13 16V8M18 16v-6"/></svg>
-            </span>
-            <h3><span lang="vi">Trực quan hóa và ứng dụng</span><span lang="en">Visualization and apps</span></h3>
-          </div>
-          <div class="tag-list">
-            <span class="tag">R Shiny</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">Apache Superset</span>
-            <span class="tag">C#</span>
-            <span class="tag">ASP.NET MVC</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">HTML</span>
-            <span class="tag">Bootstrap</span>
-            <span class="tag">Firebase</span>
-            <span class="tag">PHP</span>
-            <span class="tag">Jupyter</span>
-          </div>
-        </div>
-
-        <div class="card skill-card">
-          <div class="skill-head">
-            <span class="squircle sq-amber" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-            </span>
-            <h3><span lang="vi">Chuyên môn y tế</span><span lang="en">Healthcare domain</span></h3>
-          </div>
-          <div class="tag-list">
-            <span class="tag"><span lang="vi">Phân tích thống kê</span><span lang="en">Statistical analysis</span></span>
-            <span class="tag">ICD-10</span>
-            <span class="tag"><span lang="vi">Dịch tễ học</span><span lang="en">Epidemiology</span></span>
-          </div>
-        </div>
+        <ul class="bubbles" id="bubbles">
+          <li class="bubble g-d" data-g="d"><button type="button" aria-pressed="false" data-use="9 14 job-helmet">Python</button></li>
+          <li class="bubble g-d" data-g="d"><button type="button" aria-pressed="false" data-use="6 7">R</button></li>
+          <li class="bubble g-d" data-g="d"><span>RStudio</span></li>
+          <li class="bubble g-d" data-g="d"><span>MySQL</span></li>
+          <li class="bubble g-d" data-g="d"><button type="button" aria-pressed="false" data-use="5 job-ghd job-huph">SQL Server</button></li>
+          <li class="bubble g-d" data-g="d"><button type="button" aria-pressed="false" data-use="job-pnt">REDCap</button></li>
+          <li class="bubble g-d" data-g="d"><button type="button" aria-pressed="false" data-use="job-adb">MyCap</button></li>
+          <li class="bubble g-d" data-g="d"><button type="button" aria-pressed="false" data-use="job-huph">Excel</button></li>
+          <li class="bubble g-a" data-g="a"><button type="button" aria-pressed="false" data-use="0">PyTorch</button></li>
+          <li class="bubble g-a" data-g="a"><button type="button" aria-pressed="false" data-use="bai-bao">MediaPipe Pose</button></li>
+          <li class="bubble g-a" data-g="a"><button type="button" aria-pressed="false" data-use="1 2">LLM</button></li>
+          <li class="bubble g-a" data-g="a"><span>LLMOps</span></li>
+          <li class="bubble g-a" data-g="a"><button type="button" aria-pressed="false" data-use="1">Fine-tuning</button></li>
+          <li class="bubble g-a" data-g="a"><button type="button" aria-pressed="false" data-use="10">TensorFlow</button></li>
+          <li class="bubble g-a" data-g="a"><button type="button" aria-pressed="false" data-use="9"><span lang="vi">Chuỗi thời gian</span><span lang="en">Time series</span></button></li>
+          <li class="bubble g-a" data-g="a"><button type="button" aria-pressed="false" data-use="11"><span lang="vi">Cây quyết định</span><span lang="en">Decision trees</span></button></li>
+          <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="7">R Shiny</button></li>
+          <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="5 job-huph">Power BI</button></li>
+          <li class="bubble g-v" data-g="v"><span>Apache Superset</span></li>
+          <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="job-ghd">C#</button></li>
+          <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="job-ghd">ASP.NET MVC</button></li>
+          <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="job-ghd">JavaScript</button></li>
+          <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="job-ghd">HTML</button></li>
+          <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="job-ghd">Bootstrap</button></li>
+          <li class="bubble g-v" data-g="v"><span>Firebase</span></li>
+          <li class="bubble g-v" data-g="v"><span>PHP</span></li>
+          <li class="bubble g-v" data-g="v"><span>Jupyter</span></li>
+          <li class="bubble g-y" data-g="y"><span><span lang="vi">Phân tích thống kê</span><span lang="en">Statistical analysis</span></span></li>
+          <li class="bubble g-y" data-g="y"><span>ICD-10</span></li>
+          <li class="bubble g-y" data-g="y"><button type="button" aria-pressed="false" data-use="6"><span lang="vi">Dịch tễ học</span><span lang="en">Epidemiology</span></button></li>
+        </ul>
+        <template id="useNames"><a data-to="0">RehabMotion</a><a data-to="1">Rehab-Qwen3.5</a><a data-to="2">VaccineNLP</a><a data-to="5"><span lang="vi">Dashboard 83 tiêu chí</span><span lang="en">83-criteria dashboard</span></a><a data-to="6"><span lang="vi">Dashboard bệnh dại</span><span lang="en">Rabies dashboard</span></a><a data-to="7">WHO Health Dashboard</a><a data-to="9">AirVision Analytics</a><a data-to="10"><span lang="vi">Phân vùng khối u não</span><span lang="en">Brain tumor segmentation</span></a><a data-to="11"><span lang="vi">Hệ khuyến nghị thuốc</span><span lang="en">Drug recommender</span></a><a data-to="14"><span lang="vi">Kho dữ liệu, khai phá dữ liệu</span><span lang="en">Data warehousing and mining</span></a><a data-to="job-adb"><span lang="vi">Nghiên cứu ADB</span><span lang="en">ADB research</span></a><a data-to="job-pnt"><span lang="vi">BV Phạm Ngọc Thạch</span><span lang="en">Pham Ngoc Thach Hospital</span></a><a data-to="job-helmet">Helmet Project</a><a data-to="job-ghd"><span lang="vi">Thực tập web, GHD</span><span lang="en">Web internship, GHD</span></a><a data-to="job-huph"><span lang="vi">Thực tập HUPH</span><span lang="en">HUPH internship</span></a><a data-to="bai-bao"><span lang="vi">Các bài báo phục hồi chức năng</span><span lang="en">Rehabilitation papers</span></a></template>
       </div>
 
       <div class="dual-grid">
@@ -4312,7 +4310,7 @@ dialog::backdrop {
   onScroll();
 
   /* Choreographed Scroll Reveals & Animated Counters */
-  var revealSel = '.metric-item, .bio-card, .news-card, .project-card, .mini-project, .group-card, .timeline-card, .award-card, .award-wide, .honors-card, .edu-feature, .skill-card, .list-card, .gallery-item, .contact-card';
+  var revealSel = '.metric-item, .bio-card, .news-card, .project-card, .mini-project, .group-card, .timeline-card, .award-card, .award-wide, .honors-card, .edu-feature, .skill-sky, .list-card, .gallery-item, .contact-card';
   var revealItems = all(revealSel);
   function animateCount(el) {
     if (el.dataset.counted) return;
@@ -5108,6 +5106,68 @@ dialog::backdrop {
   new IntersectionObserver(function (es) { near = es[es.length - 1].isIntersecting; }).observe(box);
   apply(!reduced);
   if (reduced) seg.classList.add('view-off'); else requestAnimationFrame(tick);
+})();
+</script>
+<script id="skill-script">
+/* Chùm kỹ năng: lọc theo nhóm và chỉ ra nơi đã dùng */
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+  var bar = document.getElementById('skillFilter'), list = document.getElementById('bubbles'), out = document.getElementById('skillUse');
+  var hint = out.innerHTML, names = document.getElementById('useNames').content, thumb = bar.querySelector('.seg-thumb');
+  var items = Array.prototype.slice.call(list.children);
+  function place() {
+    var b = bar.querySelector('[aria-pressed="true"]');
+    thumb.style.width = b.offsetWidth + 'px'; thumb.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+  }
+  function pick(g) {
+    list.classList.toggle('picked', !!g);
+    items.forEach(function (el) { el.classList.toggle('on', el.dataset.g === g); });
+    items.slice().sort(function (x, y) { return (g ? (y.dataset.g === g) - (x.dataset.g === g) : 0) || items.indexOf(x) - items.indexOf(y); }).forEach(function (el) { list.appendChild(el); });
+  }
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    place();
+    if (b.offsetParent) bar.parentNode.scrollTo({ left: b.offsetLeft - 40, behavior: reduced ? 'auto' : 'smooth' });
+    if (reduced || !list.animate) { pick(b.dataset.g); return; }
+    /* Ghi vị trí cũ, xếp lại, rồi cho từng bong bóng trôi từ chỗ cũ sang chỗ mới */
+    var from = items.map(function (el) { return el.getBoundingClientRect(); }), h = list.offsetHeight;
+    pick(b.dataset.g);
+    var to = items.map(function (el) { return el.getBoundingClientRect(); });
+    list.animate([{ height: h + 'px' }, { height: list.offsetHeight + 'px' }], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
+    items.forEach(function (el, i) {
+      var x = from[i], y = to[i];
+      if (!y.width) return;
+      var start = x.width ? 'translate(' + (x.left - y.left) + 'px,' + (x.top - y.top) + 'px) scale(' + x.width / y.width + ',' + x.height / y.height + ')' : 'scale(.3)';
+      el.animate([{ transformOrigin: '0 0', transform: start }, { transformOrigin: '0 0', transform: 'none' }], { duration: 620 + (i % 6) * 45, easing: 'cubic-bezier(.3,1.35,.45,1)' });
+    });
+  });
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    list.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    if (!on) { out.innerHTML = hint; return; }
+    b.setAttribute('aria-pressed', 'true');
+    out.innerHTML = '<b>' + b.innerHTML + '</b><span class="use-hint"><span lang="vi">đã dùng trong</span><span lang="en">used in</span></span>';
+    b.dataset.use.split(' ').forEach(function (k) {
+      var a = names.querySelector('[data-to="' + k + '"]').cloneNode(true);
+      a.href = /^\d+$/.test(k) ? '#cong-trinh' : '#' + k; out.appendChild(a);
+    });
+  });
+  out.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    var k = a.dataset.to;
+    if (/^\d+$/.test(k)) { e.preventDefault(); document.querySelector('.sheet-trigger[data-i="' + k + '"]').click(); return; }
+    var row = document.getElementById(k);
+    if (row.classList.contains('timeline-row')) {
+      if (row.hidden) document.querySelector('#expFilter button').click();
+      row.classList.remove('found'); void row.offsetWidth; row.classList.add('found');
+    }
+  });
+  addEventListener('resize', place);
+  new MutationObserver(function () { requestAnimationFrame(place); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  place();
 })();
 </script>
 </body>
