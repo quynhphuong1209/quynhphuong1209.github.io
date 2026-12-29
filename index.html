@@ -164,8 +164,8 @@ html.stop .pond *{animation-play-state:paused}
 .paper .ven{color:var(--link);font-weight:600}
 .paper p{color:var(--soft);font-size:1rem;max-width:80ch}.paper p b{color:var(--ink)}
 .more-aw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.more-aw figure .zoom,.more-aw figure img{height:100%}.more-aw figure img{aspect-ratio:auto;max-height:640px;object-position:50% 40%}
-@media(max-width:800px){.more-aw{grid-template-columns:minmax(0,1fr)}.more-aw figure img{height:380px}}
+.more-aw figure .zoom,.more-aw figure img{height:100%}.more-aw figure img{aspect-ratio:auto;position:absolute;inset:0;object-position:50% 40%}.more-aw figure{position:relative;min-height:380px}
+@media(max-width:800px){.more-aw{grid-template-columns:minmax(0,1fr)}}
 /* Công trình: thẻ mở thành tấm chi tiết */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
 .tile{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:30px;background:var(--cell);width:100%;min-height:236px}
@@ -216,7 +216,7 @@ html.stop .pond *{animation-play-state:paused}
 .reveal::view-transition-old(root){animation:none}.reveal::view-transition-new(root){animation:rv .7s var(--ease)}
 @keyframes rv{from{clip-path:circle(0 at calc(100% - 38px) 34px)}to{clip-path:circle(150vmax at calc(100% - 38px) 34px)}}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:16px;border-radius:26px;min-height:200px}.tile h3{font-size:1.0625rem}.tile.big h3{font-size:1.375rem}
-#isle{left:12px;translate:0 0;width:min(var(--iw,250px),100vw - 128px)}#isle.open{width:calc(100vw - 24px);z-index:22}#more{width:calc(100vw - 24px)}
+#pill{gap:8px;padding-right:13px;font-size:.8125rem;letter-spacing:-.01em}#isle{left:12px;translate:0 0;width:min(var(--iw,250px),100vw - 128px)}#isle.open{width:calc(100vw - 24px);z-index:22}#more{width:calc(100vw - 24px)}
 .pond{height:150px;margin-top:-50px}.hero .intro{padding-bottom:0}.paper{padding:20px}}
 </style></head><body>
 <div id="isle"><button id="pill" type="button" aria-expanded="false" aria-controls="more"><img src="images/chan-dung.jpg" alt=""><span>Quỳnh Phương</span><span id="mini"></span></button>
