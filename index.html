@@ -67,6 +67,9 @@
   --radius-media: 18px;
   --radius-pill: 999px;
   --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-bounce: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.077 20.5%, 1.13 24.3%, 1.14 27%, 1.12 31%, 1.045 39.6%, 1.01 43.1%, .982 51%, .98 56%, .998 69.8%, 1.003 80%, 1);
+  --glare: rgba(255, 255, 255, 0.44);
   --max-w: 1120px;
 }
 
@@ -98,6 +101,7 @@
   --popover-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 28px 64px rgba(0, 0, 0, 0.66), 0 0 0 1px rgba(255, 255, 255, 0.13);
   --solid-bg: #0A1020;
   --text-halo: 0 2px 18px rgba(2, 6, 18, 0.72);
+  --glare: rgba(255, 255, 255, 0.20);
 }
 
 *, *::before, *::after {
@@ -144,6 +148,8 @@ html[lang="en"] [lang="vi"] {
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.04);
+  will-change: transform, opacity;
   transition: opacity 0.55s ease;
 }
 
@@ -467,6 +473,165 @@ img {
   text-decoration: underline;
 }
 
+/* Apple View Transitions & Morphing */
+.topbar-wrap {
+  view-transition-name: topbar;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.56s;
+  animation-timing-function: var(--spring-smooth);
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.32s;
+}
+
+::view-transition-group(topbar) {
+  z-index: 30;
+}
+
+::view-transition-old(morph-sheet),
+::view-transition-new(morph-sheet) {
+  height: 100%;
+  width: 100%;
+  border-radius: 28px;
+  overflow: clip;
+}
+
+::view-transition-old(morph-photo),
+::view-transition-new(morph-photo) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  overflow: clip;
+}
+
+.theme-reveal::view-transition-old(root) {
+  animation: none;
+}
+
+.theme-reveal::view-transition-new(root) {
+  animation: themeReveal 0.72s var(--spring-smooth) both;
+}
+
+@keyframes themeReveal {
+  from {
+    clip-path: circle(0px at var(--tx, 90%) var(--ty, 40px));
+  }
+  to {
+    clip-path: circle(155vmax at var(--tx, 90%) var(--ty, 40px));
+  }
+}
+
+/* Scroll Progress Line inside Nav Dock */
+.nav-progress {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#scrollBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent), var(--teal));
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0.9;
+  will-change: transform;
+}
+
+/* Dynamic Island Status Toast */
+.dock-status {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, -10px) scale(0.9);
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--popover-shadow);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 0.28s ease, transform 0.48s var(--spring-bounce), filter 0.28s ease;
+  z-index: 55;
+}
+
+.dock-status.show {
+  opacity: 1;
+  filter: none;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* VisionOS / Liquid Glass 3D Tilt & Specular Sheen */
+.glass-tilt {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (hover: hover) {
+  .glass-tilt {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+    transition: transform 0.55s var(--spring-smooth), background-color 0.2s ease, box-shadow 0.24s ease;
+    will-change: transform;
+  }
+  .glass-tilt.tilting {
+    transition: transform 0.08s linear, background-color 0.2s ease, box-shadow 0.24s ease;
+  }
+  .glass-tilt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--glare), transparent 62%);
+    z-index: 2;
+  }
+  .glass-tilt.tilting::after {
+    opacity: 1;
+  }
+}
+
+/* Choreographed Scroll Reveals */
+.reveal-wait {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.62s var(--spring-smooth), transform 0.72s var(--spring-smooth);
+  transition-delay: calc(var(--stagger, 0) * 55ms);
+}
+
+.reveal-in.glass-tilt {
+  transition: opacity 0.62s var(--spring-smooth), transform 0.55s var(--spring-smooth), background-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+/* Project card click affordance */
+.project-card,
+.mini-project {
+  cursor: pointer;
+}
+
 /* Floating iOS Liquid Glass Navigation Bar */
 .topbar-wrap {
   position: sticky;
@@ -550,10 +715,19 @@ img {
   border: 1px solid var(--glass-border);
   box-shadow: var(--popover-shadow);
   z-index: 60;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(-10px) scale(0.95);
+  transform-origin: top left;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.4s var(--spring-bounce), filter 0.22s ease;
 }
 
-.profile-card[hidden] {
-  display: none;
+.profile-card.is-open {
+  opacity: 1;
+  filter: none;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
 }
 
 .pop-head {
@@ -624,12 +798,29 @@ img {
 }
 
 .nav-links {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 2px;
 }
 
+.nav-blob {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-pill);
+  box-shadow: var(--seg-shadow);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.52s var(--spring-bounce), width 0.42s var(--spring-smooth), opacity 0.25s ease;
+}
+
 .nav-links a {
+  position: relative;
+  z-index: 1;
   padding: 8px 13px;
   border-radius: var(--radius-pill);
   font-size: 0.875rem;
@@ -637,18 +828,17 @@ img {
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: color 0.16s ease, background-color 0.2s ease;
 }
 
 .nav-links a:hover {
   color: var(--ink);
-  background: var(--seg-track);
+  background: rgba(128, 128, 140, 0.10);
 }
 
 .nav-links a.active {
   color: var(--ink);
-  background: var(--surface-pill);
-  box-shadow: var(--seg-shadow);
+  background: transparent;
 }
 
 .topbar-controls {
@@ -704,8 +894,12 @@ img {
 }
 
 .mobile-drawer {
-  display: none;
-  margin-top: 8px;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: clamp(12px, 3vw, 24px);
+  right: clamp(12px, 3vw, 24px);
+  display: grid;
+  gap: 4px;
   border-radius: 24px;
   background: var(--glass-strong);
   -webkit-backdrop-filter: blur(32px) saturate(200%);
@@ -713,11 +907,20 @@ img {
   border: 1px solid var(--glass-border);
   box-shadow: var(--popover-shadow);
   padding: 10px;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(-10px) scale(0.96);
+  transform-origin: top center;
+  pointer-events: none;
+  z-index: 58;
+  transition: opacity 0.2s ease, transform 0.38s var(--spring-bounce), filter 0.22s ease;
 }
 
 .mobile-drawer.open {
-  display: grid;
-  gap: 4px;
+  opacity: 1;
+  filter: none;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
 }
 
 .mobile-drawer a {
@@ -1265,7 +1468,7 @@ img {
   border-radius: 999px;
   background: var(--seg-thumb);
   box-shadow: var(--seg-shadow);
-  transition: transform 0.34s var(--spring), width 0.34s var(--spring);
+  transition: transform 0.48s var(--spring-bounce), width 0.38s var(--spring-smooth);
   pointer-events: none;
   z-index: 0;
 }
@@ -1381,6 +1584,60 @@ img {
   color: var(--muted);
 }
 
+/* Organization Logo Squircle Badges */
+.org-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--glass-outline);
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.org-logo.bleed {
+  padding: 0;
+}
+
+.org-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.org-logo.bleed img {
+  object-fit: cover;
+}
+
+.org-logo.mono {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--glass-border);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  padding: 0;
+}
+
+.edu-item-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.edu-item-head .org-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  padding: 3px;
+}
+
 /* Experience Grouped Timeline */
 .timeline-card {
   overflow: hidden;
@@ -1388,10 +1645,11 @@ img {
 
 .timeline-row {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
-  gap: 10px 24px;
+  grid-template-columns: 162px 44px minmax(0, 1fr);
+  gap: 10px 16px;
   padding: 20px 26px;
   border-top: 1px solid var(--sep);
+  align-items: start;
 }
 
 .timeline-row:first-child {
@@ -2038,9 +2296,13 @@ dialog::backdrop {
     gap: 12px;
   }
   .timeline-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 6px 14px;
     padding: 18px 20px;
+  }
+  .timeline-date {
+    grid-column: 1 / -1;
+    padding-top: 0;
   }
   .timeline-media {
     grid-template-columns: minmax(0, 1fr);
@@ -2128,6 +2390,13 @@ dialog::backdrop {
   html {
     scroll-behavior: auto;
   }
+  .reveal-wait {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .wall-photo {
+    transform: none !important;
+  }
   *, *::before, *::after {
     transition: none !important;
     animation: none !important;
@@ -2153,6 +2422,7 @@ dialog::backdrop {
     </button>
 
     <nav class="nav-links" aria-label="Điều hướng chính" data-vi="Điều hướng chính" data-en="Main navigation">
+      <span class="nav-blob" id="navBlob" aria-hidden="true"></span>
       <a href="#gioi-thieu"><span lang="vi">Giới thiệu</span><span lang="en">About</span></a>
       <a href="#cong-trinh"><span lang="vi">Dự án</span><span lang="en">Projects</span></a>
       <a href="#bai-bao"><span lang="vi">Công bố</span><span lang="en">Publications</span></a>
@@ -2180,9 +2450,12 @@ dialog::backdrop {
         </svg>
       </button>
     </div>
+    <div class="nav-progress" aria-hidden="true"><span id="scrollBar"></span></div>
   </header>
 
-  <div id="profileCard" class="profile-card" hidden>
+  <div id="dockStatus" class="dock-status" role="status" aria-live="polite"></div>
+
+  <div id="profileCard" class="profile-card" inert>
     <div class="pop-head">
       <img src="images/chan-dung.jpg" width="58" height="58" alt="Đinh Lê Quỳnh Phương">
       <div>
@@ -2206,7 +2479,7 @@ dialog::backdrop {
     </div>
   </div>
 
-  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Điều hướng di động" data-vi="Điều hướng di động" data-en="Mobile navigation">
+  <nav id="mobileDrawer" class="mobile-drawer" inert aria-label="Điều hướng di động" data-vi="Điều hướng di động" data-en="Mobile navigation">
     <a href="#gioi-thieu"><span lang="vi">Giới thiệu</span><span lang="en">About</span></a>
     <a href="#cong-trinh"><span lang="vi">Dự án</span><span lang="en">Projects</span></a>
     <a href="#bai-bao"><span lang="vi">Công bố</span><span lang="en">Publications</span></a>
@@ -2297,7 +2570,7 @@ dialog::backdrop {
       <div class="metrics-strip">
         <a class="metric-item" href="#giai-thuong">
           <div class="metric-top">
-            <b class="metric-num">2</b>
+            <b class="metric-num" data-count="2">2</b>
             <span class="squircle sq-amber" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
             </span>
@@ -2307,7 +2580,7 @@ dialog::backdrop {
 
         <a class="metric-item" href="#bai-bao">
           <div class="metric-top">
-            <b class="metric-num">3</b>
+            <b class="metric-num" data-count="3">3</b>
             <span class="squircle sq-blue" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
             </span>
@@ -2317,7 +2590,7 @@ dialog::backdrop {
 
         <a class="metric-item" href="https://huggingface.co/quynhphuong1209" target="_blank" rel="noopener noreferrer">
           <div class="metric-top">
-            <b class="metric-num">8</b>
+            <b class="metric-num" data-count="8">8</b>
             <span class="squircle sq-teal" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
             </span>
@@ -2327,7 +2600,7 @@ dialog::backdrop {
 
         <a class="metric-item" href="#cong-trinh">
           <div class="metric-top">
-            <b class="metric-num">15</b>
+            <b class="metric-num" data-count="15">15</b>
             <span class="squircle sq-indigo" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
             </span>
@@ -2874,7 +3147,7 @@ dialog::backdrop {
       <div class="seg-scroll">
         <div class="ios-seg" id="expFilter" role="group" aria-label="Lọc kinh nghiệm" data-vi="Lọc kinh nghiệm" data-en="Filter experience">
           <span class="seg-thumb" aria-hidden="true"></span>
-          <button class="filter-btn" type="button" data-k="" aria-pressed="true"><span lang="vi">Tất cả (11)</span><span lang="en">All (11)</span></button>
+          <button class="filter-btn" type="button" data-k="" aria-pressed="true"><span lang="vi">Tất cả (12)</span><span lang="en">All (12)</span></button>
           <button class="filter-btn" type="button" data-k="nc" aria-pressed="false"><span lang="vi">Nghiên cứu</span><span lang="en">Research</span></button>
           <button class="filter-btn" type="button" data-k="tt" aria-pressed="false"><span lang="vi">Thực tập</span><span lang="en">Internships</span></button>
           <button class="filter-btn" type="button" data-k="da" aria-pressed="false"><span lang="vi">Dự án</span><span lang="en">Projects</span></button>
@@ -2884,17 +3157,19 @@ dialog::backdrop {
       <div class="card timeline-card" id="timelineList">
         <article class="timeline-row" data-k="nc">
           <div class="timeline-date"><span lang="vi">08/2026 - nay</span><span lang="en">08/2026 - present</span></div>
+          <div class="org-logo"><img src="images/logos/vinuni.jpg" width="44" height="44" loading="lazy" alt="VinUniversity"></div>
           <div class="timeline-body">
             <div class="timeline-head">
               <h3><span lang="vi">Trợ lý nghiên cứu, VinUniversity</span><span lang="en">Research Assistant, VinUniversity</span></h3>
               <span class="badge badge-accent"><span lang="vi">Nghiên cứu</span><span lang="en">Research</span></span>
             </div>
-            <p><span lang="vi">Heal Lab (PI: Dr. Pham Thanh Tung). Làm bán thời gian, từ xa.</span><span lang="en">Heal Lab (PI: Dr. Pham Thanh Tung). Part-time, remote.</span></p>
+            <p><span lang="vi">College of Health Sciences, Heal Lab (PI: Dr. Pham Thanh Tung). Bán thời gian, từ xa.</span><span lang="en">College of Health Sciences, Heal Lab (PI: Dr. Pham Thanh Tung). Part-time, remote.</span></p>
           </div>
         </article>
 
         <article class="timeline-row" data-k="da">
           <div class="timeline-date"><span lang="vi">05/2026 - nay</span><span lang="en">05/2026 - present</span></div>
+          <div class="org-logo"><img src="images/logos/nohs.jpg" width="44" height="44" loading="lazy" alt="NOHS Vietnam"></div>
           <div class="timeline-body">
             <div class="timeline-head">
               <h3><span lang="vi">Trợ lý đánh giá, Network of Health Students Vietnam</span><span lang="en">Evaluation Assistant, Network of Health Students Vietnam</span></h3>
@@ -2906,6 +3181,7 @@ dialog::backdrop {
 
         <article class="timeline-row" data-k="nc">
           <div class="timeline-date"><span lang="vi">11/2025 - nay</span><span lang="en">11/2025 - present</span></div>
+          <div class="org-logo"><img src="images/logos/huph.jpg" width="44" height="44" loading="lazy" alt="HUPH"></div>
           <div class="timeline-body">
             <div class="timeline-head">
               <h3><span lang="vi">Chủ nhiệm đề tài cấp trường, Trường Đại học Y tế công cộng</span><span lang="en">Leader of a school-level research project, HUPH</span></h3>
@@ -2917,9 +3193,10 @@ dialog::backdrop {
 
         <article class="timeline-row" data-k="tt">
           <div class="timeline-date">10/2025 - 12/2025</div>
+          <div class="org-logo"><img src="images/logos/nihe.png" width="44" height="44" loading="lazy" alt="NIHE"></div>
           <div class="timeline-body">
             <div class="timeline-head">
-              <h3><span lang="vi">Thực tập sinh, Viện Vệ sinh Dịch tễ Trung ương</span><span lang="en">Intern, National Institute of Hygiene and Epidemiology</span></h3>
+              <h3><span lang="vi">Thực tập sinh, Viện Vệ sinh Dịch tễ Trung ương (NIHE)</span><span lang="en">Intern, National Institute of Hygiene and Epidemiology (NIHE)</span></h3>
               <span class="badge badge-teal"><span lang="vi">Thực tập</span><span lang="en">Internship</span></span>
             </div>
             <p><span lang="vi">Phân tích bệnh dại và xây dựng dashboard cùng nhóm.</span><span lang="en">Rabies analysis and dashboard built as a team.</span></p>
@@ -2934,6 +3211,7 @@ dialog::backdrop {
 
         <article class="timeline-row" data-k="nc">
           <div class="timeline-date">08/2025 - 09/2025</div>
+          <div class="org-logo"><img src="images/logos/vinmec.jpg" width="44" height="44" loading="lazy" alt="Vinmec"></div>
           <div class="timeline-body">
             <div class="timeline-head">
               <h3><span lang="vi">Nghiên cứu tài liệu healthtech và medtech, Vinmec</span><span lang="en">Healthtech and medtech desk research, Vinmec</span></h3>
@@ -2945,39 +3223,43 @@ dialog::backdrop {
 
         <article class="timeline-row" data-k="tt">
           <div class="timeline-date">07/2025 - 09/2025</div>
+          <div class="org-logo"><img src="images/logos/mh-solution.jpg" width="44" height="44" loading="lazy" alt="MH Solution"></div>
           <div class="timeline-body">
             <div class="timeline-head">
               <h3><span lang="vi">Trưởng nhóm thực tập khoa học dữ liệu, MH Solution</span><span lang="en">Data Science Intern Team Lead, MH Solution</span></h3>
               <span class="badge badge-teal"><span lang="vi">Thực tập</span><span lang="en">Internship</span></span>
             </div>
-            <p><span lang="vi">Ứng dụng theo dõi người bệnh tập phục hồi chức năng và dashboard chất lượng bệnh viện theo 83 tiêu chí của Bộ Y tế.</span><span lang="en">An app for monitoring rehabilitation exercises and a hospital quality dashboard for the 83 Ministry of Health criteria.</span></p>
+            <p><span lang="vi">Hà Nội, trực tiếp. Ứng dụng theo dõi người bệnh tập phục hồi chức năng và dashboard chất lượng bệnh viện theo 83 tiêu chí của Bộ Y tế.</span><span lang="en">Hanoi, on-site. An app for monitoring rehabilitation exercises and a hospital quality dashboard for the 83 Ministry of Health criteria.</span></p>
           </div>
         </article>
 
         <article class="timeline-row" data-k="nc">
           <div class="timeline-date">03/2025 - 06/2025</div>
+          <div class="org-logo bleed"><img src="images/logos/adb.jpg" width="44" height="44" loading="lazy" alt="Asian Development Bank"></div>
           <div class="timeline-body">
             <div class="timeline-head">
               <h3><span lang="vi">Thành viên nhóm điều phối, nghiên cứu do ADB tài trợ</span><span lang="en">Leadership team member, ADB-funded research</span></h3>
               <span class="badge badge-accent"><span lang="vi">Nghiên cứu</span><span lang="en">Research</span></span>
             </div>
-            <p><span lang="vi">Tác động của thông tin dự báo ô nhiễm không khí đối với hành vi và mô hình di chuyển của sinh viên tại Hà Nội.</span><span lang="en">The impact of air pollution forecasts on student behavior and mobility in Hanoi.</span></p>
+            <p><span lang="vi">Tác động của thông tin dự báo ô nhiễm không khí đối với hành vi và mô hình di chuyển của sinh viên tại Hà Nội; thu thập dữ liệu bằng MyCap.</span><span lang="en">The impact of air pollution forecasts on student behavior and mobility in Hanoi; data collection with MyCap.</span></p>
           </div>
         </article>
 
         <article class="timeline-row" data-k="nc">
           <div class="timeline-date">11/2024 - 07/2025</div>
+          <div class="org-logo mono" aria-label="Bệnh viện Đa khoa Phạm Ngọc Thạch">PNT</div>
           <div class="timeline-body">
             <div class="timeline-head">
               <h3><span lang="vi">Điều tra viên nhập liệu, Bệnh viện Đa khoa Phạm Ngọc Thạch</span><span lang="en">Data entry investigator, Pham Ngoc Thach General Hospital</span></h3>
               <span class="badge badge-accent"><span lang="vi">Nghiên cứu</span><span lang="en">Research</span></span>
             </div>
-            <p><span lang="vi">Thu thập dữ liệu khám sức khỏe định kỳ, dùng REDCap.</span><span lang="en">Collected routine health check data using REDCap.</span></p>
+            <p><span lang="vi">Thu thập dữ liệu khám sức khỏe định kỳ sinh viên 2024-2025 và người dân phường Đông Ngạc bằng REDCap.</span><span lang="en">Collected 2024-2025 routine student health check data and Dong Ngac Ward resident data using REDCap.</span></p>
           </div>
         </article>
 
         <article class="timeline-row" data-k="da">
           <div class="timeline-date">10/2024 - 12/2024</div>
+          <div class="org-logo bleed"><img src="images/logos/kaggle.jpg" width="44" height="44" loading="lazy" alt="Kaggle"></div>
           <div class="timeline-body">
             <div class="timeline-head">
               <h3><span lang="vi">Trưởng nhóm hỗ trợ, Helmet Project trên Kaggle</span><span lang="en">Support Team Lead, Helmet Project on Kaggle</span></h3>
@@ -2989,23 +3271,37 @@ dialog::backdrop {
 
         <article class="timeline-row" data-k="nc">
           <div class="timeline-date">08/2024 - 01/2025</div>
+          <div class="org-logo"><img src="images/logos/huph.jpg" width="44" height="44" loading="lazy" alt="HUPH"></div>
           <div class="timeline-body">
             <div class="timeline-head">
               <h3><span lang="vi">Giám sát viên, điều tra PGATS 2024</span><span lang="en">Supervisor, PGATS 2024 survey</span></h3>
               <span class="badge badge-accent"><span lang="vi">Nghiên cứu</span><span lang="en">Research</span></span>
             </div>
-            <p><span lang="vi">Điều tra sử dụng thuốc lá ở người trưởng thành, hỗ trợ kỹ thuật cho các tỉnh, thành phố.</span><span lang="en">Adult tobacco survey, technical support for provinces and cities.</span></p>
+            <p><span lang="vi">Quỹ Phòng chống tác hại của thuốc lá. Điều tra sử dụng thuốc lá ở người trưởng thành, hỗ trợ kỹ thuật cho các tỉnh, thành phố.</span><span lang="en">Tobacco Harm Prevention Fund. Adult tobacco survey, technical support for provinces and cities.</span></p>
+          </div>
+        </article>
+
+        <article class="timeline-row" data-k="tt">
+          <div class="timeline-date">06/2024 - 10/2024</div>
+          <div class="org-logo"><img src="images/logos/ghd.png" width="44" height="44" loading="lazy" alt="Công ty Cổ phần Đầu tư và Công nghệ GHD"></div>
+          <div class="timeline-body">
+            <div class="timeline-head">
+              <h3><span lang="vi">Thực tập sinh lập trình Web (Back-end, Front-end), Công ty CP Đầu tư và Công nghệ GHD</span><span lang="en">Back-end &amp; Front-end Web Developer Intern, GHD Investment and Technology JSC</span></h3>
+              <span class="badge badge-teal"><span lang="vi">Thực tập</span><span lang="en">Internship</span></span>
+            </div>
+            <p><span lang="vi">Thực tập toàn thời gian tại Hà Nội. Phát triển web với C#, ASP.NET MVC, JavaScript, HTML, Bootstrap, AJAX, jQuery và SQL Server.</span><span lang="en">Full-time, on-site in Hanoi. Web development using C#, ASP.NET MVC, JavaScript, HTML, Bootstrap, AJAX, jQuery and SQL Server.</span></p>
           </div>
         </article>
 
         <article class="timeline-row" data-k="tt">
           <div class="timeline-date">05/2024 - 06/2024</div>
+          <div class="org-logo"><img src="images/logos/huph.jpg" width="44" height="44" loading="lazy" alt="HUPH"></div>
           <div class="timeline-body">
             <div class="timeline-head">
               <h3><span lang="vi">Thực tập sinh viên, Trường Đại học Y tế công cộng</span><span lang="en">Student intern, Hanoi University of Public Health</span></h3>
               <span class="badge badge-teal"><span lang="vi">Thực tập</span><span lang="en">Internship</span></span>
             </div>
-            <p><span lang="vi">Dùng SQL Server Management Studio và Microsoft Excel.</span><span lang="en">Used SQL Server Management Studio and Microsoft Excel.</span></p>
+            <p><span lang="vi">Dùng SQL Server Management Studio, Microsoft Excel và Power BI.</span><span lang="en">Used SQL Server Management Studio, Microsoft Excel and Power BI.</span></p>
           </div>
         </article>
       </div>
@@ -3033,8 +3329,8 @@ dialog::backdrop {
               <span lang="en">23rd National Youth Science and Technology Conference of the Health Sector</span>
             </h3>
             <div class="award-stats">
-              <div class="award-stat"><b>454</b><span><span lang="vi">báo cáo</span><span lang="en">reports</span></span></div>
-              <div class="award-stat"><b>36</b><span><span lang="vi">chuyên ngành</span><span lang="en">fields</span></span></div>
+              <div class="award-stat"><b data-count="454">454</b><span><span lang="vi">báo cáo</span><span lang="en">reports</span></span></div>
+              <div class="award-stat"><b data-count="36">36</b><span><span lang="vi">chuyên ngành</span><span lang="en">fields</span></span></div>
             </div>
             <p>
               <span lang="vi">Báo cáo viên, ngày 11 đến 13/11/2026. Người hướng dẫn: TS. Trần Hồng Việt, CN. Nguyễn Thị Thùy Chi.</span>
@@ -3061,8 +3357,8 @@ dialog::backdrop {
               <span lang="en">HUPH Youth Science and Technology Conference</span>
             </h3>
             <div class="award-stats">
-              <div class="award-stat"><b>31</b><span><span lang="vi">báo cáo</span><span lang="en">reports</span></span></div>
-              <div class="award-stat"><b>1</b><span><span lang="vi">giải Nhất</span><span lang="en">First Prize</span></span></div>
+              <div class="award-stat"><b data-count="31">31</b><span><span lang="vi">báo cáo</span><span lang="en">reports</span></span></div>
+              <div class="award-stat"><b data-count="1">1</b><span><span lang="vi">giải Nhất</span><span lang="en">First Prize</span></span></div>
             </div>
             <p>
               <span lang="vi">Chủ nhiệm đề tài, ngày 01/07/2026 tại Hà Nội.</span>
@@ -3108,7 +3404,7 @@ dialog::backdrop {
             </div>
             <div class="honor-item">
               <b><span lang="vi">Top 40 đội Việt Nam, Harvard HSIL Hackathon lần thứ 7</span><span lang="en">Top 40 teams in Vietnam, 7th Harvard HSIL Hackathon</span></b>
-              <span><span lang="vi">Hub Việt Nam, 04/2026</span><span lang="en">Vietnam Hub, April 2026</span></span>
+              <span><span lang="vi">SentinAI - Mạng lưới cảnh báo dịch sớm phi tập trung (Hub Việt Nam, 04/2026)</span><span lang="en">SentinAI - Decentralized Early Disease Warning System (Vietnam Hub, April 2026)</span></span>
             </div>
           </div>
         </div>
@@ -3144,11 +3440,11 @@ dialog::backdrop {
           <div class="honor-items">
             <div class="honor-item">
               <b><span lang="vi">Học bổng loại Xuất sắc</span><span lang="en">Excellent-level merit scholarship</span></b>
-              <span><span lang="vi">Trường Đại học Y tế công cộng</span><span lang="en">Hanoi University of Public Health</span></span>
+              <span><span lang="vi">Trường Đại học Y tế công cộng (Kỳ II năm học 2025-2026)</span><span lang="en">Hanoi University of Public Health (Semester II, 2025-2026)</span></span>
             </div>
             <div class="honor-item">
               <b><span lang="vi">Học bổng loại Giỏi, hai lần</span><span lang="en">Very Good-level merit scholarship, twice</span></b>
-              <span><span lang="vi">Trường Đại học Y tế công cộng</span><span lang="en">Hanoi University of Public Health</span></span>
+              <span><span lang="vi">Trường Đại học Y tế công cộng (Kỳ II 2024-2025 và Kỳ I 2025-2026)</span><span lang="en">Hanoi University of Public Health (Semester II 2024-2025 and Semester I 2025-2026)</span></span>
             </div>
           </div>
         </div>
@@ -3169,12 +3465,18 @@ dialog::backdrop {
         </button>
         <div class="edu-details">
           <div class="edu-item">
-            <span class="badge badge-accent" style="margin-bottom:8px">09/2022 - 09/2026</span>
-            <h3><span lang="vi">Cử nhân Khoa học dữ liệu, loại Giỏi</span><span lang="en">Bachelor of Data Science, Very Good</span></h3>
+            <div class="edu-item-head">
+              <div class="org-logo"><img src="images/logos/huph.jpg" width="38" height="38" loading="lazy" alt="HUPH"></div>
+              <span class="badge badge-accent">09/2022 - 09/2026</span>
+            </div>
+            <h3><span lang="vi">Cử nhân Khoa học dữ liệu, loại Giỏi (GPA 3.25/4.0)</span><span lang="en">Bachelor of Data Science, Very Good (GPA 3.25/4.0)</span></h3>
             <p><span lang="vi">Trường Đại học Y tế công cộng (HUPH), Hà Nội. Lễ tốt nghiệp ngày 12/09/2026.</span><span lang="en">Hanoi University of Public Health (HUPH). Graduated on 12 September 2026.</span></p>
           </div>
           <div class="edu-item">
-            <span class="badge badge-teal" style="margin-bottom:8px">05/2026 - 10/2026</span>
+            <div class="edu-item-head">
+              <div class="org-logo"><img src="images/logos/vinuni.jpg" width="38" height="38" loading="lazy" alt="VinUniversity"></div>
+              <span class="badge badge-teal">05/2026 - 10/2026</span>
+            </div>
             <h3><span lang="vi">Đào tạo Nhân tài AI Thực Chiến, khóa 3</span><span lang="en">AI in Action talent program, cohort 3</span></h3>
             <p><span lang="vi">VinUniversity. Thực hành đánh giá AI, hệ đa tác tử, guardrails và AI có trách nhiệm.</span><span lang="en">VinUniversity. Hands-on AI evaluation, multi-agent systems, guardrails and responsible AI.</span></p>
           </div>
@@ -3193,9 +3495,11 @@ dialog::backdrop {
           <div class="tag-list">
             <span class="tag">Python</span>
             <span class="tag">R</span>
+            <span class="tag">RStudio</span>
             <span class="tag">MySQL</span>
             <span class="tag">SQL Server</span>
             <span class="tag">REDCap</span>
+            <span class="tag">MyCap</span>
             <span class="tag">Excel</span>
           </div>
         </div>
@@ -3211,6 +3515,7 @@ dialog::backdrop {
             <span class="tag">PyTorch</span>
             <span class="tag">MediaPipe Pose</span>
             <span class="tag">LLM</span>
+            <span class="tag">LLMOps</span>
             <span class="tag">Fine-tuning</span>
             <span class="tag">TensorFlow</span>
             <span class="tag"><span lang="vi">Chuỗi thời gian</span><span lang="en">Time series</span></span>
@@ -3229,7 +3534,11 @@ dialog::backdrop {
             <span class="tag">R Shiny</span>
             <span class="tag">Power BI</span>
             <span class="tag">Apache Superset</span>
-            <span class="tag">Web</span>
+            <span class="tag">C#</span>
+            <span class="tag">ASP.NET MVC</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">Bootstrap</span>
             <span class="tag">Firebase</span>
             <span class="tag">PHP</span>
             <span class="tag">Jupyter</span>
@@ -3261,11 +3570,11 @@ dialog::backdrop {
             </li>
             <li>
               <b>Google AI Essentials</b>
-              <span>Coursera, 03/2026</span>
+              <span>Coursera, 03/2026 - <a href="https://www.credly.com/earner/earned/badge/0761fca7-f1ec-4098-964b-a00f62a1faed" target="_blank" rel="noopener noreferrer">Credly</a></span>
             </li>
             <li>
               <b>Google Data Analytics Professional Certificate</b>
-              <span>Coursera, 08/2024</span>
+              <span>Coursera, 08/2024 - <a href="https://www.credly.com/badges/77cd7ae2-65c7-448d-a95d-7161ffd6d335/linked_in_profile" target="_blank" rel="noopener noreferrer">Credly</a></span>
             </li>
             <li>
               <b><span lang="vi">Đào tạo Nhân tài AI Thực Chiến, khóa 3</span><span lang="en">AI in Action talent program, cohort 3</span></b>
@@ -3292,6 +3601,10 @@ dialog::backdrop {
             <li>
               <b><span lang="vi">Quan sát viên trẻ, trại thanh niên toàn quốc NGƯỚC</span><span lang="en">Youth Observer, NGUOC National Grand Youthcamp</span></b>
               <span>05/2023 - 06/2023</span>
+            </li>
+            <li>
+              <b><span lang="vi">Đại biểu và tham dự hội nghị khoa học</span><span lang="en">Scientific conference delegate</span></b>
+              <span><span lang="vi">IFMSA August Meeting 2026 (SCOPH), VinFuture Prize 2025, AI4Health 2025, Hội nghị quốc gia phòng chống bệnh dại 2025</span><span lang="en">IFMSA August Meeting 2026 (SCOPH), VinFuture Prize 2025, AI4Health 2025, National Rabies Prevention Conference 2025</span></span>
             </li>
           </ul>
         </div>
@@ -3651,6 +3964,40 @@ dialog::backdrop {
   function $(id) { return document.getElementById(id); }
   function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+
+  /* Apple View Transitions Morph Helper */
+  var activeVT = null;
+  function morph(fn) {
+    if (reduced || !document.startViewTransition) {
+      fn();
+      return Promise.resolve();
+    }
+    try {
+      activeVT = document.startViewTransition(fn);
+      return Promise.race([
+        activeVT.finished.catch(function () {}),
+        new Promise(function (resolve) { setTimeout(resolve, 900); })
+      ]);
+    } catch (e) {
+      fn();
+      return Promise.resolve();
+    }
+  }
+
+  /* Dynamic Status Pill Toast */
+  var dockStatus = $('dockStatus');
+  var statusTimer = null;
+  function flashStatus(viText, enText) {
+    if (!dockStatus) return;
+    clearTimeout(statusTimer);
+    dockStatus.textContent = root.lang === 'en' ? enText : viText;
+    dockStatus.classList.add('show');
+    statusTimer = setTimeout(function () {
+      dockStatus.classList.remove('show');
+    }, 1650);
+  }
 
   /* Segmented Control Sliding Thumb */
   var segUpdaters = [];
@@ -3665,7 +4012,24 @@ dialog::backdrop {
     segUpdaters.forEach(function (fn) { fn(); });
   }
 
-  /* Language & Theme */
+  /* Floating Nav Sliding Active Blob */
+  var navBlob = $('navBlob');
+  var topNavLinks = all('.nav-links a');
+  var drawerLinks = all('.mobile-drawer a');
+  var currentNavId = '';
+  function positionNavBlob() {
+    if (!navBlob) return;
+    var active = currentNavId ? document.querySelector('.nav-links a[href="#' + currentNavId + '"]') : null;
+    if (!active || active.offsetWidth === 0) {
+      navBlob.style.opacity = '0';
+      return;
+    }
+    navBlob.style.width = active.offsetWidth + 'px';
+    navBlob.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+    navBlob.style.opacity = '1';
+  }
+
+  /* Language & Theme with Morphing */
   function syncAria() {
     var lang = root.lang === 'en' ? 'en' : 'vi';
     all('[data-vi]').forEach(function (el) {
@@ -3682,17 +4046,37 @@ dialog::backdrop {
   }
 
   $('lang').addEventListener('click', function () {
-    root.lang = root.lang === 'vi' ? 'en' : 'vi';
-    save('lang', root.lang);
-    syncAria();
-    requestAnimationFrame(refreshSegs);
+    morph(function () {
+      root.lang = root.lang === 'vi' ? 'en' : 'vi';
+      save('lang', root.lang);
+      syncAria();
+    }).then(function () {
+      requestAnimationFrame(function () {
+        refreshSegs();
+        positionNavBlob();
+      });
+      flashStatus('Tiếng Việt', 'English');
+    });
   });
 
-  $('mode').addEventListener('click', function () {
+  $('mode').addEventListener('click', function (ev) {
+    var btn = $('mode');
+    var rect = btn.getBoundingClientRect();
+    var tx = Math.round(rect.left + rect.width / 2);
+    var ty = Math.round(rect.top + rect.height / 2);
+    root.style.setProperty('--tx', tx + 'px');
+    root.style.setProperty('--ty', ty + 'px');
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    root.style.colorScheme = next;
-    save('mode', next);
+    root.classList.add('theme-reveal');
+    morph(function () {
+      root.setAttribute('data-theme', next);
+      root.style.colorScheme = next;
+      save('mode', next);
+    }).then(function () {
+      root.classList.remove('theme-reveal');
+      if (reduced) drawStaticSky();
+      flashStatus(next === 'dark' ? 'Chế độ tối' : 'Chế độ sáng', next === 'dark' ? 'Dark mode' : 'Light mode');
+    });
   });
 
   if (window.matchMedia) {
@@ -3710,24 +4094,26 @@ dialog::backdrop {
   }
   syncAria();
 
-  /* Profile Popover & Mobile Drawer */
+  /* Profile Popover & Mobile Drawer with Spring Morph */
   var profileBtn = $('profileBtn');
   var profileCard = $('profileCard');
   var menuBtn = $('menuToggle');
   var drawer = $('mobileDrawer');
 
   function setProfile(open) {
-    profileCard.hidden = !open;
+    profileCard.classList.toggle('is-open', open);
+    profileCard.inert = !open;
     profileBtn.setAttribute('aria-expanded', String(open));
   }
   function setDrawer(open) {
     drawer.classList.toggle('open', open);
+    drawer.inert = !open;
     menuBtn.setAttribute('aria-expanded', String(open));
   }
 
   profileBtn.addEventListener('click', function (e) {
     e.stopPropagation();
-    var open = profileCard.hidden;
+    var open = !profileCard.classList.contains('is-open');
     setDrawer(false);
     setProfile(open);
   });
@@ -3741,7 +4127,7 @@ dialog::backdrop {
     if (e.target.closest('a')) setDrawer(false);
   });
   document.addEventListener('click', function (e) {
-    if (!profileCard.hidden && !profileCard.contains(e.target) && !profileBtn.contains(e.target)) {
+    if (profileCard.classList.contains('is-open') && !profileCard.contains(e.target) && !profileBtn.contains(e.target)) {
       setProfile(false);
     }
     if (drawer.classList.contains('open') && !drawer.contains(e.target) && !menuBtn.contains(e.target)) {
@@ -3750,22 +4136,25 @@ dialog::backdrop {
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (!profileCard.hidden) { setProfile(false); profileBtn.focus(); }
+      if (profileCard.classList.contains('is-open')) { setProfile(false); profileBtn.focus(); }
       if (drawer.classList.contains('open')) { setDrawer(false); menuBtn.focus(); }
     }
   });
 
-  /* Scrollspy */
-  var navLinks = all('.nav-links a, .mobile-drawer a');
+  /* Scrollspy + Scroll Progress Bar */
+  var scrollBar = $('scrollBar');
   var sectionIds = ['gioi-thieu', 'cong-trinh', 'bai-bao', 'kinh-nghiem', 'giai-thuong', 'lien-he'];
   var sections = sectionIds.map(function (id) { return $(id); }).filter(Boolean);
   function updateActiveNav(id) {
-    navLinks.forEach(function (a) {
-      var active = a.getAttribute('href') === '#' + id;
+    if (currentNavId === id) return;
+    currentNavId = id;
+    topNavLinks.concat(drawerLinks).forEach(function (a) {
+      var active = !!id && a.getAttribute('href') === '#' + id;
       a.classList.toggle('active', active);
       if (active) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
+    positionNavBlob();
   }
   if ('IntersectionObserver' in window && sections.length) {
     var io = new IntersectionObserver(function (entries) {
@@ -3775,18 +4164,98 @@ dialog::backdrop {
     }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
     sections.forEach(function (s) { io.observe(s); });
   }
-  window.addEventListener('scroll', function () {
-    var docBottom = document.documentElement.scrollHeight - window.innerHeight;
-    if (docBottom > 0 && window.scrollY >= docBottom - 40) updateActiveNav('lien-he');
-    else if (window.scrollY < 160) {
-      navLinks.forEach(function (a) {
-        a.classList.remove('active');
-        a.removeAttribute('aria-current');
-      });
-    }
-  }, { passive: true });
+  function onScroll() {
+    var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var prog = Math.max(0, Math.min(1, window.scrollY / docH));
+    if (scrollBar) scrollBar.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
+    if (window.scrollY >= docH - 40) updateActiveNav('lien-he');
+    else if (window.scrollY < 140) updateActiveNav('');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  /* iOS Segmented Filter Controls */
+  /* Choreographed Scroll Reveals & Animated Counters */
+  var revealSel = '.metric-item, .bio-card, .news-card, .project-card, .mini-project, .group-card, .timeline-card, .award-card, .award-wide, .honors-card, .edu-feature, .skill-card, .list-card, .gallery-item, .contact-card';
+  var revealItems = all(revealSel);
+  function animateCount(el) {
+    if (el.dataset.counted) return;
+    el.dataset.counted = '1';
+    var target = parseInt(el.dataset.count, 10);
+    if (isNaN(target) || reduced) return;
+    var t0 = performance.now();
+    var dur = 950;
+    function step(now) {
+      var k = Math.max(0, Math.min(1, (now - t0) / dur));
+      var eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (k < 1) requestAnimationFrame(step);
+      else el.textContent = String(target);
+    }
+    requestAnimationFrame(step);
+  }
+  function revealEl(el) {
+    el.classList.remove('reveal-wait');
+    el.classList.add('reveal-in');
+    var nums = el.querySelectorAll('[data-count]');
+    for (var i = 0; i < nums.length; i++) animateCount(nums[i]);
+  }
+  if (!reduced && 'IntersectionObserver' in window) {
+    var batch = 0;
+    var revIO = new IntersectionObserver(function (entries) {
+      batch = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.style.setProperty('--stagger', String(Math.min(5, batch++)));
+        revealEl(el);
+        revIO.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.02 });
+    revealItems.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.05 && rect.bottom > 0) {
+        revealEl(el);
+      } else {
+        el.classList.add('reveal-wait');
+        revIO.observe(el);
+      }
+    });
+    window.addEventListener('scroll', function () {
+      revealItems.forEach(function (el) {
+        if (!el.classList.contains('reveal-wait')) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.02) {
+          revealEl(el);
+          revIO.unobserve(el);
+        }
+      });
+    }, { passive: true });
+  }
+
+  /* VisionOS / Liquid Glass 3D Tilt & Specular Sheen */
+  if (!reduced && canHover) {
+    var tiltItems = all('.metric-item, .project-card, .award-card, .hero-portrait-frame');
+    tiltItems.forEach(function (card) {
+      card.classList.add('glass-tilt');
+      card.addEventListener('pointermove', function (e) {
+        var b = card.getBoundingClientRect();
+        var x = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width));
+        var y = Math.max(0, Math.min(1, (e.clientY - b.top) / b.height));
+        card.classList.add('tilting');
+        card.style.setProperty('--ry', ((x - 0.5) * 7).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - y) * 7).toFixed(2) + 'deg');
+        card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', function () {
+        card.classList.remove('tilting');
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  /* iOS Segmented Filter Controls with Morph Reflow */
   function bindFilter(barId, itemSel) {
     var bar = $(barId);
     if (!bar) return;
@@ -3795,65 +4264,153 @@ dialog::backdrop {
       var btn = e.target.closest('button');
       if (!btn) return;
       var k = btn.dataset.k;
+      var items = all(itemSel);
       all('#' + barId + ' button').forEach(function (b) {
         b.setAttribute('aria-pressed', String(b === btn));
       });
       positionThumb(bar);
-      all(itemSel).forEach(function (item) {
-        var tags = (item.dataset.k || '').split(/\s+/);
-        item.hidden = !!k && tags.indexOf(k) === -1;
+      items.forEach(function (el, idx) {
+        el.style.viewTransitionName = barId + '-' + idx;
       });
+      var count = 0;
+      morph(function () {
+        items.forEach(function (item) {
+          var tags = (item.dataset.k || '').split(/\s+/);
+          var hide = !!k && tags.indexOf(k) === -1;
+          item.hidden = hide;
+          if (!hide) {
+            revealEl(item);
+            count++;
+          }
+        });
+      }).then(function () {
+        items.forEach(function (el) { el.style.viewTransitionName = ''; });
+      });
+      flashStatus(count + ' mục', count + ' items');
     });
   }
   bindFilter('projFilter', '#moreProjects .mini-project');
   bindFilter('expFilter', '#timelineList .timeline-row');
-  window.addEventListener('resize', function () { requestAnimationFrame(refreshSegs); });
-  requestAnimationFrame(refreshSegs);
+  window.addEventListener('resize', function () {
+    requestAnimationFrame(function () {
+      refreshSegs();
+      positionNavBlob();
+    });
+  });
+  requestAnimationFrame(function () {
+    refreshSegs();
+    positionNavBlob();
+  });
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { requestAnimationFrame(refreshSegs); });
+    document.fonts.ready.then(function () {
+      requestAnimationFrame(function () {
+        refreshSegs();
+        positionNavBlob();
+      });
+    });
   }
 
-  /* Gallery Expand Toggle */
+  /* Gallery Expand Toggle with Morph */
   var toggleGallery = $('toggleGallery');
   if (toggleGallery) {
     toggleGallery.addEventListener('click', function () {
       var expanded = toggleGallery.getAttribute('aria-expanded') === 'true';
       var next = !expanded;
-      toggleGallery.setAttribute('aria-expanded', String(next));
-      all('.extra-moment').forEach(function (el) { el.hidden = !next; });
-      toggleGallery.querySelector('.more-label').hidden = next;
-      toggleGallery.querySelector('.less-label').hidden = !next;
+      var extras = all('.extra-moment');
+      extras.forEach(function (el, i) { el.style.viewTransitionName = 'gal-' + i; });
+      morph(function () {
+        toggleGallery.setAttribute('aria-expanded', String(next));
+        extras.forEach(function (el) {
+          el.hidden = !next;
+          if (next) revealEl(el);
+        });
+        toggleGallery.querySelector('.more-label').hidden = next;
+        toggleGallery.querySelector('.less-label').hidden = !next;
+      }).then(function () {
+        extras.forEach(function (el) { el.style.viewTransitionName = ''; });
+      });
     });
   }
 
-  /* Project Detail Sheet */
+  /* Card-to-Sheet & Photo-to-Lightbox Morphing */
   var sheet = $('sheet');
   var sheetBody = $('sheetBody');
-  var lastTrigger = null;
+  var box = $('box');
+  var boxImg = $('boxImg');
+  var boxCap = $('boxCap');
+  var morphFrom = null;
+  var morphFocus = null;
+  var morphBusy = false;
+  var dragAte = false;
 
-  all('.sheet-trigger').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var tpl = $('d' + btn.dataset.i);
-      if (!tpl) return;
-      lastTrigger = btn;
+  function openMorph(srcEl, focusEl, dlg, targetEl, name, fillFn) {
+    if (morphBusy) return;
+    morphBusy = true;
+    morphFrom = srcEl;
+    morphFocus = focusEl;
+    srcEl.style.viewTransitionName = name;
+    morph(function () {
+      srcEl.style.viewTransitionName = '';
+      fillFn();
+      dlg.showModal();
+      targetEl.style.viewTransitionName = name;
+    }).then(function () {
+      morphBusy = false;
+    });
+  }
+
+  function closeMorph(dlg, targetEl, name) {
+    if (!dlg.open) return;
+    if (morphBusy && activeVT) {
+      try { activeVT.skipTransition(); } catch (e) {}
+    }
+    morphBusy = true;
+    var srcEl = morphFrom;
+    var focusEl = morphFocus;
+    morphFrom = null;
+    morphFocus = null;
+    morph(function () {
+      targetEl.style.viewTransitionName = '';
+      dlg.close();
+      if (srcEl && !srcEl.hidden) srcEl.style.viewTransitionName = name;
+    }).then(function () {
+      if (srcEl) srcEl.style.viewTransitionName = '';
+      if (focusEl && focusEl.focus) focusEl.focus({ preventScroll: true });
+      morphBusy = false;
+    });
+  }
+
+  function openProjectSheet(triggerEl, projectId) {
+    var tpl = $('d' + projectId);
+    if (!tpl) return;
+    var card = triggerEl.closest('.project-card, .mini-project') || triggerEl;
+    openMorph(card, triggerEl, sheet, sheet, 'morph-sheet', function () {
       sheetBody.innerHTML = '';
       sheetBody.appendChild(tpl.content.cloneNode(true));
       sheetBody.scrollTop = 0;
-      sheet.showModal();
+    });
+  }
+
+  all('.sheet-trigger').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openProjectSheet(btn, btn.dataset.i);
+    });
+  });
+  all('.project-card, .mini-project').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, button, .zoom-btn')) return;
+      var trig = card.querySelector('.sheet-trigger');
+      if (trig) openProjectSheet(trig, trig.dataset.i);
     });
   });
 
   function closeSheet() {
-    if (!sheet.open) return;
-    sheet.close();
-    if (lastTrigger) {
-      lastTrigger.focus({ preventScroll: true });
-      lastTrigger = null;
-    }
+    closeMorph(sheet, sheet, 'morph-sheet');
   }
   $('sheetClose').addEventListener('click', closeSheet);
   sheet.addEventListener('click', function (e) {
-    if (e.target === sheet) closeSheet();
+    if (!dragAte && e.target === sheet) closeSheet();
   });
   sheet.addEventListener('cancel', function (e) {
     e.preventDefault();
@@ -3861,11 +4418,6 @@ dialog::backdrop {
   });
 
   /* Bilingual Lightbox */
-  var box = $('box');
-  var boxImg = $('boxImg');
-  var boxCap = $('boxCap');
-  var lastZoom = null;
-
   function getCaption(btn, img) {
     var lang = root.lang === 'en' ? 'en' : 'vi';
     var attr = lang === 'en' ? btn.dataset.capEn : btn.dataset.capVi;
@@ -3879,40 +4431,100 @@ dialog::backdrop {
   }
 
   all('.zoom-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
       var img = btn.querySelector('img');
       if (!img) return;
-      lastZoom = btn;
       var caption = getCaption(btn, img);
-      boxImg.src = img.currentSrc || img.src;
-      boxImg.alt = caption;
-      boxCap.textContent = caption;
-      box.showModal();
+      openMorph(img, btn, box, boxImg, 'morph-photo', function () {
+        boxImg.src = img.currentSrc || img.src;
+        boxImg.alt = caption;
+        boxCap.textContent = caption;
+      });
     });
   });
 
   function closeBox() {
-    if (!box.open) return;
-    box.close();
-    if (lastZoom) {
-      lastZoom.focus({ preventScroll: true });
-      lastZoom = null;
-    }
+    closeMorph(box, boxImg, 'morph-photo');
   }
   $('boxClose').addEventListener('click', closeBox);
   box.addEventListener('click', function (e) {
-    if (e.target === box) closeBox();
+    if (!dragAte && e.target === box) closeBox();
   });
   box.addEventListener('cancel', function (e) {
     e.preventDefault();
     closeBox();
   });
 
-  /* Live Photorealistic Perseid Meteor Shower & Twinkling Starlight */
+  /* Swipe-Down to Dismiss Sheet & Lightbox */
+  function bindSwipeClose(dlg, handleSel, moveEl, onDismiss) {
+    var startY = null;
+    var dy = 0;
+    dlg.addEventListener('pointerdown', function (e) {
+      if (!e.target.closest(handleSel) || e.target.closest('button, a')) return;
+      startY = e.clientY;
+      dy = 0;
+      dragAte = false;
+      moveEl.style.transition = 'none';
+    });
+    dlg.addEventListener('pointermove', function (e) {
+      if (startY === null) return;
+      dy = Math.max(0, e.clientY - startY);
+      moveEl.style.transform = 'translateY(' + dy + 'px) scale(' + (1 - Math.min(0.12, dy / 1900)).toFixed(3) + ')';
+    });
+    function finish() {
+      if (startY === null) return;
+      startY = null;
+      moveEl.style.transition = 'transform 0.42s var(--spring-bounce)';
+      moveEl.style.transform = '';
+      if (dy > 8) {
+        dragAte = true;
+        setTimeout(function () { dragAte = false; }, 80);
+      }
+      if (dy > 95) onDismiss();
+    }
+    dlg.addEventListener('pointerup', finish);
+    dlg.addEventListener('pointercancel', finish);
+  }
+  bindSwipeClose(sheet, '.sheet-header', sheet, closeSheet);
+  bindSwipeClose(box, '#boxImg', boxImg, closeBox);
+  boxImg.draggable = false;
+
+  /* Live Photorealistic Perseid Meteor Shower, Depth Parallax & Click Starlight */
   var sky = $('meteorSky');
+  var wallPhotos = all('.wall-photo');
+  var ptrX = 0;
+  var ptrY = 0;
+  var curX = 0;
+  var curY = 0;
+  var sparks = [];
+
+  if (!reduced) {
+    window.addEventListener('pointermove', function (e) {
+      ptrX = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
+      ptrY = (e.clientY / Math.max(1, window.innerHeight)) - 0.5;
+    }, { passive: true });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('a, button') || (!e.clientX && !e.clientY)) return;
+      var now = performance.now();
+      for (var i = 0; i < 4; i++) {
+        var ang = (Math.PI * 2 / 4) * i + Math.random() * 0.6;
+        var dist = 16 + Math.random() * 20;
+        sparks.push({
+          t0: now,
+          x: e.clientX,
+          y: e.clientY,
+          dx: Math.cos(ang) * dist,
+          dy: Math.sin(ang) * dist,
+          r: 1.4 + Math.random() * 1.1
+        });
+      }
+    });
+  }
+
+  var drawStaticSky = function () {};
   if (sky && sky.getContext) {
     var ctx = sky.getContext('2d');
-    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var stars = [];
     var meteors = [];
     var nextMeteor = 0;
@@ -3927,13 +4539,14 @@ dialog::backdrop {
       sky.width = Math.round(w * dpr);
       sky.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.min(60, Math.max(36, Math.round(w * h / 22000)));
+      var count = Math.min(64, Math.max(38, Math.round(w * h / 21000)));
       stars = [];
       for (var i = 0; i < count; i++) {
         stars.push({
           x: Math.random() * w,
           y: Math.random() * h * 0.78,
           r: 0.45 + Math.random() * 0.85,
+          z: 0.3 + Math.random() * 0.9,
           phase: Math.random() * Math.PI * 2,
           speed: 0.35 + Math.random() * 0.85,
           alpha: 0.35 + Math.random() * 0.55,
@@ -3969,13 +4582,27 @@ dialog::backdrop {
       var dark = root.getAttribute('data-theme') === 'dark';
       var modeScale = dark ? 1 : 0.38;
 
+      if (!reduced) {
+        curX += (ptrX - curX) * 0.06;
+        curY += (ptrY - curY) * 0.06;
+        var scrollShift = -Math.min(18, window.scrollY * 0.012);
+        var px = (-curX * 18).toFixed(2) + 'px';
+        var py = (-curY * 12 + scrollShift).toFixed(2) + 'px';
+        for (var wp = 0; wp < wallPhotos.length; wp++) {
+          wallPhotos[wp].style.setProperty('--px', px);
+          wallPhotos[wp].style.setProperty('--py', py);
+        }
+      }
+
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
         var tw = 0.55 + 0.45 * Math.sin(now / 1000 * s.speed + s.phase);
+        var sx = s.x - curX * 22 * s.z;
+        var sy = s.y - curY * 14 * s.z;
         ctx.globalAlpha = s.alpha * tw * modeScale;
         ctx.fillStyle = dark ? s.color : '#FFFFFF';
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -4042,10 +4669,26 @@ dialog::backdrop {
           ctx.fill();
         }
         meteors = alive;
+
+        var liveSparks = [];
+        for (var k = 0; k < sparks.length; k++) {
+          var sp = sparks[k];
+          var sk = (now - sp.t0) / 700;
+          if (sk >= 1) continue;
+          liveSparks.push(sp);
+          var ease = 1 - Math.pow(1 - sk, 3);
+          ctx.globalAlpha = (1 - sk) * (dark ? 0.85 : 0.45);
+          ctx.fillStyle = dark ? '#E8F3FF' : '#007AFF';
+          ctx.beginPath();
+          ctx.arc(sp.x + sp.dx * ease, sp.y + sp.dy * ease, sp.r * (1 - sk * 0.4), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        sparks = liveSparks;
       }
       ctx.globalAlpha = 1;
     }
 
+    drawStaticSky = function () { drawSky(1000); };
     sizeSky();
     if ('ResizeObserver' in window) {
       new ResizeObserver(sizeSky).observe(sky);
