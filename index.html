@@ -2450,6 +2450,7 @@ dialog::backdrop {
 @media (max-width: 1100px) {
   .nav-links { display: none; }
   .menu-btn { display: inline-flex; }
+  .mobile-drawer { max-height: calc(100vh - 92px); max-height: calc(100dvh - 92px); overflow-y: auto; overscroll-behavior: contain; }
 }
 @media (min-width: 1101px) {
   .nav-links a { padding-inline: 8px; font-size: .8438rem; }
@@ -5022,6 +5023,13 @@ dialog::backdrop {
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#job-"]'); if (a) foldJobs(true);
   }, true);
+  /* Mở link trực tiếp tới một kinh nghiệm, hoặc bấm lùi và tiến */
+  function openHash() {
+    var row = /^#job-[a-z]+$/.test(location.hash) && q(location.hash);
+    if (row) { foldJobs(true); row.scrollIntoView(); }
+  }
+  openHash();
+  addEventListener('hashchange', openHash);
 
   /* Phần đang xem */
   function chapter() {
