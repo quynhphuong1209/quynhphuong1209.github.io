@@ -228,11 +228,11 @@ html[lang=vi] [lang=en],html[lang=en] [lang=vi]{display:none!important}
 .sat.s1{background:#077a80}.sat.s2{background:#c2185b}.sat.s3{background:#1d3f6b}
 .acap{display:none}
 .ring3d.album{display:block;position:relative;height:470px;overflow:visible;perspective:1300px;padding:0;touch-action:pan-y;cursor:grab;user-select:none}.ring3d:active{cursor:grabbing}
-.ring3d figure{position:absolute;left:50%;top:14px;width:270px;margin-left:-135px;will-change:transform}
-.ring3d.album .zoom,.ring3d.album .zoom img{width:270px;height:400px;max-width:none}.ring3d .zoom{border-radius:32px;box-shadow:0 18px 44px rgb(0 15 40/.35);cursor:inherit}.ring3d .zoom img{object-fit:cover;pointer-events:none}
+.ring3d.album figure{position:absolute;left:50%;top:50%;width:var(--fw);height:var(--fh);margin:calc(var(--fh)/-2) 0 0 calc(var(--fw)/-2);will-change:transform}
+.ring3d.album .zoom,.ring3d.album .zoom img{width:100%;height:100%;max-width:none}.ring3d .zoom{border-radius:32px;box-shadow:0 18px 44px rgb(0 15 40/.35);cursor:inherit}.ring3d .zoom img{object-fit:cover;pointer-events:none}
 .ring3d figcaption{display:none}.ring3d+.acap{display:block;margin:auto;text-align:center;font-weight:600;min-height:3em}
 #ky-niem,.hero{overflow-x:clip}
-@media(max-width:800px){.orb{width:min(100%,400px)}.sat{font-size:.75rem;padding:8px 11px}.ring3d.album{height:360px;perspective:900px}.ring3d figure{width:200px;margin-left:-100px}.ring3d.album .zoom,.ring3d.album .zoom img{width:200px;height:300px}.arr{display:flex}.arr button{width:44px;height:44px}}
+@media(max-width:800px){.orb{width:min(100%,400px)}.sat{font-size:.75rem;padding:8px 11px}.ring3d.album{height:360px;perspective:900px}.arr{display:flex}.arr button{width:44px;height:44px}}
 /* Bình yên */
 .hero{position:relative;padding-bottom:150px}.hero .intro{padding-bottom:0}
 .hills{position:absolute;left:0;bottom:0;width:100%;height:200px;z-index:-1}.hills .h1{fill:light-dark(#dfe6f6,#131c3b)}.hills .h2{fill:light-dark(#d2dcf1,#18234a)}.me2{fill:light-dark(#7d90be,#3d4c80)}
@@ -400,11 +400,15 @@ const orb=$('orb'),sats=all('.sat'),O=[[282,92,-14,5],[258,104,20,3]].map(q=>[q[
 spin(orb,.11,.007,a=>{const w=orb.clientWidth,k=[0,0];for(const s of sats){const o=+s.dataset.o,[rx,ry,tilt,n]=O[o],g=(o?-a*1.250:a)+k[o]++*2*Math.PI/n,x=Math.cos(g)*rx,y=Math.sin(g)*ry,z=Math.sin(g);
  s.style.transform=`translate(-50%,-50%) translate(${((x*Math.cos(tilt)-y*Math.sin(tilt))*w).toFixed(1)}px,${((x*Math.sin(tilt)+y*Math.cos(tilt)+62/600)*w).toFixed(1)}px) scale(${(.86+.2*z).toFixed(3)})`;s.style.zIndex=z>0?12:2;s.style.opacity=z>0?1:.75}});
 /* Album thành vòng 3D */
-const alb=$('album');if(!still){alb.classList.add('ring3d');const F=all('#album figure'),n=F.length,seg3=2*Math.PI/n;let front=-1;
- const S3=spin(alb,-.055,.004,a=>{const w=F[0].offsetWidth,R=w/2/Math.tan(Math.PI/n)*1.160;let best=0,bz=-2;F.forEach((f,i)=>{const g=a+i*seg3,z=Math.cos(g);if(z>bz){bz=z;best=i}
+const alb=$('album');if(!still){alb.classList.add('ring3d');const F=all('#album figure'),n=F.length;let front=-1,R=900,ang=[];
+ /* Khung theo đúng tỉ lệ từng ảnh: ngang để ngang, dọc để dọc; góc chia theo bề rộng */
+ const lay=()=>{const m=innerWidth<=800,A=m?52000:125000,mw=m?290:470,mh=m?300:410,gap=m?20:34,W=F.map(f=>{const i=f.querySelector('img'),r=i.getAttribute('width')/i.getAttribute('height'),w=Math.min(mw,mh*r,Math.sqrt(A*r));f.style.setProperty('--fw',w+'px');f.style.setProperty('--fh',w/r+'px');return w});
+  const T=W.reduce((x,w)=>x+w+gap,0);let x=-W[0]/2;ang=W.map(w=>{const c=x+w/2;x+=w+gap;return c/T*2*Math.PI});R=T/(2*Math.PI)};
+ lay();addEventListener('resize',lay);
+ const S3=spin(alb,-.04,.0016,a=>{let best=0,bz=-2;F.forEach((f,i)=>{const g=a+ang[i],z=Math.cos(g);if(z>bz){bz=z;best=i}
    f.style.transform=`translateZ(${-R}px) rotateY(${g}rad) translateZ(${R}px)`;f.style.opacity=(.18+.82*Math.max(0,(z+.35)/1.350)).toFixed(3);f.style.zIndex=Math.round(z*50)+50;f.style.pointerEvents=z>.45?'auto':'none'});
   if(best!=front){front=best;$('acap').innerHTML=F[best].querySelector('figcaption').innerHTML}});
- const turn=i=>{const c=S3.get(),g=-i*seg3;S3.to(g+Math.round((c-g)/(2*Math.PI))*2*Math.PI)};
+ const turn=i=>{const c=S3.get(),g=-ang[(i%n+n)%n];S3.to(g+Math.round((c-g)/(2*Math.PI))*2*Math.PI)};
  alb.addEventListener('click',e=>{if(S3.moved()){e.stopPropagation();e.preventDefault()}},true);
  F.forEach((f,i)=>f.querySelector('button').addEventListener('focus',e=>{if(e.target.matches(':focus-visible'))turn(i)}));
  alb.addEventListener('keydown',e=>{const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d){e.preventDefault();turn(front+d)}});
