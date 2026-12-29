@@ -2505,6 +2505,8 @@ dialog::backdrop {
 .paper-abs p { margin-top: 12px; font-size: .9375rem; line-height: 1.62; color: var(--muted); max-width: 74ch; }
 .paper-abs[open] p { animation: nowIn .5s var(--spring-smooth); }
 @media (max-width: 560px) { .group-item.has-page { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; } .paper-abs p { margin-left: -106px; } }
+.paper-sum { font-size: .9688rem; line-height: 1.6; max-width: 74ch; }
+.bio-card p b { color: var(--ink); font-weight: 650; }
 /* Dự án phụ thu gọn */
 #moreProjects:not(.all) .extra-proj { display: none; }
 .more-row { display: flex; justify-content: center; margin-top: 22px; }
@@ -2548,7 +2550,7 @@ dialog::backdrop {
 .ring-cap.swap { animation: nowIn .45s var(--spring-smooth); }
 .view-off { display: none !important; }
 @media (max-width: 960px) { #galleryGrid:not(.ring) { columns: 2; } }
-@media (max-width: 560px) { #galleryGrid:not(.ring) { columns: 1; } #galleryGrid.ring { height: 350px; perspective: 900px; } .album-ctl { width: 100%; } .view-seg { margin-left: auto; } }
+@media (max-width: 560px) { #galleryGrid:not(.ring) { columns: 1; } #galleryGrid.ring { height: 350px; perspective: 900px; } .album-ctl { width: 100%; flex-wrap: wrap; } .album-ctl > a { width: 100%; justify-content: flex-start; padding-inline: 0; } .view-seg { margin-left: auto; } }
 /* Kỹ năng: chùm bong bóng, chọn nhóm thì nhóm đó lớn lên và trôi lên trước */
 .skill-sky { padding: 22px 24px 20px; }
 .skill-sky .seg-scroll { margin-bottom: 18px; }
@@ -2735,9 +2737,6 @@ dialog::backdrop {
               <span lang="vi">Liên hệ</span>
               <span lang="en">Contact</span>
             </a>
-            <!-- Thêm nút tải CV PDF khi đã có tệp cv.pdf trong thư mục gốc:
-            <a class="btn btn-secondary" href="cv.pdf" target="_blank" rel="noopener noreferrer">Tải CV (PDF)</a>
-            -->
           </div>
 
           <div class="profile-links" aria-label="Hồ sơ chuyên môn" data-vi="Hồ sơ chuyên môn" data-en="Professional profiles">
@@ -2753,7 +2752,11 @@ dialog::backdrop {
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2zm1.5 8v8.5h3V10zM7 5.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM10.5 10v8.5h3V14c0-1.2.5-2 1.6-2s1.5.8 1.5 2v4.5h3v-5c0-2.5-1.3-3.7-3.2-3.7-1.4 0-2.3.7-2.9 1.6V10z"/></svg>
               <span>LinkedIn</span>
             </a>
+            <a class="profile-link" lang="vi" href="cv/CV-Dinh-Le-Quynh-Phuong-VI.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.100.9-2 2-2zm7 1.500V8h4.500zM7.500 12v1.500h8V12zm0 3.500V17h8v-1.500z"/></svg><span>CV</span></a>
+            <a class="profile-link" lang="en" href="cv/CV-Dinh-Le-Quynh-Phuong-EN.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.100.9-2 2-2zm7 1.500V8h4.500zM7.500 12v1.500h8V12zm0 3.500V17h8v-1.500z"/></svg><span>CV</span></a>
+            <a class="profile-link" href="travel/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 4.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg><span><span lang="vi">Nơi đã đến</span><span lang="en">Travel</span></span></a>
             <!-- Thêm liên kết Email / Google Scholar / ORCID khi sẵn sàng:
+            <a class="profile-link" href="https://orcid.org/YOUR_ORCID" target="_blank" rel="noopener noreferrer">ORCID</a>
             <a class="profile-link" href="mailto:YOUR_EMAIL">Email</a>
             <a class="profile-link" href="YOUR_SCHOLAR_URL" target="_blank" rel="noopener noreferrer">Google Scholar</a>
             -->
@@ -2824,12 +2827,20 @@ dialog::backdrop {
         <div class="card bio-card">
           <h2><span lang="vi">Giới thiệu</span><span lang="en">About</span></h2>
           <p>
-            <span lang="vi">Mình tốt nghiệp loại Giỏi ngành Khoa học dữ liệu tại Trường Đại học Y tế công cộng, và đang là trợ lý nghiên cứu bán thời gian tại Heal Lab, VinUniversity.</span>
-            <span lang="en">I graduated with a Very Good classification in Data Science from Hanoi University of Public Health, and I am a part-time research assistant at Heal Lab, VinUniversity.</span>
+            <span lang="vi">Mình nghiên cứu cách dùng dữ liệu và AI trong y tế, hiện theo hai hướng: <b>thị giác máy tính cho phục hồi chức năng từ xa</b> và <b>xử lý ngôn ngữ tiếng Việt cho sức khỏe cộng đồng</b>.</span>
+            <span lang="en">I study how data and AI can be used in healthcare, currently in two directions: <b>computer vision for remote rehabilitation</b> and <b>Vietnamese language processing for public health</b>.</span>
           </p>
           <p>
-            <span lang="vi">Đề tài giám sát tập phục hồi chức năng từ xa của mình đạt giải Nhất cấp trường và cấp ngành Y tế năm 2026. Mình chia sẻ mã nguồn trên GitHub, mô hình và bản dùng thử trên Hugging Face.</span>
-            <span lang="en">My work on remote rehabilitation monitoring won First Prize at the university and national health sector conferences in 2026. I share code on GitHub, and models and demos on Hugging Face.</span>
+            <span lang="vi">Mình học Khoa học dữ liệu tại Trường Đại học Y tế công cộng (HUPH) và tốt nghiệp loại Giỏi tháng 9/2026. Khi còn là sinh viên, mình làm chủ nhiệm đề tài <a href="https://rehab-ai-monitor.com/" target="_blank" rel="noopener noreferrer">Rehab AI Monitor</a>: người bệnh quay bài tập vai bằng điện thoại, hệ thống đo góc khớp để bác sĩ xem lại từ xa. Đề tài đạt giải Nhất cấp trường và cấp ngành Y tế năm 2026.</span>
+            <span lang="en">I studied Data Science at Hanoi University of Public Health (HUPH) and graduated with a Very Good classification in September 2026. As a student I led <a href="https://rehab-ai-monitor.com/" target="_blank" rel="noopener noreferrer">Rehab AI Monitor</a>: patients record shoulder exercises on a phone, and the system measures joint angles for clinicians to review remotely. The project won First Prize at the university and national health sector conferences in 2026.</span>
+          </p>
+          <p>
+            <span lang="vi">Đồ án tốt nghiệp của mình là <a href="https://huggingface.co/spaces/quynhphuong1209/VaccineNLP_Ban_chinh_thuc" target="_blank" rel="noopener noreferrer">VaccineNLP</a>, làm cùng Kim Mạnh Hưng, do TS. Trần Lâm Quan hướng dẫn. Tụi mình phân loại nội dung tiếng Việt về vaccine và dùng mô hình ngôn ngữ để giải thích kết quả.</span>
+            <span lang="en">My graduation thesis was <a href="https://huggingface.co/spaces/quynhphuong1209/VaccineNLP_Ban_chinh_thuc" target="_blank" rel="noopener noreferrer">VaccineNLP</a>, with Kim Manh Hung, advised by Dr. Tran Lam Quan. We classify Vietnamese content about vaccines and use a language model to explain the results.</span>
+          </p>
+          <p>
+            <span lang="vi">Hiện mình là trợ lý nghiên cứu bán thời gian tại Heal Lab, VinUniversity (PI: Dr. Pham Thanh Tung). Mã nguồn mình để trên <a href="https://github.com/quynhphuong1209/" target="_blank" rel="noopener noreferrer">GitHub</a>, mô hình và bản dùng thử ở <a href="https://huggingface.co/quynhphuong1209/" target="_blank" rel="noopener noreferrer">Hugging Face</a>.</span>
+            <span lang="en">I am now a part-time research assistant at Heal Lab, VinUniversity (PI: Dr. Pham Thanh Tung). My code is on <a href="https://github.com/quynhphuong1209/" target="_blank" rel="noopener noreferrer">GitHub</a>, with models and demos on <a href="https://huggingface.co/quynhphuong1209/" target="_blank" rel="noopener noreferrer">Hugging Face</a>.</span>
           </p>
 
           <figure class="about-photo">
@@ -3251,6 +3262,7 @@ dialog::backdrop {
             <span lang="vi">Lecture Notes in Networks and Systems. Hội nghị quốc tế ICTA lần thứ 5, Đại học Hải Phòng, 27 đến 28/11/2026.</span>
             <span lang="en">Lecture Notes in Networks and Systems. 5th ICTA International Conference, Hai Phong University, 27 to 28 November 2026.</span>
           </p>
+          <p class="paper-sum"><span lang="vi">Cùng một mô hình đạt macro-F1 0,964 khi chia ngẫu nhiên khung hình, nhưng còn 0,652 khi thử trên người chưa có trong dữ liệu huấn luyện. Điểm theo khung hình vì vậy có thể cao hơn khả năng thật.</span><span lang="en">The same model reaches 0.964 macro-F1 on a random frame split but 0.652 on people it was not trained on, so frame-level scores can overstate real performance.</span></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
             <p lang="en-x">Frame-level scores can overstate rehabilitation-video performance when adjacent frames from the same person enter training and test sets. We evaluated a traceable MediaPipe-based pipeline on 45,446 frames from eight videos of the four participants, out of eight enrolled outpatients, with a complete record set. Five classifiers were compared across five seeds under stratified 80/20 frame splits and leave-one-participant-out (LOPO) evaluation. XGBoost reached 0.964 ± 0.002 macro-F1 on the frame holdout but 0.652 ± 0.004 under LOPO, against 0.657 ± 0.007 for Histogram Gradient Boosting; their overlapping variation supports no superiority claim. With the participant as the unit of analysis, XGBoost macro-F1 averaged 0.635 across the four held-out participants (between-participant SD 0.066; range 0.538–0.681), an interval far too wide to separate models. Full-pipeline coverage was 99.7% for Codman and 87.6% for stick-assisted exercise, with 4,221 stick-assisted frames retained as UNKNOWN. Because targets were generated from pose-derived angular rules and related pose variables were model inputs, these experiments measure rule-label reproduction rather than independent clinical validity. The system supports professional review and data-quality triage; clinical effectiveness and usability were not evaluated.</p>
@@ -3273,6 +3285,7 @@ dialog::backdrop {
             <span lang="vi">Trong chương trình hội nghị, tháng 11/2026.</span>
             <span lang="en">Listed in the conference programme, November 2026.</span>
           </p>
+          <p class="paper-sum"><span lang="vi">Thử các cách để hệ thống giữ lại những dự đoán chưa đáng tin, trên video của bốn người bệnh. Rủi ro tính gộp che mất khác biệt giữa từng người, nên cần báo cáo riêng cho mỗi người.</span><span lang="en">Tests ways for a system to withhold unreliable predictions, using videos from four patients. Pooled risk hides differences between people, so results should be reported per participant.</span></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
             <p lang="en-x">Rehabilitation-video systems require a policy for withholding unreliable predictions. We evaluated confidence thresholds and learned error routers using eight recordings from four participants, with protocol-label disagreement as the endpoint. Historical participant-held-out predictions comprised 41,186 complete frames. Logistic routing retained 551 errors among 9,179 accepted frames (6.00% risk; 22.29% coverage), but accepted no BN03 frames and only eight BN01 frames. The conditional participant-bootstrap 95% interval was 0.10–37.50%, and paired comparisons did not establish superiority. A provenance audit identified changed frame exports and indirect dependence in the original inner calibration. These historical estimates are therefore distinguished from a fully nested refit on the saved 38,765-frame snapshot, which yielded 37.04% logistic risk at 10.90% coverage. Feature and weighting checks further exposed unstable operating points. Three retrospective dispositions— recapture, expert review, and automatic summary—remain traceable to source evidence. The study demonstrates why pooled risk must be accompanied by participant-level coverage, clustered uncertainty, and versioned evaluation; it does not establish clinical safety or completed clinician adjudication.</p>
@@ -3295,6 +3308,7 @@ dialog::backdrop {
             <span lang="vi">Trong chương trình hội nghị, tháng 11/2026.</span>
             <span lang="en">Listed in the conference programme, November 2026.</span>
           </p>
+          <p class="paper-sum"><span lang="vi">Phân loại 1.856 văn bản tiếng Việt về vaccine theo ba trục: sai lệch, lập trường và cảm xúc. Nhãn sai lệch do LLM gán rất ít khớp với chuyên gia (κ = 0,0525), nên LLM chỉ hỗ trợ chứ chưa thay được người kiểm chứng.</span><span lang="en">Classifies 1,856 Vietnamese texts about vaccines by misinformation, stance and sentiment. LLM labels for misinformation rarely matched the experts (κ = 0.0525), so LLMs can support fact-checkers but not replace them.</span></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
             <p lang="en-x">Vaccine misinformation has become a public-health informatics challenge in Vietnamese digital environments, where social-media posts, comments, and informal vaccine narratives shape vaccine confidence. This paper presents VaccineNLP, an explainable human-in-the-loop (HITL) multi-task NLP framework for Vietnamese vaccine misinformation surveillance. We collected 1,856 Vietnamese vaccine-related texts from online news, Facebook, YouTube, Reddit, and public forums (2020-2026), applied an eight-step Vietnamese preprocessing pipeline, and annotated three axes: misinformation, stance, and sentiment. On a 186-sample expert-validated Gold Test Set, PhoBERT-v2 achieved the highest average Macro F1 (0.6967), XLM-RoBERTa the best misinformation Macro F1 (0.7038), and a QLoRA-tuned Gemma-4 4B the best sentiment Macro F1 (0.7700). Temperature Scaling reduced Expected Calibration Error by 44-56% across the three axes. However, agreement between the LLM annotator and expert labels was very low for misinformation (Cohen’s κ = 0.0525), indicating that LLMs should support, not replace, expert medical fact-checking. Statistical tests further showed that anti-vaccine stance and negative sentiment were strongly associated with misinformation risk. The results support a cautious trustworthy-AI design for Vietnamese infodemic monitoring.</p>
@@ -3856,6 +3870,7 @@ dialog::backdrop {
       <div class="section-head">
         <h2><span lang="vi">Khoảnh khắc nghiên cứu và cộng đồng</span><span lang="en">Research and community moments</span></h2>
         <div class="album-ctl">
+          <a class="btn btn-ghost btn-sm" href="travel/"><span lang="vi">Bản đồ nơi đã đến</span><span lang="en">Travel map</span></a>
           <button class="ctrl-btn ring-nav" type="button" data-d="-1" data-vi="Ảnh trước" data-en="Previous photo" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button class="ctrl-btn ring-nav" type="button" data-d="1" data-vi="Ảnh sau" data-en="Next photo" aria-label="Ảnh sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="view-seg" role="group" aria-label="Cách xem ảnh" data-vi="Cách xem ảnh" data-en="Photo view"><i aria-hidden="true"></i>
@@ -4029,9 +4044,10 @@ dialog::backdrop {
             <button class="btn btn-secondary" id="zaloBtn" type="button" data-z="NjE5NTY2MjgzMA==">Zalo</button>
             <a class="btn btn-secondary" href="https://github.com/quynhphuong1209/" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a class="btn btn-secondary" href="https://huggingface.co/quynhphuong1209/" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-            <!-- Thêm Email và CV PDF tại đây khi sẵn sàng:
+            <a class="btn btn-secondary" lang="vi" href="cv/CV-Dinh-Le-Quynh-Phuong-VI.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+            <a class="btn btn-secondary" lang="en" href="cv/CV-Dinh-Le-Quynh-Phuong-EN.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+            <!-- Thêm Email tại đây khi sẵn sàng:
             <a class="btn btn-primary" href="mailto:YOUR_EMAIL">Email</a>
-            <a class="btn btn-secondary" href="cv.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
             -->
           </div>
           <div class="contact-secondary">
