@@ -17,8 +17,8 @@
 })();
 </script>
 <style>
-:root { --ink: #111827; --muted: #4B5568; --link: #0055B8; --card: rgba(255,255,255,.86); --line: rgba(15,23,42,.12); --land: #8FB0DA; --edge: #FFFFFF; --pin: #C2410C; --bg: linear-gradient(180deg, #B4C8E4, #E2E5EE 64%, #F6EBDF); color-scheme: light; }
-:root[data-theme="dark"] { --ink: #F5F7FA; --muted: #A4B2C9; --link: #5EB0FF; --card: rgba(13,20,36,.78); --line: rgba(255,255,255,.15); --land: #2B4A86; --edge: #7FA3DE; --pin: #FFD60A; --bg: linear-gradient(180deg, #04071A, #10173A 72%, #1D1F45); color-scheme: dark; }
+:root { --ink: #111827; --muted: #4B5568; --link: #0055B8; --card: rgba(255,255,255,.86); --line: rgba(15,23,42,.12); --land: #8FB0DA; --edge: #FFFFFF; --pin: #C2410C; --solid: #FFFFFF; --study: #00696F; --bg: linear-gradient(180deg, #B4C8E4, #E2E5EE 64%, #F6EBDF); color-scheme: light; }
+:root[data-theme="dark"] { --ink: #F5F7FA; --muted: #A4B2C9; --link: #5EB0FF; --card: rgba(13,20,36,.78); --line: rgba(255,255,255,.15); --land: #2B4A86; --edge: #7FA3DE; --pin: #FFD60A; --solid: #0C1330; --study: #6FDDD4; --bg: linear-gradient(180deg, #04071A, #10173A 72%, #1D1F45); color-scheme: dark; }
 * { box-sizing: border-box; }
 html[lang="vi"] [lang="en"], html[lang="en"] [lang="vi"] { display: none !important; }
 body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg) fixed; font: 1rem/1.55 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; }
@@ -43,23 +43,37 @@ h1 { margin: 18px 0 4px; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1
 .map .sea { fill: var(--muted); font-size: 11.5px; font-weight: 500; }
 .pin { cursor: pointer; }
 .pin circle { fill: var(--pin); stroke: var(--card); stroke-width: 2; transition: r .25s; }
-.pin.on circle.dot { r: 9px; }
+.pin.on circle.dot { r: 8px; } .pin.on text { font-size: 15px; font-weight: 800; }
 .pin circle.hit { fill: transparent; stroke: none; }
 .pin:focus-visible { outline: none; } .pin:focus-visible circle.dot { stroke: var(--link); stroke-width: 4; }
-.place { padding: 20px; margin-bottom: 18px; scroll-margin-top: 16px; }
-.place.on { border-color: var(--link); }
-.place h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.015em; }
-.place time { color: var(--muted); font-size: .9rem; }
-.place p { margin: 12px 0 0; }
-.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
-.shots button { padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: none; aspect-ratio: 4 / 3; }
-.shots button:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
-.shots img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+#filter button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: .9rem; font-weight: 600; }
+#filter button[aria-pressed="true"] { background: var(--ink); color: var(--solid); border-color: transparent; }
+#filter .n { opacity: .65; font-weight: 500; font-variant-numeric: tabular-nums; }
+#list { position: relative; padding-left: 26px; }
+#list::before { content: ""; position: absolute; left: 6px; top: 26px; bottom: 26px; width: 2px; background: var(--line); }
+.place { --tone: var(--link); position: relative; padding: 18px; margin-bottom: 22px; scroll-margin-top: 16px; }
+.place.hn { --tone: var(--study); }
+.place[hidden] { display: none; }
+.place::before { content: ""; position: absolute; left: -27px; top: 23px; width: 14px; height: 14px; border-radius: 50%; background: var(--tone); border: 3px solid var(--solid); box-shadow: 0 0 0 2px var(--tone); }
+.when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.place time { color: var(--tone); font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kind { color: var(--muted); font-size: .85rem; }
+.place h2 { margin: 4px 0 0; font-size: 1.35rem; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+.place p { margin: 6px 0 0; color: var(--muted); }
+.shots { display: grid; gap: 8px; margin-top: 14px; }
+.row { display: flex; gap: 8px; }
+.row button { flex: var(--r) 1 0; min-width: 0; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--line); aspect-ratio: var(--r); cursor: zoom-in; }
+.row img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .row button:hover img { transform: scale(1.02); } }
 dialog { padding: 0; border: 0; background: none; max-width: 94vw; max-height: 94vh; color: #fff; }
 dialog::backdrop { background: rgba(3,7,18,.86); }
-dialog img { display: block; max-width: 94vw; max-height: 80vh; border-radius: 16px; margin: 0 auto; }
+dialog img { display: block; width: auto; height: auto; max-width: 94vw; max-height: 78vh; border-radius: 16px; margin: 0 auto; }
 dialog p { margin: 10px 0; text-align: center; }
-dialog button { display: block; margin: 0 auto; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: rgba(3,7,18,.7); color: #fff; font-weight: 600; }
+.count { opacity: .7; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.ctl { display: flex; justify-content: center; gap: 10px; }
+.single [data-step] { display: none; }
+dialog button { min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: rgba(3,7,18,.7); color: #fff; font-weight: 600; }
 @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } .map { position: static; } }
 </style>
 </head>
@@ -71,7 +85,7 @@ dialog button { display: block; margin: 0 auto; min-height: 44px; padding: 0 22p
   </div>
   <main>
     <h1><span lang="vi">Nơi mình đã đến</span><span lang="en">Places I have been</span></h1>
-    <p class="lead"><span lang="vi">Bấm một điểm trên bản đồ để xem ảnh.</span><span lang="en">Select a point on the map to see photos.</span> <a class="ig" href="https://www.instagram.com/iamquynh.___/" target="_blank" rel="noopener noreferrer"><span lang="vi">Xem thêm ảnh trên Instagram</span><span lang="en">More photos on Instagram</span></a></p>
+    <p class="lead"><span lang="vi">Những chuyến đi và hội nghị, kể theo dòng thời gian. Bấm một điểm trên bản đồ để tới chặng đó.</span><span lang="en">Trips and conferences along a timeline. Select a point on the map to jump to that stop.</span> <a class="ig" href="https://www.instagram.com/iamquynh.___/" target="_blank" rel="noopener noreferrer"><span lang="vi">Xem thêm ảnh trên Instagram</span><span lang="en">More photos on Instagram</span></a></p>
     <div class="layout">
       <div class="map">
         <svg id="map" viewBox="-6 4 424 500" role="group" aria-label="Bản đồ Việt Nam">
@@ -80,29 +94,171 @@ dialog button { display: block; margin: 0 auto; min-height: 44px; padding: 0 22p
           <g id="pins"></g>
         </svg>
       </div>
-      <div id="list"></div>
+      <div>
+        <div id="filter" role="group" aria-label="Lọc / Filter">
+          <button type="button" data-k="" aria-pressed="true"><span lang="vi">Tất cả</span><span lang="en">All</span></button>
+          <button type="button" data-k="di" aria-pressed="false"><span lang="vi">Chuyến đi</span><span lang="en">Trips</span></button>
+          <button type="button" data-k="hn" aria-pressed="false"><span lang="vi">Hội nghị, học tập</span><span lang="en">Conferences and study</span></button>
+        </div>
+        <div id="list"></div>
+      </div>
     </div>
   </main>
 </div>
-<dialog id="box"><img alt=""><p></p><button type="button"><span lang="vi">Đóng</span><span lang="en">Close</span></button></dialog>
+<dialog id="box" aria-label="Ảnh / Photo"><img alt=""><p aria-live="polite"></p><div class="ctl"><button type="button" data-step="-1"><span lang="vi">Trước</span><span lang="en">Previous</span></button><button type="button"><span lang="vi">Đóng</span><span lang="en">Close</span></button><button type="button" data-step="1"><span lang="vi">Sau</span><span lang="en">Next</span></button></div></dialog>
 <script>
-/* Thêm nơi mới: chép một khối { ... }, sửa tên, thời gian, vĩ độ (lat), kinh độ (lon), mô tả và ảnh trong thư mục images. */
-var PLACES = [
-  { id: 'hai-phong', vi: 'Hải Phòng', en: 'Hai Phong', time: '11/2026', lat: 20.8449, lon: 106.6881,
-    noteVi: 'Mình cùng đoàn HUPH dự Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII và báo cáo đề tài phục hồi chức năng từ xa.',
-    noteEn: 'I joined the HUPH delegation at the 23rd National Youth Science and Technology Conference of the Health Sector and presented our remote rehabilitation project.',
+/* Bản đồ: mỗi điểm có tên, vĩ độ (lat), kinh độ (lon), phía đặt nhãn và độ lệch nhãn. */
+var PLACES = {
+  "phu-tho": { vi: "Phú Thọ", en: "Phu Tho", lat: 21.4, lon: 105.23, side: "l", dy: -5 },
+  "hai-phong": { vi: "Hải Phòng", en: "Hai Phong", lat: 20.8449, lon: 106.6881, side: "r", dy: -3 },
+  "cat-ba": { vi: "Cát Bà", en: "Cat Ba", lat: 20.727, lon: 107.048, side: "r", dy: 10 },
+  "ha-noi": { vi: "Hà Nội", en: "Hanoi", lat: 21.0285, lon: 105.8542, side: "l", dy: 5 },
+  "ninh-binh": { vi: "Ninh Bình", en: "Ninh Binh", lat: 20.2506, lon: 105.9745, side: "l", dy: 4 },
+  "sa-pa": { vi: "Sa Pa", en: "Sa Pa", lat: 22.3364, lon: 103.8438, side: "r", dy: 4 },
+  "da-nang": { vi: "Đà Nẵng", en: "Da Nang", lat: 15.995, lon: 107.996, side: "r", dy: 4 },
+  "tp-hcm": { vi: "TP. Hồ Chí Minh", en: "Ho Chi Minh City", lat: 10.7769, lon: 106.7009, side: "r", dy: 4 },
+  "tay-ninh": { vi: "Tây Ninh", en: "Tay Ninh", lat: 11.3817, lon: 106.1703, side: "l", dy: 2 },
+  "my-tho": { vi: "Mỹ Tho", en: "My Tho", lat: 10.36, lon: 106.36, side: "r", dy: 14 }
+};
+/* Dòng thời gian, mới nhất ở trên. Thêm chặng mới: chép một khối { ... }; kind là 'di' (chuyến đi) hoặc 'hn' (hội nghị, học tập).
+   Ảnh: [tên tệp trong images, rộng, cao, chú thích tiếng Việt, chú thích tiếng Anh]. */
+var STOPS = [
+  { id: "ao-dai-phu-tho", place: "phu-tho", kind: "di", time: "12/2026", vi: "Phú Thọ", en: "Phu Tho",
+    noteVi: "Về quê bạn dự đám cưới cùng cả nhóm.",
+    noteEn: "A friend's wedding in her hometown, with the whole group.",
     shots: [
-      ['doan-huph-hai-phong-2026.jpg', 'Đoàn HUPH trước Trường ĐH Y Dược Hải Phòng. Ảnh: HUPH', 'The HUPH delegation at Hai Phong University of Medicine and Pharmacy. Photo: HUPH', '50% 45%'],
-      ['bao-cao-hai-phong.jpg', 'Trình bày đề tài tại Hải Phòng', 'Presenting the project in Hai Phong', '50% 24%'],
-      ['hoi-nghi-hai-phong.jpg', 'Tại Hội nghị tuổi trẻ ngành Y tế', 'At the national youth conference', '50% 32%']
+      ["travel/phu-tho-ao-dai.jpg", 960, 1280, "Áo dài hồng ở Phú Thọ", "Pink ao dai in Phu Tho"],
+      ["travel/phu-tho-nhom.jpg", 792, 792, "Cả nhóm ở Phú Thọ", "The group in Phu Tho"],
+      ["travel/phu-tho-nhom-2.jpg", 792, 792, "Chụp chung cùng nhóm bạn", "Group selfie with friends"],
+      ["travel/phu-tho-ao-dai-2.jpg", 960, 1280, "Bên cổng hoa", "By the flower arch"]
     ] },
-  { id: 'ha-noi', vi: 'Hà Nội', en: 'Hanoi', time: '2022 - 2026', lat: 21.0285, lon: 105.8542,
-    noteVi: 'Nơi mình học đại học, thực tập tại Viện Vệ sinh Dịch tễ Trung ương và tham gia trại thanh niên toàn quốc NGƯỚC tại Đại sứ quán Hoa Kỳ.',
-    noteEn: 'Where I went to university, interned at the National Institute of Hygiene and Epidemiology, and joined the NGUOC National Grand Youthcamp at the U.S. Embassy.',
+  { id: "hai-phong", place: "hai-phong", kind: "hn", time: "11/2026", vi: "Hải Phòng", en: "Hai Phong",
+    noteVi: "Mình cùng đoàn HUPH dự Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII và báo cáo đề tài phục hồi chức năng từ xa.",
+    noteEn: "I joined the HUPH delegation at the 23rd National Youth Science and Technology Conference of the Health Sector and presented our remote rehabilitation project.",
     shots: [
-      ['tap-the-nguoc.jpg', 'Cả đoàn NGƯỚC tại Đại sứ quán Hoa Kỳ, 2023', 'The NGUOC group at the U.S. Embassy, 2023', '50% 35%'],
-      ['dai-su-quan.jpg', 'Tại bục phát biểu Đại sứ quán Hoa Kỳ, 05/2023', 'At the U.S. Embassy podium, May 2023', '50% 22%'],
-      ['thuc-tap-nihe.jpg', 'Thực tập tại NIHE, 11/2025', 'Interning at NIHE, November 2025', '50% 40%']
+      ["doan-huph-hai-phong-2026.jpg", 1600, 1200, "Đoàn HUPH trước Trường ĐH Y Dược Hải Phòng. Ảnh: HUPH", "The HUPH delegation at Hai Phong University of Medicine and Pharmacy. Photo: HUPH"],
+      ["travel/hai-phong-be-mac.jpg", 1400, 1050, "Lễ bế mạc hội nghị", "Closing ceremony"],
+      ["travel/hai-phong-dai-bieu.jpg", 1096, 1096, "Cùng các đại biểu tại hội nghị", "With fellow delegates"],
+      ["travel/hai-phong-ban-be.jpg", 1400, 1400, "Gặp gỡ tại hội nghị", "Meeting friends at the conference"],
+      ["travel/hai-phong-gap-go.jpg", 1400, 1400, "Tại phòng báo cáo", "At the presentation room"],
+      ["hoi-nghi-hai-phong.jpg", 1170, 1560, "Tại Hội nghị tuổi trẻ ngành Y tế", "At the national youth conference"],
+      ["bao-cao-hai-phong.jpg", 1152, 2048, "Trình bày đề tài tại Hải Phòng", "Presenting the project in Hai Phong"]
+    ] },
+  { id: "huph-2026", place: "ha-noi", kind: "hn", time: "07/2026", vi: "Hội nghị HUPH, Hà Nội", en: "HUPH conference, Hanoi",
+    noteVi: "Hội nghị Khoa học và Công nghệ tuổi trẻ, Trường Đại học Y tế Công cộng.",
+    noteEn: "Youth Science and Technology Conference, Hanoi University of Public Health.",
+    shots: [
+      ["travel/huph-thay-co.jpg", 1400, 1400, "Cùng thầy cô và các bạn tại hội nghị", "With lecturers and peers"],
+      ["travel/huph-nhom.jpg", 1400, 1400, "Cùng nhóm nghiên cứu", "With the research team"]
+    ] },
+  { id: "hsil-2026", place: "ha-noi", kind: "hn", time: "04/2026", vi: "HSIL Hackathon, Hà Nội", en: "HSIL Hackathon, Hanoi",
+    noteVi: "HSIL Hackathon 2026, Vietnam Hub, tại Đại học Phenikaa.",
+    noteEn: "HSIL Hackathon 2026, Vietnam Hub, at Phenikaa University.",
+    shots: [
+      ["travel/hsil-toan-canh.jpg", 1400, 932, "Toàn thể người tham gia", "All participants"],
+      ["travel/hsil-dong-doi.jpg", 1124, 749, "Cùng đồng đội tại Vietnam Hub", "With teammates at the Vietnam Hub"],
+      ["travel/hsil-trinh-bay.jpg", 1400, 932, "Phần trình bày của đội", "The team presenting"]
+    ] },
+  { id: "vinfuture-2025", place: "ha-noi", kind: "hn", time: "12/2025", vi: "VinFuture, Hà Nội", en: "VinFuture, Hanoi",
+    noteVi: "Đối thoại cùng các chủ nhân Giải thưởng VinFuture 2025.",
+    noteEn: "A dialogue with the VinFuture Prize 2025 laureates.",
+    shots: [
+      ["travel/vinfuture-ban.jpg", 1020, 1020, "Cùng bạn tại sự kiện VinFuture", "With a friend at the VinFuture event"],
+      ["travel/vinfuture-nhom.jpg", 1020, 1020, "Cùng các bạn hôm dự sự kiện", "With friends on the event day"]
+    ] },
+  { id: "nihe-2025", place: "ha-noi", kind: "hn", time: "11/2025", vi: "Viện Vệ sinh Dịch tễ Trung ương", en: "National Institute of Hygiene and Epidemiology",
+    noteVi: "Thực tập tại NIHE, Hà Nội.",
+    noteEn: "Internship at NIHE, Hanoi.",
+    shots: [
+      ["thuc-tap-nihe.jpg", 972, 931, "Thực tập tại NIHE", "Interning at NIHE"]
+    ] },
+  { id: "dinh-chem", place: "ha-noi", kind: "di", time: "10/2025", vi: "Đình Chèm, Hà Nội", en: "Chem Temple, Hanoi",
+    noteVi: "Một buổi chiều bên bãi sông Hồng.",
+    noteEn: "An afternoon by the Red River.",
+    shots: [
+      ["travel/dinh-chem-nhom.jpg", 1020, 1020, "Cả nhóm ngồi bên sông", "The group by the river"],
+      ["travel/dinh-chem-hoang-hon.jpg", 1400, 1400, "Hoàng hôn ở Đình Chèm", "Sunset at Chem Temple"]
+    ] },
+  { id: "ninh-binh", place: "ninh-binh", kind: "di", time: "08/2025", vi: "Ninh Bình", en: "Ninh Binh",
+    noteVi: "Ba ngày giữa núi đá, thuyền và hồ nước xanh.",
+    noteEn: "Three days of limestone peaks, boats and turquoise water.",
+    shots: [
+      ["travel/ninh-binh-nhom.jpg", 1400, 1050, "Cả nhóm giữa núi đá vôi", "The group among limestone peaks"],
+      ["travel/ninh-binh-ho-xanh.jpg", 1400, 1399, "Bên hồ nước xanh", "By the turquoise lake"],
+      ["travel/ninh-binh-thuyen.jpg", 1400, 1050, "Trên thuyền cùng hội bạn", "On the boat with friends"],
+      ["travel/ninh-binh-vuon.jpg", 1400, 1050, "Dạo vườn ngày thứ ba", "Garden walk on day three"],
+      ["travel/ninh-binh-selfie.jpg", 1400, 1050, "Chụp chung cùng nhóm bạn", "Group selfie"]
+    ] },
+  { id: "tp-hcm", place: "tp-hcm", kind: "di", time: "30/4/2025", vi: "TP. Hồ Chí Minh", en: "Ho Chi Minh City",
+    noteVi: "Dịp 50 năm thống nhất đất nước.",
+    noteEn: "The 50th anniversary of national reunification.",
+    shots: [
+      ["travel/tphcm-cuu-chien-binh.jpg", 960, 720, "Chụp cùng các cựu chiến binh trước Dinh Độc Lập", "With veterans in front of the Independence Palace"],
+      ["travel/tphcm-dinh-doc-lap.jpg", 960, 721, "Trước cổng Dinh Độc Lập", "At the gate of the Independence Palace"],
+      ["travel/tphcm-buu-dien.jpg", 1339, 792, "Bưu điện Thành phố về đêm", "Saigon Central Post Office at night"],
+      ["travel/tphcm-trong-dinh.jpg", 1400, 1400, "Bên trong Dinh Độc Lập", "Inside the Independence Palace"]
+    ] },
+  { id: "tay-ninh", place: "tay-ninh", kind: "di", time: "2025", vi: "Núi Bà Đen, Tây Ninh", en: "Ba Den Mountain, Tay Ninh",
+    noteVi: "Lên đỉnh núi cùng gia đình.",
+    noteEn: "Up the mountain with family.",
+    shots: [
+      ["travel/nui-ba-den.jpg", 849, 500, "Trên Núi Bà Đen", "On Ba Den Mountain"],
+      ["travel/nui-ba-den-vuon.jpg", 1320, 778, "Giữa vườn trên Núi Bà Đen", "In the mountain gardens"]
+    ] },
+  { id: "my-tho", place: "my-tho", kind: "di", time: "2025", vi: "Mỹ Tho, Tiền Giang", en: "My Tho, Tien Giang",
+    noteVi: "Đi thuyền giữa rừng dừa nước.",
+    noteEn: "A boat ride through the nipa palms.",
+    shots: [
+      ["travel/my-tho-gia-dinh.jpg", 1339, 792, "Cùng gia đình trên thuyền", "On the boat with family"]
+    ] },
+  { id: "ocean-park", place: "ha-noi", kind: "di", time: "02/2025", vi: "Ocean Park", en: "Ocean Park",
+    noteVi: "Dạo phố kênh đào nhiều màu.",
+    noteEn: "A walk along the colourful canal streets.",
+    shots: [
+      ["travel/ocean-park-ban.jpg", 961, 725, "Cùng bạn trước con tàu gỗ", "With a friend by the wooden ship"],
+      ["travel/ocean-park-kenh.jpg", 1400, 1050, "Bên kênh đào", "By the canal"],
+      ["travel/ocean-park-chan-dung.jpg", 1170, 882, "Bên con tàu gỗ", "By the wooden ship"]
+    ] },
+  { id: "dong-do", place: "ha-noi", kind: "di", time: "06/2024", vi: "Hồ Đồng Đò, Sóc Sơn", en: "Dong Do Lake, Soc Son",
+    noteVi: "Cuối tuần cùng gia đình.",
+    noteEn: "A family weekend.",
+    shots: [
+      ["travel/dong-do-nui.jpg", 1400, 1055, "Bên hồ Đồng Đò", "By Dong Do Lake"],
+      ["travel/dong-do-gia-dinh.jpg", 1400, 1055, "Cùng gia đình bên hồ", "With family by the lake"]
+    ] },
+  { id: "cat-ba", place: "cat-ba", kind: "di", time: "06/2024", vi: "Cát Bà, Hải Phòng", en: "Cat Ba, Hai Phong",
+    noteVi: "Biển, đảo và hội bạn thân.",
+    noteEn: "Sea, islands and close friends.",
+    shots: [
+      ["travel/cat-ba-bien.jpg", 1400, 1400, "Trên đường ven biển Cát Bà", "On the Cat Ba coastal path"],
+      ["travel/cat-ba-chan-dung.jpg", 1120, 1400, "Ngắm biển Cát Bà", "Looking out to sea"],
+      ["travel/cat-ba-nhom.jpg", 1400, 1400, "Cả nhóm ở Cát Bà", "The group in Cat Ba"],
+      ["travel/cat-ba-selfie.jpg", 1400, 1400, "Chụp chung cùng hội bạn", "Selfie with friends"]
+    ] },
+  { id: "nguoc-2023", place: "ha-noi", kind: "hn", time: "05/2023", vi: "NGƯỚC, Hà Nội", en: "NGUOC, Hanoi",
+    noteVi: "Trại thanh niên toàn quốc NGƯỚC tại Đại sứ quán Hoa Kỳ.",
+    noteEn: "The NGUOC National Grand Youthcamp at the U.S. Embassy.",
+    shots: [
+      ["tap-the-nguoc.jpg", 1000, 620, "Cả đoàn NGƯỚC tại Đại sứ quán Hoa Kỳ", "The NGUOC group at the U.S. Embassy"],
+      ["travel/nguoc-tap-the.jpg", 1242, 1242, "Tập thể chương trình NGƯỚC", "The NGUOC cohort"],
+      ["travel/nguoc-selfie.jpg", 1400, 1400, "Chụp chung cùng các bạn", "Group selfie with the cohort"],
+      ["dai-su-quan.jpg", 1000, 1064, "Tại bục phát biểu Đại sứ quán Hoa Kỳ", "At the U.S. Embassy podium"]
+    ] },
+  { id: "ba-na", place: "da-nang", kind: "di", time: "2018 - 2019", vi: "Bà Nà Hills, Đà Nẵng", en: "Ba Na Hills, Da Nang",
+    noteVi: "Chuyến đi ngày nhỏ.",
+    noteEn: "A childhood trip.",
+    shots: [
+      ["travel/ba-na-o.jpg", 1339, 792, "Ở Bà Nà Hills ngày nhỏ", "At Ba Na Hills as a kid"],
+      ["travel/ba-na-canh-buom.jpg", 1400, 759, "Trong vườn hoa Bà Nà", "In the Ba Na gardens"],
+      ["travel/ba-na-vuon-hoa.jpg", 1400, 710, "Vườn hoa Bà Nà Hills", "The Ba Na Hills flower garden"]
+    ] },
+  { id: "sa-pa", place: "sa-pa", kind: "di", time: "2018 - 2019", vi: "Sa Pa, Lào Cai", en: "Sa Pa, Lao Cai",
+    noteVi: "Thành phố trong sương.",
+    noteEn: "The town in the mist.",
+    shots: [
+      ["travel/sa-pa-duong-hoa.jpg", 959, 792, "Đường hoa ở Sa Pa", "A flower-lined path"],
+      ["travel/sa-pa-xich-du.jpg", 979, 792, "Xích đu nhìn ra núi", "A swing facing the mountains"],
+      ["travel/sa-pa-trai-tim.jpg", 900, 792, "Vườn hoa dưới chân núi", "A garden below the mountains"]
     ] }
 ];
 (function () {
@@ -123,34 +279,93 @@ var PLACES = [
   label($('isles'), X(112.1), Y(17.25), 'Quần đảo Hoàng Sa', 'Hoang Sa Islands', 'sea', 'middle');
   label($('isles'), X(113.3), Y(11.85), 'Quần đảo Trường Sa', 'Truong Sa Islands', 'sea', 'middle');
 
-  function pick(id, scroll) {
-    document.querySelectorAll('.pin,.place').forEach(function (e) { e.classList.toggle('on', e.dataset.id === id); });
-    if (scroll) $(id).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Chia ảnh thành hàng; trong mỗi hàng ảnh cao bằng nhau và giữ nguyên tỷ lệ nên không ai bị cắt khỏi ảnh */
+  function rows(shots) {
+    var n = shots.length, wide = shots[0][1] / shots[0][2] > 1.25, out = [], i = 0;
+    if (n > 2 && n % 2) { if (wide) { out.push([0]); i = 1; } else if (n === 3) return [[0, 1, 2]]; }
+    for (; i < n; i += 2) out.push(i + 3 === n ? [i, i + 1, i + 2] : [i, i + 1].filter(function (k) { return k < n; }));
+    if (out.length > 1 && out[out.length - 2].length === 3) out.pop();
+    return out;
   }
-  PLACES.forEach(function (p, i) {
-    var g = el('g', { 'class': 'pin', tabindex: 0, role: 'button', 'aria-label': p.vi + ' / ' + p.en }, $('pins')); g.dataset.id = p.id;
-    var x = X(p.lon), y = Y(p.lat), left = p.lon < 106;
-    el('circle', { cx: x, cy: y, r: 13, 'class': 'hit' }, g); el('circle', { cx: x, cy: y, r: 6.5, 'class': 'dot' }, g);
-    label(g, left ? x - 12 : x + 12, y + 4.5, p.vi, p.en, '', left ? 'end' : 'start');
-    g.addEventListener('click', function () { pick(p.id, true); });
-    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(p.id, true); } });
-    var s = document.createElement('section'); s.className = 'place'; s.id = p.id; s.dataset.id = p.id;
-    s.innerHTML = '<h2>' + both(p.vi, p.en) + '</h2><time>' + p.time + '</time><p>' + both(p.noteVi, p.noteEn) + '</p><div class="shots"></div>';
-    p.shots.forEach(function (h) {
-      var b = document.createElement('button'); b.type = 'button';
-      b.innerHTML = '<img loading="lazy" src="../images/' + h[0] + '" style="object-position:' + h[3] + '">';
-      b.firstChild.alt = h[1];
-      b.addEventListener('click', function () {
-        var d = $('box'), im = d.querySelector('img'); im.src = '../images/' + h[0]; im.alt = h[1];
-        d.querySelector('p').innerHTML = both(h[1], h[2]); d.showModal();
+  var box = $('box'), album = [], at = 0;
+  function show(i) {
+    at = (i + album.length) % album.length; var h = album[at], im = box.querySelector('img');
+    im.src = '../images/' + h[0]; im.width = h[1]; im.height = h[2]; im.alt = root.lang === 'en' ? h[4] : h[3];
+    box.querySelector('p').innerHTML = both(h[3], h[4]) + ' <span class="count">' + (at + 1) + '/' + album.length + '</span>';
+    box.classList.toggle('single', album.length < 2);
+  }
+  function mark(place) {
+    document.querySelectorAll('.pin').forEach(function (e) { e.classList.toggle('on', e.dataset.id === place); });
+  }
+  function go(id) { $(id).scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); }
+
+  Object.keys(PLACES).forEach(function (id) {
+    var p = PLACES[id], x = X(p.lon), y = Y(p.lat), left = p.side === 'l';
+    var g = el('g', { 'class': 'pin', tabindex: 0, role: 'button', 'aria-label': p.vi + ' / ' + p.en }, $('pins')); g.dataset.id = id;
+    el('circle', { cx: x, cy: y, r: 10, 'class': 'hit' }, g); el('circle', { cx: x, cy: y, r: 5, 'class': 'dot' }, g);
+    label(g, left ? x - 10 : x + 10, y + p.dy, p.vi, p.en, '', left ? 'end' : 'start');
+    function open() {
+      var s = STOPS.filter(function (s) { return s.place === id; })[0];
+      filter(''); mark(id); go(s.id);
+    }
+    g.addEventListener('click', open);
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+
+  STOPS.forEach(function (p) {
+    var s = document.createElement('article'); s.className = 'place ' + p.kind; s.id = p.id; s.dataset.id = p.place; s.dataset.k = p.kind;
+    s.innerHTML = '<div class="when"><time>' + p.time + '</time><span class="kind">' + (p.kind === 'hn' ? both('Hội nghị, học tập', 'Conference and study') : both('Chuyến đi', 'Trip')) + '</span></div><h2>' + both(p.vi, p.en) + '</h2><p>' + both(p.noteVi, p.noteEn) + '</p><div class="shots"></div>';
+    rows(p.shots).forEach(function (r) {
+      var row = document.createElement('div'); row.className = 'row';
+      r.forEach(function (i) {
+        var h = p.shots[i], b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--r', (h[1] / h[2]).toFixed(4));
+        b.innerHTML = '<img loading="lazy" decoding="async" src="../images/' + h[0] + '" width="' + h[1] + '" height="' + h[2] + '">';
+        b.firstChild.alt = h[3];
+        b.addEventListener('click', function () { album = p.shots; show(i); box.showModal(); });
+        row.appendChild(b);
       });
-      s.querySelector('.shots').appendChild(b);
+      s.querySelector('.shots').appendChild(row);
     });
     $('list').appendChild(s);
   });
-  pick(PLACES[0].id);
-  var box = $('box');
-  box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('button')) box.close(); });
+
+  /* Bộ lọc */
+  function filter(k) {
+    document.querySelectorAll('#filter button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === k)); });
+    document.querySelectorAll('.place').forEach(function (s) { s.hidden = !!k && s.dataset.k !== k; });
+  }
+  document.querySelectorAll('#filter button').forEach(function (b) {
+    var n = STOPS.filter(function (s) { return !b.dataset.k || s.kind === b.dataset.k; }).length;
+    b.insertAdjacentHTML('beforeend', ' <span class="n">' + n + '</span>');
+    b.addEventListener('click', function () { filter(b.dataset.k); });
+  });
+
+  /* Điểm trên bản đồ sáng theo chặng đang xem */
+  mark(STOPS[0].place);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) mark(e.target.dataset.id); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.place').forEach(function (s) { io.observe(s); });
+  }
+
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b && b.dataset.step) show(at + Number(b.dataset.step));
+    else if (b || e.target === box) box.close();
+  });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') show(at + 1);
+    if (e.key === 'ArrowLeft') show(at - 1);
+  });
+  var x0 = null;
+  box.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1));
+  }, { passive: true });
   $('lang').setAttribute('aria-label', 'Tiếng Việt / English');
   $('lang').addEventListener('click', function () {
     root.lang = root.lang === 'vi' ? 'en' : 'vi';
