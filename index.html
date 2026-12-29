@@ -40,11 +40,15 @@
   --ink: #111827;
   --muted: #4B5568;
   --accent: #007AFF;
+  --accent-text: #0055B8;
+  --accent-text-hover: #004493;
+  --accent-fill: #006BE0;
+  --accent-fill-hover: #005BBF;
   --accent-hover: #0062CC;
   --accent-soft: rgba(0, 122, 255, 0.12);
-  --teal: #00848C;
+  --teal: #00676E;
   --teal-soft: rgba(0, 132, 140, 0.12);
-  --amber: #B85D00;
+  --amber: #944A00;
   --amber-soft: rgba(255, 149, 0, 0.14);
   --indigo: #5856D6;
   --indigo-soft: rgba(88, 86, 214, 0.12);
@@ -80,6 +84,10 @@
   --ink: #F5F7FA;
   --muted: #A4B2C9;
   --accent: #0A84FF;
+  --accent-text: #5EB0FF;
+  --accent-text-hover: #8AC6FF;
+  --accent-fill: #006BE0;
+  --accent-fill-hover: #0A74EA;
   --accent-hover: #409CFF;
   --accent-soft: rgba(10, 132, 255, 0.20);
   --teal: #5AC8FA;
@@ -244,13 +252,13 @@ p {
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--accent-hover);
+  color: var(--accent-text-hover);
 }
 
 button {
@@ -345,14 +353,14 @@ img {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow: 0 8px 20px rgba(0, 122, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.26);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: var(--accent-fill-hover);
   color: #FFFFFF;
   box-shadow: 0 10px 24px rgba(0, 122, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
@@ -374,14 +382,14 @@ img {
 
 .btn-ghost {
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text);
   border: 1px solid transparent;
   padding-inline: 14px;
 }
 
 .btn-ghost:hover {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .btn-sm {
@@ -403,7 +411,7 @@ img {
 
 .badge-accent {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .badge-teal {
@@ -466,7 +474,7 @@ img {
   gap: 6px;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
 }
 
@@ -475,7 +483,8 @@ img {
 }
 
 /* Apple View Transitions & Morphing */
-.topbar-wrap {
+/* Chỉ đặt tên khi đang chuyển cảnh: đặt thường trực sẽ làm mất hiệu ứng mờ nền của thanh và menu */
+:root:active-view-transition .topbar-wrap {
   view-transition-name: topbar;
 }
 
@@ -789,7 +798,7 @@ img {
 
 .sq-link:hover {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .sq-link svg {
@@ -937,7 +946,7 @@ img {
 .mobile-drawer a:hover,
 .mobile-drawer a.active {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Hero */
@@ -987,7 +996,7 @@ img {
 .hero-role {
   font-size: clamp(1.15rem, 2vw, 1.35rem);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.32;
 }
 
@@ -1034,7 +1043,7 @@ img {
 
 .profile-link:hover {
   background: var(--glass-hover);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .profile-link svg {
@@ -1144,7 +1153,7 @@ img {
 
 .sq-blue {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .sq-teal {
@@ -1253,7 +1262,7 @@ img {
   padding: 3px 9px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
@@ -1384,7 +1393,7 @@ img {
   padding: 8px 10px;
   border-radius: 11px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
   font-size: 0.875rem;
   text-align: center;
@@ -1816,7 +1825,7 @@ img {
   font-size: 1.25rem;
   font-weight: 750;
   letter-spacing: -0.02em;
-  color: var(--accent);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
 }
@@ -2051,7 +2060,7 @@ img {
 }
 
 .contact-secondary a:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: underline;
 }
 
@@ -2137,7 +2146,7 @@ dialog::backdrop {
 
 .dialog-close:hover {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .dialog-close svg {
@@ -2356,6 +2365,23 @@ dialog::backdrop {
   }
 }
 
+@media (max-width: 360px) {
+  .topbar-wrap {
+    padding-inline: 8px;
+  }
+  .profile-btn {
+    gap: 6px;
+    padding-right: 4px;
+  }
+  .ctrl-btn {
+    padding: 0 7px;
+  }
+  .mobile-drawer {
+    left: 8px;
+    right: 8px;
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .card,
   .nav-dock,
@@ -2420,11 +2446,18 @@ dialog::backdrop {
 .nav-dock.moving .nav-blob, .nav-dock.compact .nav-blob { opacity: 0 !important; }
 .nav-dock.moving .nav-links a.active, .nav-dock.compact .nav-links a.active { background: var(--surface-pill); box-shadow: var(--seg-shadow); }
 .now-label { display: none; }
-@media (min-width: 861px) {
+/* Chín mục cần đủ chỗ: dưới 1101px dùng menu gọn */
+@media (max-width: 1100px) {
+  .nav-links { display: none; }
+  .menu-btn { display: inline-flex; }
+}
+@media (min-width: 1101px) {
+  .nav-links a { padding-inline: 8px; font-size: .8438rem; }
+  .nav-dock.compact .nav-links a.active { padding-inline: 13px; }
   .nav-dock.compact { width: 440px; }
   .nav-dock.compact .nav-links a:not(.active) { max-width: 0; padding-inline: 0; opacity: 0; visibility: hidden; }
 }
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .nav-dock.compact { width: min(100%, 330px); }
   .nav-dock.compact .name-label { display: none; }
   .nav-dock.compact .now-label { display: inline; animation: nowIn .5s var(--spring-smooth); }
@@ -2464,7 +2497,7 @@ dialog::backdrop {
 .paper-page { aspect-ratio: 1317 / 1924; border-radius: 12px; background: #FFFFFF; border: 1px solid var(--glass-outline); box-shadow: 0 8px 22px rgba(3, 7, 18, 0.22); transition: border-radius .8s var(--spring-bounce), transform .5s var(--spring); }
 .paper-page img { object-position: top; }
 @media (hover: hover) { .paper-page:hover { border-radius: 34px 10px 34px 10px; transform: translateY(-3px) rotate(-1deg); } }
-.paper-abs summary { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .875rem; font-weight: 600; cursor: pointer; list-style: none; }
+.paper-abs summary { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-size: .875rem; font-weight: 600; cursor: pointer; list-style: none; }
 .paper-abs summary::-webkit-details-marker { display: none; }
 .paper-abs summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .45s var(--spring-bounce); }
 .paper-abs[open] summary::after { transform: translateY(1px) rotate(225deg); }
@@ -2474,6 +2507,21 @@ dialog::backdrop {
 /* Dự án phụ thu gọn */
 #moreProjects:not(.all) .extra-proj { display: none; }
 .more-row { display: flex; justify-content: center; margin-top: 22px; }
+/* Trên điện thoại: thu gọn kinh nghiệm và giải thưởng cũ, bấm nút để mở */
+.fold-row { display: none; }
+@media (max-width: 860px) {
+  .fold-row:not([hidden]) { display: flex; }
+  #timelineList.folded .timeline-row:nth-child(n+6), #honorsList.folded .honor-row:nth-child(n+2) { display: none; }
+}
+/* Vùng bấm tối thiểu 44px trên màn hình cảm ứng, lề âm giữ nguyên bố cục */
+@media (max-width: 860px), (pointer: coarse) {
+  .link-ext { min-height: 44px; margin-block: -10px; }
+  .project-links { row-gap: 20px; }
+  .btn-sm { min-height: 44px; margin-block: -4px; }
+  .paper-abs summary, .profile-link { min-height: 44px; }
+  .contact-secondary a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+  .list-card a { padding: 14px 10px; margin-inline: -10px; }
+}
 /* Khoảnh khắc: album xoay hoặc lưới, mỗi ảnh giữ đúng chiều ngang dọc */
 #ky-niem { overflow-x: clip; }
 .album-ctl { display: flex; align-items: center; gap: 8px; }
@@ -2520,7 +2568,7 @@ dialog::backdrop {
 .skill-use { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 48px; margin-bottom: 14px; }
 .use-hint { font-size: .9375rem; color: var(--muted); }
 .skill-use b { font-weight: 650; }
-.skill-use a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--surface-pill); border: 1px solid var(--glass-outline); color: var(--accent); font-size: .9062rem; font-weight: 600; text-decoration: none; animation: nowIn .5s var(--spring-smooth) both; }
+.skill-use a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--surface-pill); border: 1px solid var(--glass-outline); color: var(--accent-text); font-size: .9062rem; font-weight: 600; text-decoration: none; animation: nowIn .5s var(--spring-smooth) both; }
 .skill-use a:nth-of-type(2) { animation-delay: .07s; } .skill-use a:nth-of-type(3) { animation-delay: .14s; }
 .timeline-row.found { animation: found 2.4s ease-out; }
 @keyframes found { 0%, 45% { background: var(--accent-soft); } }
@@ -2580,6 +2628,8 @@ dialog::backdrop {
       <a href="#bai-bao"><span lang="vi">Công bố</span><span lang="en">Publications</span></a>
       <a href="#kinh-nghiem"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></a>
       <a href="#giai-thuong"><span lang="vi">Giải thưởng</span><span lang="en">Awards</span></a>
+      <a href="#hoc-van"><span lang="vi">Học vấn</span><span lang="en">Education</span></a>
+      <a href="#ky-niem"><span lang="vi">Khoảnh khắc</span><span lang="en">Moments</span></a>
       <a href="#lien-he"><span lang="vi">Liên hệ</span><span lang="en">Contact</span></a>
     </nav>
 
@@ -2638,6 +2688,8 @@ dialog::backdrop {
     <a href="#bai-bao"><span lang="vi">Công bố</span><span lang="en">Publications</span></a>
     <a href="#kinh-nghiem"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></a>
     <a href="#giai-thuong"><span lang="vi">Giải thưởng</span><span lang="en">Awards</span></a>
+    <a href="#hoc-van"><span lang="vi">Học vấn</span><span lang="en">Education</span></a>
+    <a href="#ky-niem"><span lang="vi">Khoảnh khắc</span><span lang="en">Moments</span></a>
     <a href="#lien-he"><span lang="vi">Liên hệ</span><span lang="en">Contact</span></a>
   </nav>
 </div>
@@ -3499,6 +3551,7 @@ dialog::backdrop {
           </div>
         </article>
       </div>
+      <div class="more-row fold-row" hidden><button class="btn btn-secondary" id="toggleJobs" type="button" aria-expanded="false" aria-controls="timelineList"><span class="p-more"><span lang="vi">Xem thêm 6 kinh nghiệm</span><span lang="en">Show 6 more roles</span></span><span class="p-less" hidden><span lang="vi">Thu gọn</span><span lang="en">Show less</span></span></button></div>
     </div>
   </section>
 
@@ -3584,7 +3637,7 @@ dialog::backdrop {
       </article>
 
       <h3 class="sub-heading"><span lang="vi">Giải thưởng và học bổng khác</span><span lang="en">Other honors and scholarships</span></h3>
-      <div class="card honors-card">
+      <div class="card honors-card" id="honorsList">
         <div class="honor-row">
           <div class="honor-year">2026</div>
           <div class="honor-items">
@@ -3659,6 +3712,7 @@ dialog::backdrop {
           </div>
         </div>
       </div>
+      <div class="more-row fold-row" hidden><button class="btn btn-secondary" id="toggleHonors" type="button" aria-expanded="false" aria-controls="honorsList"><span class="p-more"><span lang="vi">Xem thêm 7 mục từ 2025 về trước</span><span lang="en">Show 7 more from 2025 and earlier</span></span><span class="p-less" hidden><span lang="vi">Thu gọn</span><span lang="en">Show less</span></span></button></div>
     </div>
   </section>
 
@@ -4350,7 +4404,7 @@ dialog::backdrop {
 
   /* Scrollspy + Scroll Progress Bar */
   var scrollBar = $('scrollBar');
-  var sectionIds = ['gioi-thieu', 'cong-trinh', 'mo-hinh', 'bai-bao', 'kinh-nghiem', 'giai-thuong', 'lien-he'];
+  var sectionIds = ['gioi-thieu', 'cong-trinh', 'mo-hinh', 'bai-bao', 'kinh-nghiem', 'giai-thuong', 'hoc-van', 'ky-niem', 'lien-he'];
   var sections = sectionIds.map(function (id) { return $(id); }).filter(Boolean);
   function updateActiveNav(id) {
     if (currentNavId === id) return;
@@ -4944,6 +4998,30 @@ dialog::backdrop {
     document.startViewTransition(function () { showAll(on); }).finished.catch(function () {}).then(function () { items.forEach(function (el) { el.style.viewTransitionName = ''; }); });
   });
   q('#projFilter').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && b.dataset.k) showAll(true); }, true);
+
+  /* Thu gọn danh sách dài trên điện thoại */
+  function fold(listId, btnId) {
+    var list = q(listId), b = q(btnId);
+    function set(open) {
+      list.classList.toggle('folded', !open);
+      b.setAttribute('aria-expanded', String(open));
+      b.querySelector('.p-more').hidden = open; b.querySelector('.p-less').hidden = !open;
+    }
+    b.parentNode.hidden = false; set(false);
+    b.addEventListener('click', function () {
+      var open = list.classList.contains('folded');
+      set(open);
+      if (!open) b.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+    return set;
+  }
+  var foldJobs = fold('#timelineList', '#toggleJobs');
+  fold('#honorsList', '#toggleHonors');
+  /* Chọn bộ lọc hoặc đi từ mục kỹ năng tới thì mở hết */
+  q('#expFilter').addEventListener('click', function (e) { if (e.target.closest('button')) foldJobs(true); }, true);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#job-"]'); if (a) foldJobs(true);
+  }, true);
 
   /* Phần đang xem */
   function chapter() {
