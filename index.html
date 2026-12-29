@@ -3357,12 +3357,6 @@ dialog::backdrop {
               <span class="badge badge-teal"><span lang="vi">Thực tập</span><span lang="en">Internship</span></span>
             </div>
             <p><span lang="vi">Phân tích bệnh dại và xây dựng dashboard cùng nhóm.</span><span lang="en">Rabies analysis and dashboard built as a team.</span></p>
-            <div class="timeline-media">
-              <button class="zoom-btn" type="button" aria-label="Phóng to ảnh thực tập tại Viện Vệ sinh Dịch tễ Trung ương, 11/2025" data-cap-vi="Trong thời gian thực tập tại Viện Vệ sinh Dịch tễ Trung ương, 11/2025" data-cap-en="During the internship at NIHE, November 2025">
-                <img src="images/thuc-tap-nihe.jpg" width="972" height="931" loading="lazy" alt="Trong thời gian thực tập tại Viện Vệ sinh Dịch tễ Trung ương, 11/2025">
-              </button>
-              <span><span lang="vi">Trong thời gian thực tập tại Viện Vệ sinh Dịch tễ Trung ương, 11/2025</span><span lang="en">During the internship at NIHE, November 2025</span></span>
-            </div>
           </div>
         </article>
 
@@ -3807,6 +3801,17 @@ dialog::backdrop {
             <figcaption class="fig-cap">
               <span lang="vi">Đội thi trên sân khấu Harvard HSIL Hackathon, 04/2026</span>
               <span lang="en">Team on stage at the Harvard HSIL Hackathon, April 2026</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="gallery-item">
+          <figure>
+            <button class="zoom-btn" type="button" aria-label="Phóng to ảnh thực tập tại Viện Vệ sinh Dịch tễ Trung ương">
+              <img src="images/thuc-tap-nihe.jpg" width="972" height="931" loading="lazy" alt="Trong thời gian thực tập tại Viện Vệ sinh Dịch tễ Trung ương, 11/2025">
+            </button>
+            <figcaption class="fig-cap">
+              <span lang="vi">Trong thời gian thực tập tại Viện Vệ sinh Dịch tễ Trung ương (NIHE), 11/2025</span>
+              <span lang="en">During the internship at NIHE, November 2025</span>
             </figcaption>
           </figure>
         </div>
@@ -5015,7 +5020,7 @@ dialog::backdrop {
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var box = document.getElementById('galleryGrid'), cap = document.getElementById('ringCap'), seg = document.querySelector('.view-seg');
   var F = Array.prototype.slice.call(box.querySelectorAll('.gallery-item')), n = F.length, navs = document.querySelectorAll('.ring-nav');
-  var ring = false, near = false, over = false, busy = false, a = 0, v = -0.05, goal = null, R = 700, ang = [], front = -1, last = 0;
+  var ring = false, near = false, over = false, busy = false, a = 0, v = -0.05, goal = null, R = 700, ang = [], front = -1, aim = 0, last = 0;
   var dragX = null, px = 0, moved = 0;
   F.forEach(function (f) { f.querySelector('img').draggable = false; });
 
@@ -5046,7 +5051,7 @@ dialog::backdrop {
     }
   }
   function turn(i) {
-    i = (i % n + n) % n;
+    i = (i % n + n) % n; aim = i;
     var g = -ang[i]; goal = g + Math.round((a - g) / (2 * Math.PI)) * 2 * Math.PI;
   }
   function tick(t) {
@@ -5074,10 +5079,10 @@ dialog::backdrop {
       F.forEach(function (f) { f.style.viewTransitionName = ''; }); busy = false;
     });
   });
-  navs.forEach(function (b) { b.addEventListener('click', function () { turn(front + Number(b.dataset.d)); }); });
+  navs.forEach(function (b) { b.addEventListener('click', function () { turn((goal !== null ? aim : front) + Number(b.dataset.d)); }); });
   box.addEventListener('keydown', function (e) {
     var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (ring && d) { e.preventDefault(); F[((front + d) % n + n) % n].querySelector('button').focus({ preventScroll: true }); turn(front + d); }
+    if (ring && d) { e.preventDefault(); var k = (goal !== null ? aim : front) + d; F[(k % n + n) % n].querySelector('button').focus({ preventScroll: true }); turn(k); }
   });
   F.forEach(function (f, i) {
     f.querySelector('button').addEventListener('focus', function (e) { if (ring && e.target.matches(':focus-visible')) turn(i); });
