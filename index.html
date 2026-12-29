@@ -2392,6 +2392,72 @@ dialog::backdrop {
   }
 }
 </style>
+<style id="morph-layer">
+/* Lớp biến hình: chỉ thêm chuyển động, không đổi bố cục và màu gốc */
+@property --t1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --t2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --ax { syntax: "<percentage>"; inherits: true; initial-value: 80%; }
+@property --ay { syntax: "<percentage>"; inherits: true; initial-value: 20%; }
+
+/* Bầu trời đổi sắc theo từng phần */
+.sky-tint { position: absolute; inset: 0; --t1: rgba(10,132,255,.10); --t2: rgba(142,140,255,.08);
+  background: radial-gradient(70vmax 60vmax at var(--ax) var(--ay), var(--t1), transparent 70%), radial-gradient(75vmax 65vmax at calc(100% - var(--ax)) calc(100% - var(--ay)), var(--t2), transparent 70%);
+  transition: --t1 1.8s ease, --t2 1.8s ease, --ax 2.2s var(--spring-smooth), --ay 2.2s var(--spring-smooth); }
+[data-ch="1"] .sky-tint { --t1: rgba(10,132,255,.26); --t2: rgba(142,140,255,.20); --ax: 15%; --ay: 25%; }
+[data-ch="2"] .sky-tint { --t1: rgba(142,140,255,.28); --t2: rgba(255,120,180,.18); --ax: 82%; --ay: 20%; }
+[data-ch="3"] .sky-tint { --t1: rgba(90,200,250,.24); --t2: rgba(10,132,255,.22); --ax: 20%; --ay: 65%; }
+[data-ch="4"] .sky-tint { --t1: rgba(64,200,190,.24); --t2: rgba(10,132,255,.20); --ax: 85%; --ay: 35%; }
+[data-ch="5"] .sky-tint { --t1: rgba(255,190,90,.22); --t2: rgba(255,120,180,.20); --ax: 50%; --ay: 10%; }
+[data-ch="6"] .sky-tint { --t1: rgba(142,140,255,.26); --t2: rgba(90,200,250,.20); --ax: 15%; --ay: 75%; }
+[data-ch="7"] .sky-tint { --t1: rgba(255,120,180,.26); --t2: rgba(142,140,255,.22); --ax: 75%; --ay: 25%; }
+[data-ch="8"] .sky-tint { --t1: rgba(10,132,255,.24); --t2: rgba(255,190,90,.16); --ax: 30%; --ay: 60%; }
+#shapeSky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Thanh điều hướng thu thành viên thuốc khi cuộn xuống, bung ra khi cuộn lên hoặc rê chuột */
+.nav-dock { width: 100%; margin-inline: auto; transition: width .68s var(--spring-smooth); }
+.nav-links a { max-width: 150px; overflow: hidden; transition: color .16s ease, background-color .3s ease, max-width .6s var(--spring-smooth), padding .6s var(--spring-smooth), opacity .35s ease; }
+.nav-dock.moving .nav-blob, .nav-dock.compact .nav-blob { opacity: 0 !important; }
+.nav-dock.moving .nav-links a.active, .nav-dock.compact .nav-links a.active { background: var(--surface-pill); box-shadow: var(--seg-shadow); }
+.now-label { display: none; }
+@media (min-width: 861px) {
+  .nav-dock.compact { width: 440px; }
+  .nav-dock.compact .nav-links a:not(.active) { max-width: 0; padding-inline: 0; opacity: 0; visibility: hidden; }
+}
+@media (max-width: 860px) {
+  .nav-dock.compact { width: min(100%, 330px); }
+  .nav-dock.compact .name-label { display: none; }
+  .nav-dock.compact .now-label { display: inline; animation: nowIn .5s var(--spring-smooth); }
+}
+@keyframes nowIn { from { opacity: 0; filter: blur(8px); transform: translateY(8px) scale(.9); } }
+.profile-btn img.caught { animation: caught .7s var(--spring-bounce); }
+@keyframes caught { 0% { scale: .5; } 100% { scale: 1; } }
+
+/* Chân dung đổi dáng chậm như giọt nước rồi bay vào thanh điều hướng */
+.hero-portrait-frame { animation: frameDrift 15s ease-in-out infinite; }
+.hero-portrait { animation: photoDrift 15s ease-in-out infinite; }
+@keyframes frameDrift { 0%, 100% { border-radius: 34px; } 30% { border-radius: 34px 92px 34px 92px; } 65% { border-radius: 92px 34px 92px 34px; } }
+@keyframes photoDrift { 0%, 100% { border-radius: 26px; } 30% { border-radius: 26px 84px 26px 84px; } 65% { border-radius: 84px 26px 84px 26px; } }
+.hero-media { position: relative; }
+.hero-media.fly { z-index: 51; pointer-events: none; }
+.hero-media.fly .hero-caption { opacity: 0; }
+.hero-caption { transition: opacity .25s ease; }
+.hero-media.fly .hero-portrait-frame { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hero-media.caught { visibility: hidden; }
+
+/* Thẻ hiện ra từ dạng tròn, đổi góc khi rê chuột hoặc chạm */
+.reveal-wait { transform: translateY(34px) scale(.95); border-radius: 64px; }
+.reveal-in, .reveal-in.glass-tilt { transition: opacity .62s var(--spring-smooth), transform .72s var(--spring-smooth), border-radius .9s var(--spring-bounce), background-color .2s ease, box-shadow .24s ease; }
+.glass-tilt.tilting { transition: transform .08s linear, border-radius .8s var(--spring-bounce), background-color .2s ease, box-shadow .24s ease; }
+.squircle { transition: border-radius .7s var(--spring-bounce), rotate .7s var(--spring-bounce); }
+@media (hover: hover) {
+  .project-card:hover, .mini-project:hover, .award-card:hover { border-radius: 52px 20px 52px 20px; }
+  .metric-item:hover { border-radius: 18px 46px 18px 46px; }
+  .metric-item:hover .squircle { border-radius: 50%; rotate: 8deg; }
+}
+.project-card:active, .mini-project:active, .metric-item:active { border-radius: 52px 20px 52px 20px; }
+@media (prefers-contrast: more) { .sky-tint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .reveal-wait { border-radius: var(--radius-card); } #shapeSky { display: none; } }
+</style>
 </head>
 <body>
 
@@ -2399,7 +2465,9 @@ dialog::backdrop {
   <div class="wall-photo wall-night"></div>
   <div class="wall-photo wall-day"></div>
   <div class="wall-scrim"></div>
+  <div class="sky-tint"></div>
   <canvas id="meteorSky"></canvas>
+  <canvas id="shapeSky"></canvas>
 </div>
 
 <div class="topbar-wrap">
@@ -4713,6 +4781,167 @@ dialog::backdrop {
       requestAnimationFrame(tick);
     }
   }
+})();
+</script>
+<script id="morph-script">
+/* Lớp biến hình: thanh điều hướng, chân dung và chòm sao của từng phần */
+(function () {
+  var root = document.documentElement;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var q = function (s) { return document.querySelector(s); };
+  var CH = [['top', 'Xin chào', 'Hello'], ['gioi-thieu', 'Giới thiệu', 'About'], ['cong-trinh', 'Dự án', 'Projects'], ['bai-bao', 'Công bố', 'Publications'],
+    ['kinh-nghiem', 'Kinh nghiệm', 'Experience'], ['giai-thuong', 'Giải thưởng', 'Awards'], ['hoc-van', 'Học vấn', 'Education'], ['ky-niem', 'Khoảnh khắc', 'Moments'], ['lien-he', 'Liên hệ', 'Contact']]
+    .map(function (c) { return { el: document.getElementById(c[0]), vi: c[1], en: c[2] }; });
+  var dock = q('.nav-dock'), avatar = q('.profile-btn img'), media = q('.hero-media'), frame = q('.hero-portrait-frame');
+  var card = q('#profileCard'), drawer = q('#mobileDrawer');
+  var name = q('.profile-btn > span'), now = document.createElement('span');
+  name.classList.add('name-label'); now.className = 'now-label'; now.setAttribute('aria-hidden', 'true'); name.after(now);
+  var ch = 0;
+
+  /* Phần đang xem */
+  function chapter() {
+    var c = 0, y = window.scrollY, max = root.scrollHeight - innerHeight;
+    CH.forEach(function (k, i) { if (k.el.getBoundingClientRect().top < innerHeight * 0.5) c = i; });
+    if (y > max - 40) c = 8;
+    var label = '';
+    [['vi'], ['en']].forEach(function (l) { label += '<span lang="' + l[0] + '">' + CH[c][l[0]] + '</span>'; });
+    if (c !== ch || !now.firstChild) {
+      ch = c; root.dataset.ch = c; now.innerHTML = label;
+      now.style.animation = 'none'; void now.offsetWidth; now.style.animation = '';
+    }
+  }
+
+  /* Thu gọn thanh điều hướng */
+  var lastY = window.scrollY, hold = 0, timer = 0;
+  function setCompact(on) {
+    if (on && (card.classList.contains('is-open') || drawer.classList.contains('open') || performance.now() < hold)) return;
+    if (dock.classList.contains('compact') === on) return;
+    dock.classList.toggle('compact', on);
+    dock.classList.add('moving');
+    clearTimeout(timer);
+    timer = setTimeout(function () { window.dispatchEvent(new Event('resize')); setTimeout(function () { dock.classList.remove('moving'); }, 60); }, reduced ? 0 : 700);
+  }
+  function wake() { hold = performance.now() + 1400; setCompact(false); }
+  dock.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') wake(); });
+  dock.addEventListener('focusin', wake);
+  dock.addEventListener('click', wake);
+
+  /* Chân dung bay vào ảnh đại diện trên thanh */
+  var base = null;
+  function measure() {
+    if (reduced) return;
+    var t = media.style.transform; media.style.transform = 'none';
+    var tilt = frame.offsetWidth, r = media.getBoundingClientRect();
+    base = { x: r.left + r.width / 2, y: r.top + window.scrollY + frame.offsetHeight / 2, w: tilt, h: frame.offsetHeight };
+    media.style.transformOrigin = '50% ' + frame.offsetHeight / 2 + 'px';
+    media.style.transform = t; fly();
+  }
+  function fly() {
+    if (reduced || !base) return;
+    var a = avatar.getBoundingClientRect(), cy = base.y - window.scrollY, ey = a.top + a.height / 2;
+    var s0 = Math.min(innerHeight * 0.36, base.y - 24), p = Math.max(0, Math.min(1, (s0 - cy) / Math.max(1, s0 - ey))), e = Math.pow(p, 1.8), z = 1 - Math.pow(1 - p, 2.2);
+    var was = media.classList.contains('caught');
+    media.classList.toggle('fly', p > 0.02);
+    media.classList.toggle('caught', p >= 1);
+    if (p >= 1 && !was) { avatar.classList.remove('caught'); void avatar.offsetWidth; avatar.classList.add('caught'); }
+    media.style.transform = p > 0 ? 'translate(' + ((a.left + a.width / 2 - base.x) * e).toFixed(1) + 'px,0) scale(' + (1 + (a.height / base.h - 1) * z).toFixed(4) + ')' : '';
+  }
+
+  function onScroll() {
+    var y = window.scrollY;
+    chapter(); fly();
+    if (Math.abs(y - lastY) > 8) {
+      if (y < 260) setCompact(false);
+      else if (y < lastY) setCompact(false);
+      else if (media.classList.contains('caught') || reduced) setCompact(true);
+      lastY = y;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  measure(); onScroll(); chapter();
+  if (reduced) return;
+
+  /* Chòm sao: sao tụ thành hình của từng phần, sang phần khác thì tan ra và xếp lại */
+  var SHAPES = [null,
+    [[50,4,60,40,96,50,60,60,50,96,40,60,4,50,40,40,50,4]],
+    [[30,22,6,50,30,78],[70,22,94,50,70,78],[58,12,42,88]],
+    [[50,28,36,18,6,20,6,78,36,76,50,86,64,76,94,78,94,20,64,18,50,28],[50,28,50,86]],
+    [[4,94,4,74,27,74,27,56,50,56,50,38,73,38,73,94],[73,38,73,6,96,16,73,26]],
+    [[26,10,74,10,72,38,62,55,50,60,38,55,28,38,26,10],[26,18,8,18,12,38,29,42],[74,18,92,18,88,38,71,42],[50,60,50,80],[30,92,36,80,64,80,70,92,30,92]],
+    [[50,18,96,40,50,62,4,40,50,18],[24,50,24,72,50,84,76,72,76,50],[96,40,96,72]],
+    [[50,88,14,54,6,32,16,14,34,12,50,28,66,12,84,14,94,32,86,54,50,88]],
+    [[4,50,96,8,66,92,44,60,4,50],[44,60,96,8]]];
+  var TONES = [['#CFE4FF','#2F6FD0'],['#CFE4FF','#1D62C4'],['#D3D1FF','#4F4CC4'],['#BFEAFF','#0A6E9C'],['#B8F1EA','#00747B'],['#FFE3A8','#9A5200'],['#D3D1FF','#4F4CC4'],['#FFC9E0','#B02A6C'],['#CFE4FF','#1D62C4']];
+  var N = 46;
+  var PTS = SHAPES.map(function (sh) {
+    if (!sh) return null;
+    var segs = [], total = 0;
+    sh.forEach(function (l, k) {
+      for (var i = 0; i + 3 < l.length; i += 2) {
+        var d = Math.hypot(l[i + 2] - l[i], l[i + 3] - l[i + 1]);
+        segs.push({ a: l[i], b: l[i + 1], c: l[i + 2], d: l[i + 3], at: total, len: d, k: k }); total += d;
+      }
+    });
+    return Array.from({ length: N }, function (_, n) {
+      var t = total * n / (N - 1), s = segs.find(function (g) { return t <= g.at + g.len + 0.001; }), f = (t - s.at) / s.len;
+      return [s.a + (s.c - s.a) * f, s.b + (s.d - s.b) * f, s.k];
+    });
+  });
+  var cv = document.getElementById('shapeSky'), cx = cv.getContext('2d'), W = 0, H = 0;
+  function size() {
+    var d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  size(); new ResizeObserver(size).observe(cv);
+  var dots = Array.from({ length: N }, function () {
+    return { x: Math.random() * W, y: Math.random() * H, hx: Math.random(), hy: Math.random(), ph: Math.random() * 6.3, sp: 2.2 + Math.random() * 2.6 };
+  });
+  function place(c) {
+    var wrap = CH[c].el.querySelector('.wrap'), r = wrap.getBoundingClientRect(), first = wrap.firstElementChild, f = first.getBoundingClientRect();
+    var pad = parseFloat(getComputedStyle(wrap).paddingRight) || 0, small = innerWidth < 861, head = first.classList.contains('section-head');
+    var z = small ? 58 : 118, bottom = head && first.childElementCount === 1 && !small ? f.bottom - 4 : f.top - 12;
+    return [r.right - pad - z - (small ? 6 : 14), bottom - z, z];
+  }
+  function star(x, y, s) {
+    cx.beginPath();
+    for (var i = 0; i < 4; i++) {
+      var a = i * Math.PI / 2, m = a + Math.PI / 4, b = a + Math.PI / 2;
+      if (!i) cx.moveTo(x + Math.cos(a) * s, y + Math.sin(a) * s);
+      cx.quadraticCurveTo(x + Math.cos(m) * s * 0.12, y + Math.sin(m) * s * 0.12, x + Math.cos(b) * s, y + Math.sin(b) * s);
+    }
+    cx.fill();
+  }
+  var prev = 0, py = window.scrollY, was = -1, form = 0;
+  function draw(t) {
+    requestAnimationFrame(draw);
+    if (document.hidden || q('dialog[open]')) { prev = t; return; }
+    var dt = Math.min(0.05, (t - prev) / 1000), dy = window.scrollY - py, pts = PTS[ch], at = pts && place(ch), far = 0;
+    prev = t; py = window.scrollY;
+    if (ch !== was) { was = ch; form = 0; }
+    dots.forEach(function (d, i) {
+      d.y -= dy;
+      var tx = pts ? at[0] + pts[i][0] * at[2] / 100 : d.hx * W, ty = pts ? at[1] + pts[i][1] * at[2] / 100 : d.hy * H * 0.7;
+      var k = 1 - Math.exp(-dt * (pts ? d.sp : 0.8)); d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
+      if (pts) far += Math.hypot(tx - d.x, ty - d.y);
+    });
+    form += ((pts && far / N < 7 ? 1 : 0) - form) * (1 - Math.exp(-dt * 2.5));
+    var dark = root.getAttribute('data-theme') === 'dark';
+    cx.clearRect(0, 0, W, H);
+    cx.strokeStyle = cx.fillStyle = TONES[ch][dark ? 0 : 1];
+    if (pts && form > 0.02) {
+      cx.globalAlpha = form * 0.6; cx.lineWidth = 1.4; cx.beginPath();
+      for (var i = 1; i < N; i++) if (pts[i][2] === pts[i - 1][2]) { cx.moveTo(dots[i - 1].x, dots[i - 1].y); cx.lineTo(dots[i].x, dots[i].y); }
+      cx.stroke();
+    }
+    dots.forEach(function (d, i) {
+      cx.globalAlpha = (pts ? 0.72 : 0.3) + 0.26 * Math.sin(t / 1100 + d.ph);
+      if (i % 9 === 0) star(d.x, d.y, pts ? 6.5 : 4.5); else { cx.beginPath(); cx.arc(d.x, d.y, 1.6, 0, 6.3); cx.fill(); }
+    });
+    cx.globalAlpha = 1;
+  }
+  requestAnimationFrame(draw);
 })();
 </script>
 </body>
