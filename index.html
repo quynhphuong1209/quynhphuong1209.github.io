@@ -2473,6 +2473,32 @@ dialog::backdrop {
 /* Dự án phụ thu gọn */
 #moreProjects:not(.all) .extra-proj { display: none; }
 .more-row { display: flex; justify-content: center; margin-top: 22px; }
+/* Khoảnh khắc: album xoay hoặc lưới, mỗi ảnh giữ đúng chiều ngang dọc */
+#ky-niem { overflow-x: clip; }
+.album-ctl { display: flex; align-items: center; gap: 8px; }
+.album-ctl .ctrl-btn { width: 44px; height: 44px; padding: 0; }
+.view-seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--seg-track); border: 1px solid var(--glass-border); }
+.view-seg i { position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--seg-thumb); box-shadow: var(--seg-shadow); transition: transform .5s var(--spring-bounce); }
+.view-seg.is-grid i { transform: translateX(100%); }
+.view-seg button { position: relative; min-height: 36px; padding: 0 16px; border-radius: 999px; text-align: center; font-size: .875rem; font-weight: 600; color: var(--muted); }
+.view-seg button[aria-pressed="true"] { color: var(--ink); }
+#galleryGrid .zoom-btn { aspect-ratio: auto; }
+#galleryGrid .zoom-btn img { height: auto; }
+#galleryGrid:not(.ring) { display: block; columns: 3; column-gap: 18px; }
+#galleryGrid:not(.ring) .gallery-item { break-inside: avoid; margin-bottom: 18px; }
+#galleryGrid.ring { position: relative; display: block; height: 480px; perspective: 1300px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+#galleryGrid.ring:active { cursor: grabbing; }
+.ring .gallery-item { position: absolute; left: 50%; top: 50%; width: var(--fw); height: var(--fh); margin: calc(var(--fh) / -2) 0 0 calc(var(--fw) / -2); transition: none !important; will-change: transform; }
+.ring .gallery-item figure { height: 100%; padding: 8px; border-radius: 28px; background: var(--glass-strong); -webkit-backdrop-filter: none; backdrop-filter: none; }
+#galleryGrid.ring .zoom-btn, #galleryGrid.ring .zoom-btn img { height: 100%; }
+.ring .zoom-btn { border-radius: 21px; cursor: inherit; }
+.ring .zoom-btn img { pointer-events: none; }
+.ring .fig-cap { display: none; }
+.ring-cap { max-width: none; min-height: 3em; margin: 14px auto 0; text-align: center; font-weight: 600; text-shadow: var(--text-halo); }
+.ring-cap.swap { animation: nowIn .45s var(--spring-smooth); }
+.view-off { display: none !important; }
+@media (max-width: 960px) { #galleryGrid:not(.ring) { columns: 2; } }
+@media (max-width: 560px) { #galleryGrid:not(.ring) { columns: 1; } #galleryGrid.ring { height: 350px; perspective: 900px; } .album-ctl { width: 100%; } .view-seg { margin-left: auto; } }
 </style>
 </head>
 <body>
@@ -3729,6 +3755,14 @@ dialog::backdrop {
     <div class="wrap">
       <div class="section-head">
         <h2><span lang="vi">Khoảnh khắc nghiên cứu và cộng đồng</span><span lang="en">Research and community moments</span></h2>
+        <div class="album-ctl">
+          <button class="ctrl-btn ring-nav" type="button" data-d="-1" data-vi="Ảnh trước" data-en="Previous photo" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="ctrl-btn ring-nav" type="button" data-d="1" data-vi="Ảnh sau" data-en="Next photo" aria-label="Ảnh sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="view-seg" role="group" aria-label="Cách xem ảnh" data-vi="Cách xem ảnh" data-en="Photo view"><i aria-hidden="true"></i>
+            <button type="button" data-v="ring" aria-pressed="true"><span lang="vi">Xoay</span><span lang="en">Carousel</span></button>
+            <button type="button" data-v="grid" aria-pressed="false"><span lang="vi">Lưới</span><span lang="en">Grid</span></button>
+          </div>
+        </div>
       </div>
 
       <div class="gallery-grid" id="galleryGrid">
@@ -3804,7 +3838,7 @@ dialog::backdrop {
           </figure>
         </div>
 
-        <div class="gallery-item extra-moment" hidden>
+        <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh tại Hội nghị tuổi trẻ ngành Y tế">
               <img src="images/hoi-nghi-hai-phong.jpg" width="1170" height="1560" loading="lazy" style="object-position:50% 32%" alt="Tại Hội nghị tuổi trẻ ngành Y tế, 11/2026">
@@ -3816,7 +3850,7 @@ dialog::backdrop {
           </figure>
         </div>
 
-        <div class="gallery-item extra-moment" hidden>
+        <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh buổi xét duyệt đề cương NCKH sinh viên">
               <img src="images/xet-duyet-de-cuong.jpg" width="972" height="524" loading="lazy" style="object-position:50% 30%" alt="Buổi xét duyệt đề cương nghiên cứu khoa học sinh viên">
@@ -3828,7 +3862,7 @@ dialog::backdrop {
           </figure>
         </div>
 
-        <div class="gallery-item extra-moment" hidden>
+        <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh tập thể đoàn NGƯỚC tại Đại sứ quán Hoa Kỳ">
               <img src="images/tap-the-nguoc.jpg" width="1000" height="620" loading="lazy" style="object-position:50% 35%" alt="Cả đoàn NGƯỚC nhận chứng nhận tại Đại sứ quán Hoa Kỳ, 2023">
@@ -3840,7 +3874,7 @@ dialog::backdrop {
           </figure>
         </div>
 
-        <div class="gallery-item extra-moment" hidden>
+        <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh cùng hội bạn, 01/2026">
               <img src="images/nhom-ban.jpg" width="1000" height="640" loading="lazy" style="object-position:50% 32%" alt="Cùng hội bạn, 01/2026">
@@ -3852,13 +3886,7 @@ dialog::backdrop {
           </figure>
         </div>
       </div>
-
-      <div class="gallery-toggle-wrap">
-        <button class="btn btn-secondary" id="toggleGallery" type="button" aria-expanded="false">
-          <span class="more-label"><span lang="vi">Xem thêm 4 ảnh hoạt động</span><span lang="en">Show 4 more moments</span></span>
-          <span class="less-label" hidden><span lang="vi">Thu gọn bớt ảnh</span><span lang="en">Show fewer moments</span></span>
-        </button>
-      </div>
+      <p class="ring-cap" id="ringCap" aria-live="off"></p>
     </div>
   </section>
 
@@ -3901,10 +3929,6 @@ dialog::backdrop {
     <span>
       <span lang="vi">2026 Đinh Lê Quỳnh Phương</span>
       <span lang="en">2026 Dinh Le Quynh Phuong</span>
-    </span>
-    <span>
-      <span lang="vi">Ảnh chân dung: Hoàng Mạnh, Hoài Phăng. Ảnh hội nghị: HUPH. Ảnh nền: Bill Ingalls (NASA), Wilfredo Rodríguez (CC0, Wikimedia Commons).</span>
-      <span lang="en">Portrait: Hoang Manh, Hoai Phang. Conference photos: HUPH. Backdrop: Bill Ingalls (NASA), Wilfredo Rodriguez (CC0, Wikimedia Commons).</span>
     </span>
   </div>
 </footer>
@@ -4995,6 +5019,95 @@ dialog::backdrop {
     cx.globalAlpha = 1;
   }
   requestAnimationFrame(draw);
+})();
+</script>
+<script id="album-script">
+/* Album xoay 3D: tự quay chậm, kéo thì theo tay, thả ra còn đà; đổi được sang lưới */
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var box = document.getElementById('galleryGrid'), cap = document.getElementById('ringCap'), seg = document.querySelector('.view-seg');
+  var F = Array.prototype.slice.call(box.querySelectorAll('.gallery-item')), n = F.length, navs = document.querySelectorAll('.ring-nav');
+  var ring = false, near = false, over = false, busy = false, a = 0, v = -0.05, goal = null, R = 700, ang = [], front = -1, last = 0;
+  var dragX = null, px = 0, moved = 0;
+  F.forEach(function (f) { f.querySelector('img').draggable = false; });
+
+  function layout() {
+    var small = innerWidth <= 560, area = small ? 56000 : 132000, mw = small ? 290 : 480, mh = small ? 320 : 440, gap = small ? 18 : 30;
+    var w = F.map(function (f) {
+      var im = f.querySelector('img'), r = im.getAttribute('width') / im.getAttribute('height'), x = Math.min(mw, mh * r, Math.sqrt(area * r));
+      f.style.setProperty('--fw', (x + 18) + 'px'); f.style.setProperty('--fh', (x / r + 18) + 'px');
+      return x + 18;
+    });
+    var total = w.reduce(function (t, x) { return t + x + gap; }, 0), at = -w[0] / 2;
+    ang = w.map(function (x) { var c = at + x / 2; at += x + gap; return c / total * 2 * Math.PI; });
+    R = total / (2 * Math.PI);
+  }
+  function draw() {
+    var best = 0, bz = -2;
+    F.forEach(function (f, i) {
+      var g = a + ang[i], z = Math.cos(g);
+      if (z > bz) { bz = z; best = i; }
+      f.style.transform = 'translateZ(' + (-R).toFixed(1) + 'px) rotateY(' + g.toFixed(4) + 'rad) translateZ(' + R.toFixed(1) + 'px)';
+      f.style.opacity = (0.12 + 0.88 * Math.max(0, (z + 0.3) / 1.3)).toFixed(3);
+      f.style.zIndex = Math.round(z * 50) + 50;
+      f.style.pointerEvents = z > 0.45 ? 'auto' : 'none';
+    });
+    if (best !== front) {
+      front = best; cap.innerHTML = F[best].querySelector('figcaption').innerHTML;
+      cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+    }
+  }
+  function turn(i) {
+    i = (i % n + n) % n;
+    var g = -ang[i]; goal = g + Math.round((a - g) / (2 * Math.PI)) * 2 * Math.PI;
+  }
+  function tick(t) {
+    requestAnimationFrame(tick);
+    var dt = Math.min(0.05, (t - last) / 1000); last = t;
+    if (!ring || !near || busy || document.hidden || document.querySelector('dialog[open]') || dragX !== null) return;
+    if (goal !== null) { a += (goal - a) * (1 - Math.exp(-dt * 6)); if (Math.abs(goal - a) < 0.002) { a = goal; goal = null; v = 0; } }
+    else { var base = over ? 0 : -0.05; v += (base - v) * Math.min(1, dt * 1.3); a += v * dt; }
+    draw();
+  }
+  function apply(on) {
+    ring = on; box.classList.toggle('ring', on); seg.classList.toggle('is-grid', !on);
+    seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.v === 'ring') === on)); });
+    cap.classList.toggle('view-off', !on); navs.forEach(function (b) { b.classList.toggle('view-off', !on); });
+    if (on) { layout(); front = -1; draw(); }
+    else F.forEach(function (f) { f.style.transform = f.style.opacity = f.style.zIndex = f.style.pointerEvents = ''; f.classList.remove('reveal-wait'); });
+  }
+  seg.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || busy) return;
+    var on = b.dataset.v === 'ring'; if (on === ring) return;
+    if (reduced || !document.startViewTransition) { apply(on); return; }
+    busy = true;
+    F.forEach(function (f, i) { f.style.viewTransitionName = 'moment-' + i; });
+    document.startViewTransition(function () { apply(on); }).finished.catch(function () {}).then(function () {
+      F.forEach(function (f) { f.style.viewTransitionName = ''; }); busy = false;
+    });
+  });
+  navs.forEach(function (b) { b.addEventListener('click', function () { turn(front + Number(b.dataset.d)); }); });
+  box.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (ring && d) { e.preventDefault(); F[((front + d) % n + n) % n].querySelector('button').focus({ preventScroll: true }); turn(front + d); }
+  });
+  F.forEach(function (f, i) {
+    f.querySelector('button').addEventListener('focus', function (e) { if (ring && e.target.matches(':focus-visible')) turn(i); });
+  });
+  box.addEventListener('pointerenter', function (e) { over = e.pointerType === 'mouse'; });
+  box.addEventListener('pointerleave', function () { over = false; });
+  box.addEventListener('pointerdown', function (e) { if (ring) { dragX = px = e.clientX; moved = 0; goal = null; } });
+  addEventListener('pointermove', function (e) {
+    if (dragX === null) return;
+    var d = e.clientX - px; px = e.clientX; moved = Math.max(moved, Math.abs(e.clientX - dragX));
+    a += d * 1.35 / R; v = Math.max(-2.5, Math.min(2.5, d * 60 / R)); draw();
+  }, { passive: true });
+  ['pointerup', 'pointercancel'].forEach(function (k) { addEventListener(k, function () { dragX = null; }); });
+  box.addEventListener('click', function (e) { if (ring && moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
+  addEventListener('resize', function () { if (ring) { layout(); draw(); } });
+  new IntersectionObserver(function (es) { near = es[es.length - 1].isIntersecting; }).observe(box);
+  apply(!reduced);
+  if (reduced) seg.classList.add('view-off'); else requestAnimationFrame(tick);
 })();
 </script>
 </body>
