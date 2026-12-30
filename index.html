@@ -2614,6 +2614,15 @@ dialog::backdrop {
 .honor-fb { display: inline-block; font-size: .85rem; font-weight: 600; color: var(--accent-text); text-decoration: none; }
 .honor-fb:hover { text-decoration: underline; }
 @media (max-width: 860px) { .honor-fb { padding: 8px 0; } }
+.press-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.press-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 26px; }
+.press-card h4 { margin: 0; font-size: 1.125rem; line-height: 1.35; }
+.press-card p { font-size: .95rem; color: var(--muted); line-height: 1.58; }
+.press-card .link-ext { margin-top: auto; }
+.life-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.life-row .zoom-btn { flex: var(--r) 1 calc(var(--r) * 330px); width: auto; min-width: 0; aspect-ratio: var(--r); }
+@media (max-width: 860px) { .press-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .life-row { gap: 10px; } .life-row .zoom-btn { flex-basis: calc(var(--r) * 165px); } }
 .honor-link { color: inherit; text-decoration: underline; text-decoration-color: var(--accent-text); text-underline-offset: 3px; }
 .honor-link:hover { color: var(--accent-text); }
 .spec { display: grid; grid-template-columns: 116px minmax(0, 1fr); margin: 0; font-size: .9625rem; line-height: 1.55; }
@@ -3678,6 +3687,22 @@ dialog::backdrop {
         </div>
       </div>
       <div class="more-row fold-row" hidden><button class="btn btn-secondary" id="toggleHonors" type="button" aria-expanded="false" aria-controls="honorsList"><span class="p-more"><span lang="vi">Xem thêm 7 mục từ 2025 về trước</span><span lang="en">Show 7 more from 2025 and earlier</span></span><span class="p-less" hidden><span lang="vi">Thu gọn</span><span lang="en">Show less</span></span></button></div>
+
+      <h3 class="sub-heading"><span lang="vi">Truyền thông nhắc đến</span><span lang="en">In the media</span></h3>
+      <div class="press-grid">
+        <article class="card press-card">
+          <span class="fig-cap" style="margin-top:0"><span lang="vi">Trường Đại học Y tế công cộng, 08/07/2026</span><span lang="en">Hanoi University of Public Health, 8 July 2026</span></span>
+          <h4><span lang="vi">Chia sẻ kinh nghiệm học tập: hành trình với ngành Khoa học dữ liệu</span><span lang="en">Student story: finding my way in Data Science</span></h4>
+          <p><span lang="vi">Nhà trường kể lại hành trình từ những ngày đầu lo không theo nổi lập trình đến các dự án nghiên cứu, đồ án tốt nghiệp và giải Nhất cấp trường.</span><span lang="en">The university tells the story from early worries about programming to research projects, the graduation project and a university First Prize.</span></p>
+          <a class="link-ext" href="https://www.facebook.com/story.php?story_fbid=1014075271259228&amp;id=100079702920678" target="_blank" rel="noopener noreferrer"><span lang="vi">Đọc bài trên Facebook HUPH</span><span lang="en">Read on HUPH Facebook</span></a>
+        </article>
+        <article class="card press-card">
+          <span class="fig-cap" style="margin-top:0"><span lang="vi">NOHS / IFMSA Vietnam, 15/08/2026</span><span lang="en">NOHS / IFMSA Vietnam, 15 August 2026</span></span>
+          <h4><span lang="vi">Chia sẻ về IFMSA August Meeting 2026</span><span lang="en">Reflections on the IFMSA August Meeting 2026</span></h4>
+          <p><span lang="vi">Cảm nhận về các phiên của Ủy ban Thường trực về Y tế công cộng (SCOPH), nhất là phiên về đại dịch, ngoại giao và quan hệ quốc tế.</span><span lang="en">Thoughts on the Standing Committee on Public Health (SCOPH) sessions, especially the one on pandemics, diplomacy and international relations.</span></p>
+          <a class="link-ext" href="https://www.facebook.com/photo.php?fbid=1548533793737329&amp;set=a.543406610916724" target="_blank" rel="noopener noreferrer"><span lang="vi">Đọc bài trên Facebook NOHS</span><span lang="en">Read on NOHS Facebook</span></a>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -3982,6 +4007,27 @@ dialog::backdrop {
         </div>
       </div>
       <p class="ring-cap" id="ringCap" aria-live="off"></p>
+      <h3 class="sub-heading"><span lang="vi">Ngoài giờ nghiên cứu</span><span lang="en">Outside of research</span></h3>
+      <div class="life-row">
+        <button class="zoom-btn" type="button" style="--r:0.6669" aria-label="Phóng to ảnh: Ảnh chân dung trong váy trắng bên bàn bánh kem" data-cap-vi="Ảnh chân dung trong váy trắng bên bàn bánh kem" data-cap-en="Portrait in a white gown beside a cake table">
+          <img src="images/doi-thuong-vay-trang.webp" width="1067" height="1600" loading="lazy" alt="Ảnh chân dung trong váy trắng bên bàn bánh kem">
+        </button>
+        <button class="zoom-btn" type="button" style="--r:1.0042" aria-label="Phóng to ảnh: Áo dài trắng bên bức tường báo và cờ Tổ quốc" data-cap-vi="Áo dài trắng bên bức tường báo và cờ Tổ quốc" data-cap-en="White ao dai in front of a wall of newspapers and flags">
+          <img src="images/doi-thuong-ao-dai-bao.webp" width="952" height="948" loading="lazy" alt="Áo dài trắng bên bức tường báo và cờ Tổ quốc">
+        </button>
+        <button class="zoom-btn" type="button" style="--r:0.6667" aria-label="Phóng to ảnh: Ảnh chân dung cùng bánh kem và vương miện" data-cap-vi="Ảnh chân dung cùng bánh kem và vương miện" data-cap-en="Portrait with a cake and a tiara">
+          <img src="images/doi-thuong-vay-trang-banh.webp" width="640" height="960" loading="lazy" alt="Ảnh chân dung cùng bánh kem và vương miện">
+        </button>
+        <button class="zoom-btn" type="button" style="--r:1.0021" aria-label="Phóng to ảnh: Một ngày thường, tóc dài và balo" data-cap-vi="Một ngày thường, tóc dài và balo" data-cap-en="An ordinary day, long hair and a backpack">
+          <img src="images/doi-thuong-toc-dai.webp" width="952" height="950" loading="lazy" alt="Một ngày thường, tóc dài và balo">
+        </button>
+        <button class="zoom-btn" type="button" style="--r:0.5625" aria-label="Phóng to ảnh: Vương miện và kẹp nơ trên nền ren" data-cap-vi="Vương miện và kẹp nơ trên nền ren" data-cap-en="Tiara and bow clip on lace">
+          <img src="images/doi-thuong-vuong-mien.webp" width="900" height="1600" loading="lazy" alt="Vương miện và kẹp nơ trên nền ren">
+        </button>
+        <button class="zoom-btn" type="button" style="--r:0.9988" aria-label="Phóng to ảnh: Áo dài và lá cờ nhỏ trên tay" data-cap-vi="Áo dài và lá cờ nhỏ trên tay" data-cap-en="Ao dai with a small flag in hand">
+          <img src="images/doi-thuong-ao-dai-co.webp" width="851" height="852" loading="lazy" alt="Áo dài và lá cờ nhỏ trên tay">
+        </button>
+      </div>
     </div>
   </section>
 
