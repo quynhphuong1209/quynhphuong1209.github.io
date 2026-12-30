@@ -25,9 +25,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .portrait { position: absolute; inset: 0 0 0 auto; width: 56%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 32%; transition: filter 1.4s ease; }
 .words { position: relative; z-index: 2; padding: 84px 0 48px clamp(18px, 5vw, 72px); max-width: 640px; }
-h1 { margin: 0; font: 400 clamp(4.6rem, 10vw, 8.6rem)/.95 "Imperial Script", cursive; color: var(--gown); }
-.lead { max-width: 30em; margin: 22px 0 0; color: var(--soft); }
-.days { margin: 6px 0 0; color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+h1 { margin: 0; font: 400 clamp(7rem, 16vw, 14rem)/.95 "Imperial Script", cursive; color: var(--gown); }
+.days { margin: 18px 0 0; color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
 /* Năm ngọn nến như trên bàn trong ảnh: chạm để thổi */
 .candles { display: flex; align-items: flex-end; gap: clamp(4px, 1.2vw, 14px); margin: 40px 0 0 -12px; }
 .candle { position: relative; width: 52px; height: calc(var(--h) + 62px); padding: 0; border: 0; background: none; }
@@ -60,8 +59,8 @@ figcaption { margin-top: 12px; color: var(--soft); max-width: 34em; }
   .portrait { position: relative; width: 100%; height: 112vw; max-height: 74svh; -webkit-mask-image: linear-gradient(#000 66%, transparent); mask-image: linear-gradient(#000 66%, transparent); }
   .portrait img { object-position: 62% 42%; }
   .words { margin-top: -70px; padding: 0 18px 24px; }
-  h1 { font-size: clamp(4.4rem, 22vw, 6.6rem); }
-  .lead { margin-top: 14px; } .candles { margin-top: 28px; }
+  h1 { font-size: clamp(5rem, 30vw, 10rem); }
+  .candles { margin-top: 28px; }
   .bar a { padding: 0 16px; border-radius: 999px; background: rgba(23,48,43,.6); }
 }
 @media (max-width: 560px) { .album { grid-template-columns: 1fr; } figure + figure { margin: 0 0 0 22%; } }
@@ -76,8 +75,7 @@ figcaption { margin-top: 12px; color: var(--soft); max-width: 34em; }
   <section class="hero">
     <div class="portrait"><img src="../images/birthday/vuon.webp" width="1200" height="1800" fetchpriority="high" alt="Quỳnh Phương trong váy trắng, ngồi bên bàn bánh kem giữa khu vườn"></div>
     <div class="words">
-      <h1><span lang="vi">Mười hai tháng chín</span><span lang="en">Twelfth of September</span></h1>
-      <p class="lead"><span lang="vi">Một chương nhỏ trong câu chuyện của mình: váy trắng, khu vườn xanh và chiếc bánh có vương miện.</span><span lang="en">A small chapter of my story: a white gown, a green garden and a cake that wears a crown.</span></p>
+      <h1>12/09</h1>
       <p class="days" id="days"></p>
       <div class="candles" id="candles" role="group" aria-label="Năm ngọn nến"></div>
       <p class="hint" id="hint" aria-live="polite"></p>
@@ -102,8 +100,8 @@ figcaption { margin-top: 12px; color: var(--soft); max-width: 34em; }
   var box = $('candles'), hint = $('hint'), again = $('again'), left = 5;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var T = {
-    vi: { start: 'Chạm vào từng ngọn nến để thổi tắt.', some: function (n) { return 'Còn ' + n + ' ngọn nữa.'; }, end: 'Nến tắt hết rồi. Cảm ơn bạn đã thổi nến cùng mình, giờ thì ước một điều nhé.', today: 'Hôm nay là sinh nhật mình.', wait: function (n) { return 'Còn ' + n + ' ngày nữa đến sinh nhật.'; }, candle: 'Thổi ngọn nến ' },
-    en: { start: 'Touch each candle to blow it out.', some: function (n) { return n + ' to go.'; }, end: 'All out. Thank you for blowing out the candles with me. Now make a wish.', today: 'Today is my birthday.', wait: function (n) { return n + (n === 1 ? ' day' : ' days') + ' until my birthday.'; }, candle: 'Blow out candle ' }
+    vi: { start: 'Chạm vào từng ngọn nến để thổi tắt.', some: function (n) { return 'Còn ' + n + ' ngọn nữa.'; }, end: 'Nến tắt hết rồi. Cảm ơn bạn nhé!', today: 'Hôm nay là sinh nhật mình.', wait: function (n) { return 'Còn ' + n + ' ngày nữa đến sinh nhật.'; }, candle: 'Thổi ngọn nến ' },
+    en: { start: 'Touch each candle to blow it out.', some: function (n) { return n + ' to go.'; }, end: 'All out. Thank you!', today: 'Today is my birthday.', wait: function (n) { return n + (n === 1 ? ' day' : ' days') + ' until my birthday.'; }, candle: 'Blow out candle ' }
   };
   function text() {
     var t = T[root.lang], p = new Date(Date.now() + 7 * 36e5), y = p.getUTCFullYear(), d = Date.UTC(y, p.getUTCMonth(), p.getUTCDate()), b = Date.UTC(y, 8, 12);
