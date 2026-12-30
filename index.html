@@ -2603,6 +2603,9 @@ footer, footer * { color: var(--ink); }
 .sky-pill { cursor: pointer; gap: 6px; } .sky-pill svg { width: 15px; height: 15px; fill: var(--accent-text); } .sky-pill:hover { background: var(--glass-hover); }
 @media (max-width: 860px), (pointer: coarse) { .sky-pill { min-height: 44px; } }
 .site-footer a { color: inherit; }
+.edu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.edu-grid .edu-feature { grid-template-columns: 1fr; gap: 14px; align-content: start; } .edu-grid .edu-details { padding: 0 6px 4px; } .edu-grid .edu-item { padding-bottom: 0; border-bottom: 0; }
+@media (max-width: 860px) { .edu-grid { grid-template-columns: 1fr; } }
 .wall-night::after { background: radial-gradient(110% 46% at 50% 108%, rgba(255, 160, 96, .5), rgba(214, 96, 128, .24) 46%, transparent 76%); }
 :root:not([data-theme="dark"]) :is(#shapeSky, .sky-tint, .wall-day::before) { visibility: hidden; }
 .wall-night { background: radial-gradient(95% 38% at 58% 106%, rgba(120, 92, 130, .42), transparent 74%), linear-gradient(180deg, #04071A 0%, #080E28 38%, #10173A 72%, #1D1F45 100%); }
@@ -3761,6 +3764,7 @@ footer, footer * { color: var(--ink); }
         <h2><span lang="vi">Học vấn, kỹ năng và hoạt động</span><span lang="en">Education, skills and activities</span></h2>
       </div>
 
+      <div class="edu-grid">
       <article class="card edu-feature">
         <button class="zoom-btn" type="button" aria-label="Phóng to ảnh Quỳnh Phương nhận bằng tốt nghiệp trên sân khấu HUPH" data-cap-vi="Quỳnh Phương nhận bằng tốt nghiệp trên sân khấu HUPH, 12/09/2026" data-cap-en="Receiving the Bachelor of Data Science degree at HUPH, 12 September 2026">
           <img src="images/nhan-bang.jpg" width="2048" height="1366" loading="lazy" alt="Quỳnh Phương nhận bằng tốt nghiệp trên sân khấu HUPH">
@@ -3774,6 +3778,13 @@ footer, footer * { color: var(--ink); }
             <h3><span lang="vi">Cử nhân Khoa học dữ liệu, loại Giỏi (GPA 3.25/4.0)</span><span lang="en">Bachelor of Data Science, Very Good (GPA 3.25/4.0)</span></h3>
             <p><span lang="vi">Trường Đại học Y tế công cộng (HUPH), Hà Nội. Lễ tốt nghiệp ngày 12/09/2026.</span><span lang="en">Hanoi University of Public Health (HUPH). Graduated on 12 September 2026.</span></p>
           </div>
+        </div>
+      </article>
+      <article class="card edu-feature">
+        <button class="zoom-btn" type="button" aria-label="Phóng to ảnh lễ bế giảng AI Thực Chiến" data-cap-vi="Lễ bế giảng chương trình Đào tạo Nhân tài AI Thực Chiến, Vingroup và VinUniversity" data-cap-en="Closing ceremony of the AI in Action talent program, Vingroup and VinUniversity">
+          <img src="images/be-giang-ai-thuc-chien.webp" width="1600" height="1067" loading="lazy" alt="Quỳnh Phương cùng các học viên tại lễ bế giảng AI Thực Chiến">
+        </button>
+        <div class="edu-details">
           <div class="edu-item">
             <div class="edu-item-head">
               <div class="org-logo"><img src="images/logos/vinuni.jpg" width="38" height="38" loading="lazy" alt="VinUniversity"></div>
@@ -3784,6 +3795,7 @@ footer, footer * { color: var(--ink); }
           </div>
         </div>
       </article>
+      </div>
 
       <h3 class="sub-heading"><span lang="vi">Kỹ năng chuyên môn</span><span lang="en">Technical skills</span></h3>
       <div class="card skill-sky" id="skillSky">
