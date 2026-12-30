@@ -155,6 +155,15 @@ h1, .lead { text-shadow: var(--halo); } .lead { color: var(--ink); max-width: 62
 @media (min-width: 2200px) and (min-height: 1200px) { :root { --z: 1.6; } }
 @media (min-width: 3000px) and (min-height: 1700px) { :root { --z: 2.3; } }
 .wrap, #isle { zoom: var(--z); }
+/* Nền bản đồ là ảnh vệ tinh NASA: Việt Nam sáng rõ, xung quanh dịu lại */
+.map { --pin: #FFC91F; padding: 0; overflow: hidden; background: #123a6b; } .map svg { overflow: visible; touch-action: pan-y; }
+.dim { fill: #061428; opacity: .42; } .sat.in { filter: brightness(1.22) saturate(1.12); }
+.land { fill: none; stroke: rgba(255,255,255,.82); stroke-width: .9; }
+.map text { fill: #fff; stroke: rgba(4,14,34,.86); stroke-width: 2.8px; } .map .sea { fill: #D6E6FF; stroke: rgba(4,14,34,.7); stroke-width: 2px; }
+.isle { fill: #FFE9A8; stroke: rgba(4,14,34,.8); } .pin .dot { stroke: #fff; } .lead-line { stroke: #fff; } #lensRing { stroke: #fff; }
+#lensName { font-size: 11.5px; font-weight: 750; } #lensTime { font-size: 9.5px; font-weight: 600; }
+.pin.peek .dot, .pin.peek:hover .dot { transform: scale(1.9); } .pin.peek text { font-size: 13.5px; font-weight: 800; } .peeking #tether { opacity: 1; stroke-width: 1.7; }
+[data-theme="dark"] .sat { filter: brightness(.86); } [data-theme="dark"] .sat.in { filter: brightness(1.08) saturate(1.08); }
 .lead { margin-bottom: 14px; } .credit { margin: 30px 0 0; font-size: .85rem; text-shadow: var(--halo); } .credit a { color: inherit; }
 @media (min-width: 600px) and (max-width: 860px) { .map svg { max-height: 68vh; } }
 @media (max-width: 599px) { .map svg { max-height: none; } }
@@ -167,18 +176,21 @@ h1, .lead { text-shadow: var(--halo); } .lead { color: var(--ink); max-width: 62
 <div class="wrap">
   <main>
     <h1><span lang="vi">Nơi mình đã đến</span><span lang="en">Places I have been</span></h1>
-    <p class="lead"><span lang="vi">Những chuyến đi và hội nghị, kể theo dòng thời gian. Bấm một điểm trên bản đồ để tới chặng đó.</span><span lang="en">Trips and conferences along a timeline. Select a point on the map to jump to that stop.</span> <a class="ig" href="https://www.instagram.com/iamquynh.___/" target="_blank" rel="noopener noreferrer"><span lang="vi">Xem thêm ảnh trên Instagram</span><span lang="en">More photos on Instagram</span></a></p>
+    <p class="lead"><span lang="vi">Những chuyến đi và hội nghị, kể theo dòng thời gian. Rê hoặc chạm vào một chấm trên bản đồ để xem ảnh, bấm để tới chặng đó.</span><span lang="en">Trips and conferences along a timeline. Hover or tap a dot on the map to see photos, select it to jump to that stop.</span> <a class="ig" href="https://www.instagram.com/iamquynh.___/" target="_blank" rel="noopener noreferrer"><span lang="vi">Xem thêm ảnh trên Instagram</span><span lang="en">More photos on Instagram</span></a></p>
     <button class="sky-pill" id="skyPill" type="button" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 4.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg><span id="skyText">Hà Nội</span></button>
     <div class="layout">
       <div class="map">
         <svg id="map" viewBox="-2 6 392 484" role="group" aria-label="Bản đồ Việt Nam">
+          <defs><clipPath id="vn"><path d="M59.5 402.3L60.1 403.8L59.8 407.2L58.7 410.7L59.1 412.2L58.2 413.1L56.3 406.7L53.8 403.9L53.3 402.9L54.8 403.0L57.3 401.2L58.5 401.1L59.5 402.3ZM172.3 68.8L170.9 69.0L167.5 69.1L164.6 71.8L162.5 73.0L159.4 73.9L156.0 75.5L155.0 78.2L154.9 80.2L154.4 82.4L148.9 85.5L147.4 85.2L146.3 84.0L144.8 84.3L143.6 84.9L142.4 84.8L140.9 85.5L139.1 85.3L137.3 84.3L136.3 84.0L135.0 84.0L134.8 85.2L136.6 89.8L137.1 91.9L131.3 98.2L131.9 102.2L130.3 105.3L126.8 107.8L120.2 114.2L117.2 114.4L114.9 115.8L110.0 126.4L109.9 130.0L109.2 132.6L109.4 135.2L107.2 140.2L104.9 142.3L104.5 145.0L107.6 150.6L108.0 151.6L109.8 154.6L110.7 156.8L112.2 158.9L117.3 164.5L119.5 166.2L122.2 167.4L127.2 172.4L129.7 175.6L128.6 177.8L129.2 182.4L125.6 181.0L126.1 181.6L130.2 184.1L136.6 193.0L142.1 197.3L147.7 202.3L149.4 207.1L154.4 210.2L160.0 214.7L159.8 215.7L161.3 217.0L165.1 219.4L167.4 221.9L168.2 224.3L169.6 224.7L171.2 224.1L172.8 223.9L173.8 224.1L175.6 226.7L177.9 229.1L179.0 231.3L180.0 231.0L180.7 231.3L180.9 233.1L181.3 234.3L184.4 237.8L185.9 241.1L189.7 246.5L192.4 249.5L194.5 251.2L196.7 252.7L199.0 258.6L200.1 264.0L202.5 269.9L204.4 272.5L204.4 277.4L205.8 282.5L207.4 285.9L207.9 289.4L208.3 291.1L208.9 292.4L210.6 298.3L210.2 301.0L209.0 298.4L209.1 306.3L210.2 310.5L209.7 315.6L210.8 317.4L212.8 323.2L214.1 325.3L214.0 332.4L214.7 336.0L212.9 333.9L211.5 331.5L209.8 332.8L208.2 334.6L210.7 342.3L207.8 341.6L208.1 351.8L209.2 354.2L209.3 355.4L209.0 356.8L208.2 355.3L208.1 353.7L207.6 354.0L207.7 354.8L206.6 356.7L206.4 358.9L207.4 360.8L207.6 362.2L206.9 364.1L205.7 366.0L203.0 366.2L202.4 369.9L201.5 373.9L196.7 374.5L193.3 378.0L188.9 379.3L185.0 382.8L180.9 386.0L178.1 386.4L175.8 387.1L173.1 392.4L168.5 393.0L160.4 397.3L157.7 399.4L155.3 400.3L151.7 402.1L151.0 401.4L149.8 399.8L146.7 399.1L145.2 397.3L144.8 395.1L144.4 394.2L143.7 395.5L143.2 400.8L142.7 402.0L141.3 402.5L138.7 401.0L136.4 397.9L132.8 400.0L133.9 400.3L135.5 400.1L136.8 400.7L137.8 402.7L137.7 403.8L137.2 405.1L133.9 405.4L129.5 404.9L128.8 405.0L132.7 407.1L136.4 408.2L138.0 409.5L138.0 410.5L135.9 412.2L134.4 414.3L134.3 415.6L134.3 417.0L132.5 418.2L131.4 418.0L128.3 415.8L119.3 407.3L120.7 409.7L130.0 419.4L131.6 422.5L131.9 424.8L130.9 425.9L129.3 427.2L126.3 427.3L121.2 423.7L113.2 415.1L110.5 414.0L118.6 423.8L120.0 426.2L121.3 428.9L120.9 430.6L120.2 432.1L101.0 441.2L98.1 445.1L95.8 450.0L92.0 452.6L89.8 455.1L83.4 456.5L79.9 456.1L83.5 451.6L81.2 449.9L81.1 438.4L82.1 425.8L83.7 419.5L86.1 418.0L89.2 417.0L89.2 415.7L88.9 414.1L87.4 412.0L85.5 411.0L82.9 410.6L80.8 407.9L79.3 408.0L76.8 408.9L75.3 407.8L74.8 406.0L72.5 403.8L70.0 401.7L71.2 401.3L72.5 400.1L74.0 398.5L77.6 398.3L81.2 398.4L82.2 398.0L83.6 396.3L86.0 394.2L87.9 393.0L88.3 392.0L87.6 389.7L87.1 387.4L87.9 386.7L91.1 387.1L94.7 388.2L95.6 388.6L97.6 385.8L98.3 385.5L99.6 385.5L103.1 384.9L106.7 384.2L108.3 384.3L109.9 386.2L111.1 388.1L111.8 388.2L113.5 387.4L115.1 388.4L118.2 390.1L120.1 390.1L119.1 386.3L120.2 383.6L120.0 382.9L118.2 381.7L112.3 376.7L111.2 375.1L111.3 372.8L111.1 369.4L110.6 367.2L110.7 366.0L111.0 364.9L112.2 364.5L113.2 364.4L114.0 363.5L115.5 361.2L118.3 361.5L122.2 362.8L125.1 363.5L126.9 363.4L127.2 363.1L127.2 361.9L127.4 356.7L127.3 355.6L129.7 355.0L133.6 354.9L135.5 354.6L137.4 352.4L142.2 351.7L145.7 348.7L148.8 345.7L150.3 344.9L152.2 344.4L153.7 344.4L155.6 346.2L157.0 345.1L158.8 343.1L159.7 341.0L160.2 337.8L159.8 332.8L159.0 329.0L158.1 326.0L157.8 323.1L159.9 317.2L161.7 310.9L161.3 308.3L159.4 304.4L157.5 299.5L155.5 294.2L154.6 293.4L154.1 291.9L153.7 290.2L154.6 284.8L154.7 282.9L157.1 280.5L158.4 277.6L159.6 274.5L159.2 272.9L159.0 269.5L159.3 267.9L158.8 266.5L158.1 264.6L158.5 263.3L160.2 262.3L161.2 260.5L162.4 258.3L163.0 256.4L162.1 254.7L160.4 252.2L157.4 250.0L154.0 247.2L152.2 245.4L150.9 243.6L149.6 241.6L149.0 239.9L149.6 238.9L154.6 236.4L155.5 235.5L156.0 234.1L155.7 232.7L154.3 232.0L152.8 231.5L150.5 229.9L146.2 225.6L144.2 224.6L142.2 223.4L141.1 222.1L139.9 218.5L139.4 218.2L138.2 219.3L136.7 220.4L135.4 220.2L134.3 219.2L133.8 217.9L132.5 216.0L131.1 214.5L130.8 209.4L130.5 207.7L129.8 205.4L128.8 204.5L127.6 203.9L124.9 199.7L123.2 197.5L115.5 191.6L114.6 190.6L112.6 188.1L109.0 184.7L106.5 181.9L104.6 179.0L103.8 176.5L103.4 174.5L101.5 171.7L99.7 169.4L98.1 168.6L96.2 168.3L94.4 166.9L91.2 163.9L89.8 161.8L89.0 160.5L89.0 159.1L89.7 156.8L90.7 155.5L90.8 154.5L89.8 153.7L86.3 152.1L78.3 149.9L75.3 148.2L72.6 146.0L70.5 144.5L60.8 138.1L57.9 137.1L55.3 135.9L54.6 134.9L54.7 133.8L55.7 133.0L58.5 131.4L59.5 129.5L59.1 127.1L58.1 124.6L58.6 123.8L59.5 123.7L61.3 123.5L65.1 123.4L73.4 125.7L74.6 125.4L79.2 121.4L80.8 118.9L81.2 116.9L82.1 115.6L84.5 113.4L84.5 111.5L83.3 108.9L82.2 107.9L81.1 107.5L77.8 107.8L77.2 107.2L76.8 105.3L76.6 104.1L75.5 102.8L72.0 101.6L69.0 101.3L68.3 100.7L69.4 99.4L71.5 98.1L73.0 97.4L74.3 96.0L74.5 94.6L72.9 93.3L71.0 92.0L67.7 89.4L63.3 86.6L60.6 85.6L59.2 85.7L54.2 88.1L51.6 89.7L49.5 92.5L47.2 93.1L44.8 91.9L42.2 90.6L34.9 88.8L31.8 87.2L25.5 77.9L24.5 76.0L25.2 73.9L25.6 70.8L26.2 68.8L27.4 66.9L27.7 65.2L27.4 63.6L26.4 62.6L25.3 62.4L24.3 61.9L23.5 59.8L23.0 60.1L22.3 62.7L21.3 63.7L20.1 64.1L19.0 63.7L18.5 62.7L18.2 60.8L17.6 58.4L16.8 56.9L14.1 55.3L12.8 53.2L8.7 48.7L5.2 45.5L3.7 42.6L5.0 41.6L6.8 40.0L8.8 37.6L10.8 34.6L11.7 32.8L12.3 32.0L13.5 31.5L14.9 31.8L17.3 33.0L20.8 34.5L23.9 36.4L25.2 38.2L26.9 40.0L28.3 40.5L29.0 40.4L31.0 39.1L32.7 37.7L32.9 36.2L34.4 34.9L36.5 32.6L37.5 31.1L38.3 30.9L39.1 31.4L42.4 36.1L43.0 36.4L44.0 35.6L45.3 32.0L46.8 30.5L47.2 30.9L55.2 37.9L56.0 37.8L56.8 37.5L57.5 36.4L58.1 34.0L59.2 31.4L61.8 30.0L63.8 29.7L64.5 31.0L66.3 32.6L68.4 32.9L72.8 29.9L74.4 29.4L75.9 29.4L77.5 29.3L79.1 28.2L80.6 26.7L81.1 23.7L81.5 21.0L82.6 19.9L83.9 19.2L86.4 18.2L91.9 15.6L93.4 14.3L94.4 13.7L96.6 14.8L99.2 16.9L100.7 18.6L101.8 20.3L102.3 21.8L106.5 23.1L109.1 24.9L110.8 26.3L112.6 26.3L114.2 25.9L115.4 24.8L117.4 24.8L119.6 24.9L120.7 25.3L122.6 27.9L123.4 28.3L125.1 28.1L128.4 27.2L131.0 26.7L133.3 27.8L137.8 30.6L136.6 32.7L135.6 34.9L133.7 36.4L132.1 36.8L131.3 39.0L130.9 42.1L131.3 43.8L132.4 44.3L133.7 45.3L134.2 46.7L134.4 49.9L134.3 53.4L134.5 54.6L135.4 54.4L136.4 54.0L138.2 54.5L140.6 55.5L142.1 56.4L143.3 56.3L144.4 57.2L144.8 59.0L146.0 60.2L149.3 62.5L152.0 62.7L154.3 65.7L156.7 64.8L157.7 66.1L162.6 65.6L166.1 64.3L167.3 64.6L170.4 67.2L172.3 68.8ZM133.1 453.5L132.3 453.6L131.7 453.0L134.4 451.0L134.1 452.3L134.2 453.0L133.1 453.5ZM149.0 402.1L146.6 403.9L146.4 402.4L148.5 401.4L149.2 400.6L149.9 400.6L149.0 402.1ZM140.3 89.5L140.0 90.1L138.5 88.7L137.5 88.1L138.3 86.2L140.0 88.2L140.3 89.5ZM161.6 77.5L157.4 81.3L155.9 81.2L157.2 76.9L158.0 75.9L160.4 77.4L161.6 77.5ZM159.2 86.2L157.6 87.0L155.7 86.9L158.0 85.4L159.2 83.6L160.1 83.0L160.0 84.5L159.2 86.2ZM145.1 91.6L143.9 91.7L141.7 89.3L142.8 88.0L145.5 88.9L146.0 89.5L146.0 90.0L145.4 91.2L145.1 91.6Z"/></clipPath></defs>
+          <g class="sat"><image href="../images/travel/ban-do-ve-tinh.webp" x="-92" y="6" width="572" height="484" preserveAspectRatio="none"/></g><rect class="dim" x="-92" y="6" width="572" height="484"/>
+          <g class="sat in" clip-path="url(#vn)"><image href="../images/travel/ban-do-ve-tinh.webp" x="-92" y="6" width="572" height="484" preserveAspectRatio="none"/></g>
           <path class="land" d="M59.5 402.3L60.1 403.8L59.8 407.2L58.7 410.7L59.1 412.2L58.2 413.1L56.3 406.7L53.8 403.9L53.3 402.9L54.8 403.0L57.3 401.2L58.5 401.1L59.5 402.3ZM172.3 68.8L170.9 69.0L167.5 69.1L164.6 71.8L162.5 73.0L159.4 73.9L156.0 75.5L155.0 78.2L154.9 80.2L154.4 82.4L148.9 85.5L147.4 85.2L146.3 84.0L144.8 84.3L143.6 84.9L142.4 84.8L140.9 85.5L139.1 85.3L137.3 84.3L136.3 84.0L135.0 84.0L134.8 85.2L136.6 89.8L137.1 91.9L131.3 98.2L131.9 102.2L130.3 105.3L126.8 107.8L120.2 114.2L117.2 114.4L114.9 115.8L110.0 126.4L109.9 130.0L109.2 132.6L109.4 135.2L107.2 140.2L104.9 142.3L104.5 145.0L107.6 150.6L108.0 151.6L109.8 154.6L110.7 156.8L112.2 158.9L117.3 164.5L119.5 166.2L122.2 167.4L127.2 172.4L129.7 175.6L128.6 177.8L129.2 182.4L125.6 181.0L126.1 181.6L130.2 184.1L136.6 193.0L142.1 197.3L147.7 202.3L149.4 207.1L154.4 210.2L160.0 214.7L159.8 215.7L161.3 217.0L165.1 219.4L167.4 221.9L168.2 224.3L169.6 224.7L171.2 224.1L172.8 223.9L173.8 224.1L175.6 226.7L177.9 229.1L179.0 231.3L180.0 231.0L180.7 231.3L180.9 233.1L181.3 234.3L184.4 237.8L185.9 241.1L189.7 246.5L192.4 249.5L194.5 251.2L196.7 252.7L199.0 258.6L200.1 264.0L202.5 269.9L204.4 272.5L204.4 277.4L205.8 282.5L207.4 285.9L207.9 289.4L208.3 291.1L208.9 292.4L210.6 298.3L210.2 301.0L209.0 298.4L209.1 306.3L210.2 310.5L209.7 315.6L210.8 317.4L212.8 323.2L214.1 325.3L214.0 332.4L214.7 336.0L212.9 333.9L211.5 331.5L209.8 332.8L208.2 334.6L210.7 342.3L207.8 341.6L208.1 351.8L209.2 354.2L209.3 355.4L209.0 356.8L208.2 355.3L208.1 353.7L207.6 354.0L207.7 354.8L206.6 356.7L206.4 358.9L207.4 360.8L207.6 362.2L206.9 364.1L205.7 366.0L203.0 366.2L202.4 369.9L201.5 373.9L196.7 374.5L193.3 378.0L188.9 379.3L185.0 382.8L180.9 386.0L178.1 386.4L175.8 387.1L173.1 392.4L168.5 393.0L160.4 397.3L157.7 399.4L155.3 400.3L151.7 402.1L151.0 401.4L149.8 399.8L146.7 399.1L145.2 397.3L144.8 395.1L144.4 394.2L143.7 395.5L143.2 400.8L142.7 402.0L141.3 402.5L138.7 401.0L136.4 397.9L132.8 400.0L133.9 400.3L135.5 400.1L136.8 400.7L137.8 402.7L137.7 403.8L137.2 405.1L133.9 405.4L129.5 404.9L128.8 405.0L132.7 407.1L136.4 408.2L138.0 409.5L138.0 410.5L135.9 412.2L134.4 414.3L134.3 415.6L134.3 417.0L132.5 418.2L131.4 418.0L128.3 415.8L119.3 407.3L120.7 409.7L130.0 419.4L131.6 422.5L131.9 424.8L130.9 425.9L129.3 427.2L126.3 427.3L121.2 423.7L113.2 415.1L110.5 414.0L118.6 423.8L120.0 426.2L121.3 428.9L120.9 430.6L120.2 432.1L101.0 441.2L98.1 445.1L95.8 450.0L92.0 452.6L89.8 455.1L83.4 456.5L79.9 456.1L83.5 451.6L81.2 449.9L81.1 438.4L82.1 425.8L83.7 419.5L86.1 418.0L89.2 417.0L89.2 415.7L88.9 414.1L87.4 412.0L85.5 411.0L82.9 410.6L80.8 407.9L79.3 408.0L76.8 408.9L75.3 407.8L74.8 406.0L72.5 403.8L70.0 401.7L71.2 401.3L72.5 400.1L74.0 398.5L77.6 398.3L81.2 398.4L82.2 398.0L83.6 396.3L86.0 394.2L87.9 393.0L88.3 392.0L87.6 389.7L87.1 387.4L87.9 386.7L91.1 387.1L94.7 388.2L95.6 388.6L97.6 385.8L98.3 385.5L99.6 385.5L103.1 384.9L106.7 384.2L108.3 384.3L109.9 386.2L111.1 388.1L111.8 388.2L113.5 387.4L115.1 388.4L118.2 390.1L120.1 390.1L119.1 386.3L120.2 383.6L120.0 382.9L118.2 381.7L112.3 376.7L111.2 375.1L111.3 372.8L111.1 369.4L110.6 367.2L110.7 366.0L111.0 364.9L112.2 364.5L113.2 364.4L114.0 363.5L115.5 361.2L118.3 361.5L122.2 362.8L125.1 363.5L126.9 363.4L127.2 363.1L127.2 361.9L127.4 356.7L127.3 355.6L129.7 355.0L133.6 354.9L135.5 354.6L137.4 352.4L142.2 351.7L145.7 348.7L148.8 345.7L150.3 344.9L152.2 344.4L153.7 344.4L155.6 346.2L157.0 345.1L158.8 343.1L159.7 341.0L160.2 337.8L159.8 332.8L159.0 329.0L158.1 326.0L157.8 323.1L159.9 317.2L161.7 310.9L161.3 308.3L159.4 304.4L157.5 299.5L155.5 294.2L154.6 293.4L154.1 291.9L153.7 290.2L154.6 284.8L154.7 282.9L157.1 280.5L158.4 277.6L159.6 274.5L159.2 272.9L159.0 269.5L159.3 267.9L158.8 266.5L158.1 264.6L158.5 263.3L160.2 262.3L161.2 260.5L162.4 258.3L163.0 256.4L162.1 254.7L160.4 252.2L157.4 250.0L154.0 247.2L152.2 245.4L150.9 243.6L149.6 241.6L149.0 239.9L149.6 238.9L154.6 236.4L155.5 235.5L156.0 234.1L155.7 232.7L154.3 232.0L152.8 231.5L150.5 229.9L146.2 225.6L144.2 224.6L142.2 223.4L141.1 222.1L139.9 218.5L139.4 218.2L138.2 219.3L136.7 220.4L135.4 220.2L134.3 219.2L133.8 217.9L132.5 216.0L131.1 214.5L130.8 209.4L130.5 207.7L129.8 205.4L128.8 204.5L127.6 203.9L124.9 199.7L123.2 197.5L115.5 191.6L114.6 190.6L112.6 188.1L109.0 184.7L106.5 181.9L104.6 179.0L103.8 176.5L103.4 174.5L101.5 171.7L99.7 169.4L98.1 168.6L96.2 168.3L94.4 166.9L91.2 163.9L89.8 161.8L89.0 160.5L89.0 159.1L89.7 156.8L90.7 155.5L90.8 154.5L89.8 153.7L86.3 152.1L78.3 149.9L75.3 148.2L72.6 146.0L70.5 144.5L60.8 138.1L57.9 137.1L55.3 135.9L54.6 134.9L54.7 133.8L55.7 133.0L58.5 131.4L59.5 129.5L59.1 127.1L58.1 124.6L58.6 123.8L59.5 123.7L61.3 123.5L65.1 123.4L73.4 125.7L74.6 125.4L79.2 121.4L80.8 118.9L81.2 116.9L82.1 115.6L84.5 113.4L84.5 111.5L83.3 108.9L82.2 107.9L81.1 107.5L77.8 107.8L77.2 107.2L76.8 105.3L76.6 104.1L75.5 102.8L72.0 101.6L69.0 101.3L68.3 100.7L69.4 99.4L71.5 98.1L73.0 97.4L74.3 96.0L74.5 94.6L72.9 93.3L71.0 92.0L67.7 89.4L63.3 86.6L60.6 85.6L59.2 85.7L54.2 88.1L51.6 89.7L49.5 92.5L47.2 93.1L44.8 91.9L42.2 90.6L34.9 88.8L31.8 87.2L25.5 77.9L24.5 76.0L25.2 73.9L25.6 70.8L26.2 68.8L27.4 66.9L27.7 65.2L27.4 63.6L26.4 62.6L25.3 62.4L24.3 61.9L23.5 59.8L23.0 60.1L22.3 62.7L21.3 63.7L20.1 64.1L19.0 63.7L18.5 62.7L18.2 60.8L17.6 58.4L16.8 56.9L14.1 55.3L12.8 53.2L8.7 48.7L5.2 45.5L3.7 42.6L5.0 41.6L6.8 40.0L8.8 37.6L10.8 34.6L11.7 32.8L12.3 32.0L13.5 31.5L14.9 31.8L17.3 33.0L20.8 34.5L23.9 36.4L25.2 38.2L26.9 40.0L28.3 40.5L29.0 40.4L31.0 39.1L32.7 37.7L32.9 36.2L34.4 34.9L36.5 32.6L37.5 31.1L38.3 30.9L39.1 31.4L42.4 36.1L43.0 36.4L44.0 35.6L45.3 32.0L46.8 30.5L47.2 30.9L55.2 37.9L56.0 37.8L56.8 37.5L57.5 36.4L58.1 34.0L59.2 31.4L61.8 30.0L63.8 29.7L64.5 31.0L66.3 32.6L68.4 32.9L72.8 29.9L74.4 29.4L75.9 29.4L77.5 29.3L79.1 28.2L80.6 26.7L81.1 23.7L81.5 21.0L82.6 19.9L83.9 19.2L86.4 18.2L91.9 15.6L93.4 14.3L94.4 13.7L96.6 14.8L99.2 16.9L100.7 18.6L101.8 20.3L102.3 21.8L106.5 23.1L109.1 24.9L110.8 26.3L112.6 26.3L114.2 25.9L115.4 24.8L117.4 24.8L119.6 24.9L120.7 25.3L122.6 27.9L123.4 28.3L125.1 28.1L128.4 27.2L131.0 26.7L133.3 27.8L137.8 30.6L136.6 32.7L135.6 34.9L133.7 36.4L132.1 36.8L131.3 39.0L130.9 42.1L131.3 43.8L132.4 44.3L133.7 45.3L134.2 46.7L134.4 49.9L134.3 53.4L134.5 54.6L135.4 54.4L136.4 54.0L138.2 54.5L140.6 55.5L142.1 56.4L143.3 56.3L144.4 57.2L144.8 59.0L146.0 60.2L149.3 62.5L152.0 62.7L154.3 65.7L156.7 64.8L157.7 66.1L162.6 65.6L166.1 64.3L167.3 64.6L170.4 67.2L172.3 68.8ZM133.1 453.5L132.3 453.6L131.7 453.0L134.4 451.0L134.1 452.3L134.2 453.0L133.1 453.5ZM149.0 402.1L146.6 403.9L146.4 402.4L148.5 401.4L149.2 400.6L149.9 400.6L149.0 402.1ZM140.3 89.5L140.0 90.1L138.5 88.7L137.5 88.1L138.3 86.2L140.0 88.2L140.3 89.5ZM161.6 77.5L157.4 81.3L155.9 81.2L157.2 76.9L158.0 75.9L160.4 77.4L161.6 77.5ZM159.2 86.2L157.6 87.0L155.7 86.9L158.0 85.4L159.2 83.6L160.1 83.0L160.0 84.5L159.2 86.2ZM145.1 91.6L143.9 91.7L141.7 89.3L142.8 88.0L145.5 88.9L146.0 89.5L146.0 90.0L145.4 91.2L145.1 91.6Z"/>
           <g id="isles"></g>
           <path id="route" pathLength="1"/>
           <path id="tether"/>
           <g id="pins"></g>
           <defs><clipPath id="lensClip"><path id="lensBlob"/></clipPath></defs>
-          <g id="lens" tabindex="0" role="button"><g clip-path="url(#lensClip)"><image id="lensB" x="246" y="42" width="112" height="112" preserveAspectRatio="xMidYMid slice"/><image id="lensA" x="246" y="42" width="112" height="112" preserveAspectRatio="xMidYMid slice"/></g><path id="lensRing"/></g>
+          <g id="lens" tabindex="0" role="button"><g clip-path="url(#lensClip)"><image id="lensB" x="246" y="42" width="112" height="112" preserveAspectRatio="xMidYMid slice"/><image id="lensA" x="246" y="42" width="112" height="112" preserveAspectRatio="xMidYMid slice"/></g><path id="lensRing"/><text id="lensName" x="302" y="164" text-anchor="middle"></text><text id="lensTime" x="302" y="177" text-anchor="middle"></text></g>
         </svg>
       </div>
       <div>
@@ -192,7 +204,7 @@ h1, .lead { text-shadow: var(--halo); } .lead { color: var(--ink); max-width: 62
       </div>
     </div>
   </main>
-  <p class="credit"><span lang="vi">Thời tiết:</span><span lang="en">Weather:</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+  <p class="credit"><span lang="vi">Thời tiết:</span><span lang="en">Weather:</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. <span lang="vi">Ảnh vệ tinh:</span><span lang="en">Satellite image:</span> <a href="https://visibleearth.nasa.gov/collection/1484/blue-marble" target="_blank" rel="noopener noreferrer">NASA Blue Marble</a>.</p>
 </div>
 <div id="isle">
   <div class="dock">
@@ -450,19 +462,55 @@ var STOPS = [
     for (var i = 0; i < n; i++) { var a = P[(i + n - 1) % n], b = P[i], c = P[(i + 1) % n], e = P[(i + 2) % n]; if (!i) d = 'M' + q(b[0]) + ' ' + q(b[1]); d += 'C' + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(q).join(' '); }
     return d + 'Z';
   }
-  function lens(p) {
-    if (seen === p.id) return; seen = p.id;
+  var shot = 0;
+  function lens(p, j) {
+    j = j || 0; if (seen === p.id && shot === j) return; seen = p.id; shot = j;
     var k = STOPS.indexOf(p), d = blob(k), g = PLACES[p.place], x = X(g.lon), y = Y(g.lat), up = $('lens' + front), back = $('lens' + (front === 'A' ? 'B' : 'A'));
     ['lensBlob', 'lensRing'].forEach(function (i) { $(i).setAttribute('d', d); $(i).style.setProperty('d', 'path("' + d + '")'); });
-    back.setAttribute('href', '../images/' + p.shots[0][0]); back.style.opacity = 1; up.style.opacity = 0; front = front === 'A' ? 'B' : 'A';
+    back.setAttribute('href', '../images/' + p.shots[j][0]); back.style.opacity = 1; up.style.opacity = 0; front = front === 'A' ? 'B' : 'A';
     var ex = 302 - 44, ey = 98 + Math.max(-26, Math.min(34, (y - 98) * .3));
     $('tether').setAttribute('d', 'M' + (x + 6) + ' ' + y + 'C' + (x + 40) + ' ' + y + ' ' + (ex - 40) + ' ' + ey + ' ' + ex + ' ' + ey);
+    var nm = root.lang === 'en' ? 'en' : 'vi'; $('lensName').textContent = p[nm].length > 24 ? PLACES[p.place][nm] : p[nm]; $('lensTime').textContent = p.time;
     $('lens').setAttribute('aria-label', root.lang === 'en' ? 'Open photos: ' + p.en : 'Mở ảnh: ' + p.vi);
   }
-  function openLens() { var s = $(seen); if (s) { go(seen); s.querySelector('.shots button').click(); } }
+  function openLens() { var s = $(seen); if (s) { var j = shot; go(seen); s.querySelectorAll('.shots button')[j].click(); } }
   $('lens').addEventListener('click', openLens);
   $('lens').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLens(); } });
   function go(id) { $(id).scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); }
+
+  /* Rê chuột hoặc lướt ngón tay trên bản đồ: chấm gần nhất sáng lên và bong bóng lần lượt hiện ảnh ở nơi đó */
+  var peeking = '', timer = 0, tapped = false, back0 = null;
+  function peek(id) {
+    if (id === peeking) return;
+    peeking = id; clearInterval(timer);
+    document.querySelectorAll('.pin').forEach(function (e) { e.classList.toggle('peek', e.dataset.id === id); });
+    $('map').classList.toggle('peeking', !!id);
+    if (!id) { if (back0) lens(back0); return; }
+    var all = [], k = 0; STOPS.forEach(function (s) { if (s.place === id) s.shots.forEach(function (h, j) { all.push([s, j]); }); });
+    lens(all[0][0], all[0][1]);
+    if (calm || all.length < 2) return;
+    var next = new Image(); next.src = '../images/' + all[1][0].shots[all[1][1]][0];
+    timer = setInterval(function () {
+      k = (k + 1) % all.length; lens(all[k][0], all[k][1]);
+      var n = all[(k + 1) % all.length]; next = new Image(); next.src = '../images/' + n[0].shots[n[1]][0];
+    }, 1700);
+  }
+  function near(e, reach) {
+    var M = $('map').getScreenCTM(); if (!M) return '';
+    var q = new DOMPoint(e.clientX, e.clientY).matrixTransform(M.inverse()), best = '', d = reach;
+    Object.keys(PLACES).forEach(function (id) { var g = PLACES[id], v = Math.hypot(X(g.lon) - q.x, Y(g.lat) - q.y); if (v < d) { d = v; best = id; } });
+    return best;
+  }
+  /* Chạm vào tên thì lấy đúng nơi đó, chạm vào chấm thì lấy chấm gần nhất vì có nơi nằm sát nhau */
+  function pick(e, reach) { var t = e.target.closest('.pin'); if (t && e.target.tagName === 'text') return t.dataset.id; return near(e, reach) || (t ? t.dataset.id : ''); }
+  function inLens(e) { return e.target.closest && e.target.closest('#lens'); }
+  $('map').addEventListener('pointermove', function (e) { if (inLens(e)) return; var id = pick(e, e.pointerType === 'mouse' ? 20 : 26); if (id || e.pointerType === 'mouse') peek(id); });
+  $('map').addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' || inLens(e)) { tapped = false; return; }
+    var id = pick(e, 26); tapped = !!id && id !== peeking; peek(id);
+  });
+  addEventListener('scroll', function () { if (peeking && $('map').getBoundingClientRect().bottom < 90) peek(''); }, { passive: true });
+  $('map').addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') peek(''); });
 
   Object.keys(PLACES).forEach(function (id, i) {
     var p = PLACES[id], x = X(p.lon), y = Y(p.lat), left = p.side === 'l';
@@ -471,12 +519,13 @@ var STOPS = [
     ['halo', 'halo b'].forEach(function (c) { el('circle', { cx: x, cy: y, r: 8, 'class': c }, g); }); el('circle', { cx: x, cy: y, r: 4.4, 'class': 'dot' }, g);
     if (p.dx) el('line', { x1: x + 4, y1: y + 4, x2: x + p.dx + 7, y2: y + p.dy - 5, 'class': 'lead-line' }, g); /* nhãn đặt xa thì có vạch nối */
     label(g, left ? x - 10 : x + 10 + (p.dx || 0), y + p.dy, p.vi, p.en, '', left ? 'end' : 'start');
-    function open() {
-      var s = STOPS.filter(function (s) { return s.place === id; })[0];
-      filter(''); mark(id); go(s.id);
+    function open(to) {
+      var s = STOPS.filter(function (s) { return s.place === to; })[0];
+      filter(''); mark(to); go(s.id); peek('');
     }
-    g.addEventListener('click', open);
-    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    g.addEventListener('click', function (e) { if (tapped) { tapped = false; return; } open(pick(e, 26) || id); });
+    g.addEventListener('focus', function () { if (g.matches(':focus-visible')) peek(id); }); g.addEventListener('blur', function () { peek(''); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(id); } });
   });
 
   STOPS.forEach(function (p) {
@@ -548,7 +597,7 @@ var vw = root.clientWidth - 24, up = isle.classList.contains('up');
     if (cur) cur.classList.remove('now');
     cur = now; now.classList.add('now'); mark(now.dataset.id);
     var p = STOPS.filter(function (s) { return s.id === now.id; })[0];
-    ib.className = p.kind; ib.querySelector('b').textContent = p.time; $('isleName').innerHTML = both(p.vi, p.en); lens(p);
+    ib.className = p.kind; ib.querySelector('b').textContent = p.time; $('isleName').innerHTML = both(p.vi, p.en); back0 = p; if (!peeking) lens(p);
     il.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-current', String(b.dataset.to === p.id)); });
     fit();
   }
