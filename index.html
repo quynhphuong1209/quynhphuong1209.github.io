@@ -2614,6 +2614,8 @@ footer, footer * { color: var(--ink); }
 }
 @media (min-width: 561px) and (max-width: 860px) { .award-mini { flex-direction: row; align-items: center; padding: 12px; } .award-mini .zoom-btn { width: 40%; aspect-ratio: 4 / 3 !important; } }
 @media (max-width: 560px) { .two .award-mini { flex-direction: column; align-items: stretch; padding: 12px 12px 18px; } .two .award-mini .zoom-btn { width: 100%; aspect-ratio: 16 / 10 !important; } }
+/* Tạm ẩn nút dùng thử VaccineNLP vì Space đang lỗi; Space chạy lại thì xoá dòng dưới */
+.demo-off { display: none !important; }
 /* Màn hình lớn và TV: phóng cả nội dung theo cỡ màn hình */
 :root { --z: 1; }
 @media (min-width: 1880px) and (min-height: 900px) { :root { --z: 1.15; } }
@@ -2894,8 +2896,8 @@ footer, footer * { color: var(--ink); }
             <span lang="en"><b>Dinh Le Quynh Phuong</b> holds a Bachelor of Data Science, Very Good classification, from Hanoi University of Public Health (HUPH) and is a Research Assistant at <a href="https://www.heallab.vn/members" target="_blank" rel="noopener noreferrer">HEAL Lab</a>, College of Health Sciences, VinUniversity (PI: Dr. Pham Thanh Tung). Her research interests are <b>public health, epidemiology, environmental health, health data science and artificial intelligence in healthcare</b>.</span>
           </p>
           <p>
-            <span lang="vi">Quỳnh Phương là chủ nhiệm đề tài <a href="https://rehab-ai-monitor.com/" target="_blank" rel="noopener noreferrer">Rehab AI Monitor</a>, dùng AI theo dõi bài tập phục hồi chức năng vai từ xa. Đề tài đạt giải Nhất cấp trường và giải Nhất ngành Y tế năm 2026. Đồ án tốt nghiệp <a href="https://huggingface.co/spaces/quynhphuong1209/VaccineNLP_Ban_chinh_thuc" target="_blank" rel="noopener noreferrer">VaccineNLP</a>, thực hiện cùng Kim Mạnh Hưng, phát hiện thông tin sai lệch về vaccine trong văn bản tiếng Việt.</span>
-            <span lang="en">She led <a href="https://rehab-ai-monitor.com/" target="_blank" rel="noopener noreferrer">Rehab AI Monitor</a>, which uses AI to follow shoulder rehabilitation exercises remotely and won First Prize at both the university and the national health sector conference in 2026. Her graduation project, <a href="https://huggingface.co/spaces/quynhphuong1209/VaccineNLP_Ban_chinh_thuc" target="_blank" rel="noopener noreferrer">VaccineNLP</a>, done with Kim Manh Hung, detects vaccine misinformation in Vietnamese text.</span>
+            <span lang="vi">Quỳnh Phương là chủ nhiệm đề tài <a href="https://rehab-ai-monitor.com/" target="_blank" rel="noopener noreferrer">Rehab AI Monitor</a>, dùng AI theo dõi bài tập phục hồi chức năng vai từ xa. Đề tài đạt giải Nhất cấp trường và giải Nhất ngành Y tế năm 2026. Đồ án tốt nghiệp <a href="#cong-trinh">VaccineNLP</a>, thực hiện cùng Kim Mạnh Hưng, phát hiện thông tin sai lệch về vaccine trong văn bản tiếng Việt.</span>
+            <span lang="en">She led <a href="https://rehab-ai-monitor.com/" target="_blank" rel="noopener noreferrer">Rehab AI Monitor</a>, which uses AI to follow shoulder rehabilitation exercises remotely and won First Prize at both the university and the national health sector conference in 2026. Her graduation project, <a href="#cong-trinh">VaccineNLP</a>, done with Kim Manh Hung, detects vaccine misinformation in Vietnamese text.</span>
           </p>
           <p>
             <span lang="vi">Năm 2026, Quỳnh Phương có ba bài báo tại hai hội nghị quốc tế: Tiến bộ trong Công nghệ thông tin và Truyền thông (ICTA 2026), Hệ thống thông minh và Công nghệ tiên tiến (EAI FISAT 2026). Trong đó hai bài là tác giả đầu. Mục tiêu là dùng dữ liệu và AI để giải quyết các vấn đề sức khỏe cộng đồng dựa trên bằng chứng.</span>
@@ -3022,7 +3024,7 @@ footer, footer * { color: var(--ink); }
             </div>
             <div class="project-footer">
               <div class="project-links">
-                <a class="link-ext" href="https://huggingface.co/spaces/quynhphuong1209/VaccineNLP_Ban_chinh_thuc" target="_blank" rel="noopener noreferrer">
+                <a class="link-ext demo-off" href="https://huggingface.co/spaces/quynhphuong1209/VaccineNLP_Ban_chinh_thuc" target="_blank" rel="noopener noreferrer">
                   <span lang="vi">Dùng thử</span><span lang="en">Live demo</span>
                 </a>
                 <a class="link-ext" href="https://huggingface.co/quynhphuong1209/phobert-multitask" target="_blank" rel="noopener noreferrer">PhoBERT</a>
@@ -4237,7 +4239,7 @@ footer, footer * { color: var(--ink); }
   </dl>
   <div class="tag-list"><span class="tag">2026</span><span class="tag">NLP</span><span class="tag">Explainable AI</span></div>
   <div class="sheet-links">
-    <a class="btn btn-primary btn-sm" href="https://huggingface.co/spaces/quynhphuong1209/VaccineNLP_Ban_chinh_thuc" target="_blank" rel="noopener noreferrer"><span lang="vi">Dùng thử</span><span lang="en">Live demo</span></a>
+    <a class="btn btn-primary btn-sm demo-off" href="https://huggingface.co/spaces/quynhphuong1209/VaccineNLP_Ban_chinh_thuc" target="_blank" rel="noopener noreferrer"><span lang="vi">Dùng thử</span><span lang="en">Live demo</span></a>
     <a class="btn btn-secondary btn-sm" href="https://huggingface.co/quynhphuong1209/phobert-multitask" target="_blank" rel="noopener noreferrer">PhoBERT</a>
     <a class="btn btn-secondary btn-sm" href="https://huggingface.co/quynhphuong1209/xlmr-multitask" target="_blank" rel="noopener noreferrer">XLM-R</a>
     <a class="btn btn-secondary btn-sm" href="https://huggingface.co/quynhphuong1209/gemma-4-E4B-unsloth-vaccine-xai" target="_blank" rel="noopener noreferrer">Gemma</a>
