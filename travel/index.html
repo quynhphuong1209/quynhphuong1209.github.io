@@ -114,13 +114,13 @@ dialog button { min-height: 44px; padding: 0 22px; border-radius: 999px; border:
 :root { --card: rgba(255,255,255,.76); --line: rgba(15,23,42,.10); --land: rgba(96,142,206,.78); --halo: 0 1px 12px rgba(255,255,255,.75); --shadow: 0 12px 34px rgba(15,27,45,.12); --bounce: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.077 20.5%, 1.13 24.3%, 1.14 27%, 1.12 31%, 1.045 39.6%, 1.01 46%, .99 56%, 1); }
 :root[data-theme="dark"] { --card: rgba(11,19,44,.66); --line: rgba(255,255,255,.13); --land: rgba(62,104,186,.72); --halo: 0 2px 16px rgba(2,6,18,.75); --shadow: 0 14px 38px rgba(2,6,18,.45); }
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
-html { scroll-padding-top: 84px; }
+html { scroll-padding-top: calc(84px * var(--z, 1)); }
 .ios-wallpaper { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
 #realSky, .sky-meteor { position: absolute; inset: 0; width: 100%; height: 100%; } #realSky { display: none; } .gl #realSky { display: block; }
 .wrap { padding-top: 88px; }
 h1, .lead { text-shadow: var(--halo); } .lead { color: var(--ink); max-width: 62em; }
 .map, .place, #filter { background: var(--card); border: 1px solid var(--line); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); box-shadow: var(--shadow); }
-.map { top: 80px; transition: border-radius .9s var(--bounce); } .map svg { max-height: calc(100vh - 128px); }
+.map { top: 80px; transition: border-radius .9s var(--bounce); } .map svg { max-height: calc(100vh / var(--z) - 128px); }
 .map[data-shape="0"] { border-radius: 60px 24px 60px 24px; } .map[data-shape="1"] { border-radius: 24px 60px 24px 60px; } .map[data-shape="2"] { border-radius: 60px 60px 24px 24px; } .map[data-shape="3"] { border-radius: 24px 24px 60px 60px; }
 /* Bong bóng ảnh của chặng đang xem */
 #lens { cursor: pointer; } #lens image { transition: opacity .35s; } #lensBlob, #lensRing { transition: d .8s var(--bounce); } #lensRing { fill: none; stroke: var(--solid); stroke-width: 3.5; } #lens:hover #lensRing, #lens:focus-visible #lensRing { stroke: var(--link); } #lens:focus-visible { outline: none; }
@@ -149,8 +149,16 @@ h1, .lead { text-shadow: var(--halo); } .lead { color: var(--ink); max-width: 62
 .round svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } [data-theme="dark"] .moon, :root:not([data-theme="dark"]) .sun { display: none; }
 #isleList { height: calc(100% - 58px); } #isleList button { color: var(--ink); } #isleList time { color: var(--muted); } #isleList button:hover, #isleList button[aria-current="true"] { background: var(--line); }
 .sky-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; margin: 0 0 22px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); font-size: .875rem; font-weight: 600; transition: border-radius .6s var(--bounce); } .sky-pill:hover { border-radius: 14px; } .sky-pill svg { width: 15px; height: 15px; fill: var(--link); }
+/* Màn hình lớn và TV: phóng cả nội dung theo cỡ màn hình */
+:root { --z: 1; }
+@media (min-width: 1880px) and (min-height: 900px) { :root { --z: 1.15; } }
+@media (min-width: 2200px) and (min-height: 1200px) { :root { --z: 1.6; } }
+@media (min-width: 3000px) and (min-height: 1700px) { :root { --z: 2.3; } }
+.wrap, #isle { zoom: var(--z); }
 .lead { margin-bottom: 14px; } .credit { margin: 30px 0 0; font-size: .85rem; text-shadow: var(--halo); } .credit a { color: inherit; }
-@media (max-width: 860px) { .map svg { max-height: none; } .sky-pill { min-height: 44px; } #filter button { padding: 0 13px; font-size: .86rem; } }
+@media (min-width: 600px) and (max-width: 860px) { .map svg { max-height: 68vh; } }
+@media (max-width: 599px) { .map svg { max-height: none; } }
+@media (max-width: 860px) { .sky-pill { min-height: 44px; } #filter button { padding: 0 13px; font-size: .86rem; } }
 @media (prefers-reduced-motion: reduce) { #isle, .map, .place, .row button, #blob, #lensBlob, #lensRing, .home > span, #isleBtn { transition: none; } }
 </style>
 </head>

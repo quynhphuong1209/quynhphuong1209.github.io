@@ -106,7 +106,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  scroll-padding-top: calc(92px * var(--z, 1));
   -webkit-text-size-adjust: 100%;
   background: var(--solid-bg);
 }
@@ -2588,6 +2588,26 @@ footer, footer * { color: var(--ink); }
   .hero-role { font-size: clamp(1.4rem, 1.8vw, 1.65rem); }
   .hero-media { max-width: clamp(380px, 31vw, 460px); }
 }
+/* Logo đơn vị trong Chứng chỉ và Hoạt động */
+.clean-list li.has-logo { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
+.clean-list li.has-logo > .li-logos { display: grid; gap: 6px; margin: 0; }
+.li-logos .org-logo { width: 40px; height: 40px; border-radius: 11px; padding: 3px; }
+.li-logos .org-logo.bleed { padding: 0; }
+.has-logo > div > .li-logos.more { display: flex; gap: 8px; margin-top: 9px; }
+.has-logo > div > span:not(.li-logos) { display: block; font-size: .875rem; color: var(--muted); margin-top: 2px; }
+@media (max-width: 360px) { .group-item.has-page { grid-template-columns: 76px minmax(0, 1fr); } .paper-abs p { margin-left: -90px; } .paper-body .badge { white-space: normal; } }
+/* Màn hình lớn và TV: phóng cả nội dung theo cỡ màn hình */
+:root { --z: 1; }
+@media (min-width: 1880px) and (min-height: 900px) { :root { --z: 1.15; } }
+@media (min-width: 2200px) and (min-height: 1200px) { :root { --z: 1.6; } }
+@media (min-width: 3000px) and (min-height: 1700px) { :root { --z: 2.3; } }
+.wrap, .topbar-wrap { zoom: var(--z); }
+/* iPad dọc, điện thoại xoay ngang: tên và ảnh nằm cạnh nhau */
+@media (min-width: 620px) and (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 40px); }
+  .hero-copy h1 { font-size: clamp(2.5rem, 6.4vw, 3.4rem); }
+  .hero-media { justify-self: end; max-width: 340px; }
+}
 /* Poster vuông trong khung ngang: hiện trọn ảnh, nền mờ lấy từ chính poster */
 .poster-fit { position: relative; }
 .poster-fit::before { content: ""; position: absolute; inset: -24px; background: url(images/truyen-thong-nohs.webp) center / cover; filter: blur(16px) saturate(1.1); }
@@ -3833,25 +3853,41 @@ footer, footer * { color: var(--ink); }
         <div class="card list-card">
           <h3><span lang="vi">Chứng chỉ</span><span lang="en">Certificates</span></h3>
           <ul class="clean-list">
-            <li>
+            <li class="has-logo">
+              <span class="li-logos"><span class="org-logo"><img src="images/logos/vstep.webp" width="40" height="40" loading="lazy" alt="VSTEP"></span></span>
+              <div>
               <b><span lang="vi">Chứng chỉ tiếng Anh VSTEP B2</span><span lang="en">VSTEP B2 English certificate</span></b>
               <span><span lang="vi">02/2026, hiệu lực đến 02/2028</span><span lang="en">02/2026, valid until 02/2028</span></span>
+              </div>
             </li>
-            <li>
+            <li class="has-logo">
+              <span class="li-logos"><span class="org-logo"><img src="images/logos/google.webp" width="40" height="40" loading="lazy" alt="Google"></span></span>
+              <div>
               <b>Google AI Essentials</b>
               <span>Coursera, 03/2026 - <a href="https://www.credly.com/earner/earned/badge/0761fca7-f1ec-4098-964b-a00f62a1faed" target="_blank" rel="noopener noreferrer">Credly</a></span>
+              </div>
             </li>
-            <li>
+            <li class="has-logo">
+              <span class="li-logos"><span class="org-logo"><img src="images/logos/google.webp" width="40" height="40" loading="lazy" alt="Google"></span></span>
+              <div>
               <b>Google Data Analytics Professional Certificate</b>
               <span>Coursera, 08/2024 - <a href="https://www.credly.com/badges/77cd7ae2-65c7-448d-a95d-7161ffd6d335/linked_in_profile" target="_blank" rel="noopener noreferrer">Credly</a></span>
+              </div>
             </li>
-            <li>
+            <li class="has-logo">
+              <span class="li-logos"><span class="org-logo"><img src="images/logos/vinuni.jpg" width="40" height="40" loading="lazy" alt="VinUniversity"></span></span>
+              <div>
               <b><span lang="vi">Chương trình 20.000 Nhân tài AI Thực Chiến của Tập đoàn Vingroup, khóa 3</span><span lang="en">Vingroup program for 20,000 AI in Action talents, cohort 3</span></b>
               <span><span lang="vi">VinUniversity cấp chứng nhận, 08/2026</span><span lang="en">Certificate issued by VinUniversity, August 2026</span></span>
+              </div>
             </li>
-            <li>
+            <li class="has-logo">
+              <span class="li-logos"><span class="org-logo"><img src="images/logos/ihme.webp" width="40" height="40" loading="lazy" alt="IHME"></span></span>
+              <div>
               <b>Global Burden of Disease &amp; Antimicrobial Resistance Workshop</b>
               <span><span lang="vi">Chứng nhận tham dự. Vinmec, VinUniversity và IHME (University of Washington), Hà Nội, 12 đến 16/10/2026</span><span lang="en">Certificate of attendance. Vinmec, VinUniversity and IHME (University of Washington), Hanoi, 12 to 16 October 2026</span></span>
+                <span class="li-logos more"><span class="org-logo"><img src="images/logos/vinuni.jpg" width="40" height="40" loading="lazy" alt="VinUniversity"></span><span class="org-logo"><img src="images/logos/vinmec.jpg" width="40" height="40" loading="lazy" alt="Vinmec"></span></span>
+              </div>
             </li>
           </ul>
         </div>
@@ -3859,29 +3895,48 @@ footer, footer * { color: var(--ink); }
         <div class="card list-card">
           <h3><span lang="vi">Hoạt động tình nguyện và ngoại khóa</span><span lang="en">Volunteering and activities</span></h3>
           <ul class="clean-list">
-            <li>
+            <li class="has-logo">
+              <span class="li-logos"><span class="org-logo"><img src="images/logos/sat-huph.webp" width="40" height="40" loading="lazy" alt="Câu lạc bộ SaT HUPH"></span></span>
+              <div>
               <b><span lang="vi">Ban Hỗ trợ học thuật, câu lạc bộ SaT HUPH</span><span lang="en">Academic Support Board, SaT HUPH club</span></b>
               <span><span lang="vi">10/2022 đến nay</span><span lang="en">10/2022 to present</span></span>
+              </div>
             </li>
-            <li>
+            <li class="has-logo">
+              <span class="li-logos"><span class="org-logo"><img src="images/logos/nohs-gon.webp" width="40" height="40" loading="lazy" alt="NOHS Vietnam"></span></span>
+              <div>
               <b>Evaluation Assistant - ACTIVITY NOHS</b>
               <span><span lang="vi">Tình nguyện viên, Network of Health Students Vietnam, 05/2026 đến nay. Thành viên Ban Nội dung, National General Assembly 2026</span><span lang="en">Volunteer, Network of Health Students Vietnam, 05/2026 to present. Content Committee member, National General Assembly 2026</span></span>
+              </div>
             </li>
-            <li>
+            <li class="has-logo">
+              <span class="li-logos"><span class="org-logo bleed"><img src="images/logos/nguoc.webp" width="40" height="40" loading="lazy" alt="NGƯỚC Organization"></span></span>
+              <div>
               <b><span lang="vi">Youth Observer National Grand Youthcamp 2023</span><span lang="en">Youth Observer National Grand Youthcamp 2023</span></b>
               <span>05/2023 - 06/2023</span>
+              </div>
             </li>
-            <li>
+            <li class="has-logo">
+              <span class="li-logos"><span class="org-logo"><img src="images/logos/uppsala.webp" width="40" height="40" loading="lazy" alt="Uppsala University"></span></span>
+              <div>
               <b><span lang="vi">Đón đoàn sinh viên Đại học Uppsala, Thụy Điển</span><span lang="en">Hosted a student delegation from Uppsala University, Sweden</span></b>
               <span>10/2025</span>
+              </div>
             </li>
-            <li>
+            <li class="has-logo">
+              <span class="li-logos"><span class="org-logo"><img src="images/logos/doan-tncs.webp" width="40" height="40" loading="lazy" alt="Đoàn TNCS Hồ Chí Minh"></span></span>
+              <div>
               <b><span lang="vi">Tình nguyện viên A80</span><span lang="en">A80 volunteer</span></b>
               <span>08/2025 - 09/2025</span>
+              </div>
             </li>
-            <li>
+            <li class="has-logo">
+              <span class="li-logos"><span class="org-logo"><img src="images/logos/ifmsa.webp" width="40" height="40" loading="lazy" alt="IFMSA"></span></span>
+              <div>
               <b><span lang="vi">Đại biểu và tham dự hội nghị khoa học</span><span lang="en">Scientific conference delegate</span></b>
               <span><span lang="vi">IFMSA August Meeting 2026 (SCOPH), VinFuture Prize 2025, AI4Health 2025, Hội nghị quốc gia phòng chống bệnh dại 2025</span><span lang="en">IFMSA August Meeting 2026 (SCOPH), VinFuture Prize 2025, AI4Health 2025, National Rabies Prevention Conference 2025</span></span>
+                <span class="li-logos more"><span class="org-logo"><img src="images/logos/vinfuture.webp" width="40" height="40" loading="lazy" alt="VinFuture Prize"></span></span>
+              </div>
             </li>
           </ul>
         </div>
@@ -5102,12 +5157,13 @@ footer, footer * { color: var(--ink); }
   dock.addEventListener('click', wake);
 
   /* Chân dung bay vào ảnh đại diện trên thanh */
-  var base = null;
+  var base = null, Z = 1;
   function measure() {
     if (reduced) return;
     var t = media.style.transform; media.style.transform = 'none';
-    var tilt = frame.offsetWidth, r = media.getBoundingClientRect();
-    base = { x: r.left + r.width / 2, y: r.top + window.scrollY + frame.offsetHeight / 2, w: tilt, h: frame.offsetHeight };
+    Z = parseFloat(getComputedStyle(root).getPropertyValue('--z')) || 1;
+    var tilt = frame.offsetWidth * Z, high = frame.offsetHeight * Z, r = media.getBoundingClientRect();
+    base = { x: r.left + r.width / 2, y: r.top + window.scrollY + high / 2, w: tilt, h: high };
     media.style.transformOrigin = '50% ' + frame.offsetHeight / 2 + 'px';
     media.style.transform = t; fly();
   }
@@ -5119,7 +5175,7 @@ footer, footer * { color: var(--ink); }
     media.classList.toggle('fly', p > 0.02);
     media.classList.toggle('caught', p >= 1);
     if (p >= 1 && !was) { avatar.classList.remove('caught'); void avatar.offsetWidth; avatar.classList.add('caught'); }
-    media.style.transform = p > 0 ? 'translate(' + ((a.left + a.width / 2 - base.x) * e).toFixed(1) + 'px,0) scale(' + (1 + (a.height / base.h - 1) * z).toFixed(4) + ')' : '';
+    media.style.transform = p > 0 ? 'translate(' + ((a.left + a.width / 2 - base.x) * e / Z).toFixed(1) + 'px,0) scale(' + (1 + (a.height / base.h - 1) * z).toFixed(4) + ')' : '';
   }
 
   function onScroll() {
