@@ -2988,7 +2988,7 @@ dialog::backdrop {
           </div>
           <h3><span lang="vi">Dashboard chất lượng bệnh viện theo 83 tiêu chí Bộ Y tế</span><span lang="en">Hospital quality dashboard (83 MoH criteria)</span></h3>
           <p><span lang="vi">Chất lượng, tài chính, nhân sự và an toàn y khoa.</span><span lang="en">Quality, finance, staffing and patient safety.</span></p>
-          <div class="tag-list"><span class="tag">Power BI</span><span class="tag">SQL Server</span></div>
+          <div class="tag-list"><span class="tag">Apache Superset</span><span class="tag">SQL Server</span></div>
           <div class="mini-footer">
             <a class="link-ext" href="https://github.com/quynhphuong1209/Du_An-83_Tieu_Chi_Bo_Y_Te" target="_blank" rel="noopener noreferrer">GitHub</a>
             <button class="btn btn-ghost btn-sm sheet-trigger" type="button" data-i="5"><span lang="vi">Chi tiết</span><span lang="en">Details</span></button>
@@ -3712,8 +3712,8 @@ dialog::backdrop {
           <li class="bubble g-a" data-g="a"><span><span lang="vi">Chuỗi thời gian</span><span lang="en">Time series</span></span></li>
           <li class="bubble g-a" data-g="a"><span><span lang="vi">Cây quyết định</span><span lang="en">Decision trees</span></span></li>
           <li class="bubble core g-v" data-g="v"><button type="button" aria-pressed="false" data-use="6">R Shiny</button></li>
-          <li class="bubble core g-v" data-g="v"><button type="button" aria-pressed="false" data-use="5 job-huph">Power BI</button></li>
-          <li class="bubble g-v" data-g="v"><span>Apache Superset</span></li>
+          <li class="bubble core g-v" data-g="v"><button type="button" aria-pressed="false" data-use="job-huph">Power BI</button></li>
+          <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="5">Apache Superset</button></li>
           <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="job-ghd">C#</button></li>
           <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="job-ghd">ASP.NET MVC</button></li>
           <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="job-ghd">JavaScript</button></li>
@@ -4000,13 +4000,13 @@ dialog::backdrop {
   <div class="sheet-media"><img src="images/sp-rehab.jpg" width="812" height="552" alt="Giao diện Rehab AI Monitor"></div>
   <h3 id="sh"><span lang="vi">Rehab AI Monitor: theo dõi phục hồi chức năng từ xa</span><span lang="en">Rehab AI Monitor: remote rehabilitation monitoring</span></h3>
   <dl class="spec">
-    <dt><span lang="vi">Vấn đề</span><span lang="en">Problem</span></dt><dd><span lang="vi">Người bệnh tập vai tại nhà nhưng bác sĩ khó theo dõi họ tập đúng hay chưa.</span><span lang="en">Patients exercise their shoulders at home, where clinicians can hardly check their form.</span></dd>
-    <dt><span lang="vi">Mục tiêu</span><span lang="en">Objective</span></dt><dd><span lang="vi">Thử nghiệm giám sát từ xa hai bài tập Codman và bài tập với gậy qua video điện thoại, có bác sĩ xem lại.</span><span lang="en">Pilot remote monitoring of two exercises, Codman and stick-assisted, through phone video with clinician review.</span></dd>
+    <dt><span lang="vi">Vấn đề</span><span lang="en">Problem</span></dt><dd><span lang="vi">Người bệnh tập ở nhà thường không có ai nhìn giúp, dễ tập sai biên độ, còn bác sĩ thiếu số liệu để theo dõi.</span><span lang="en">Patients exercising at home usually have no one to check them and can easily miss the right range of motion, while clinicians lack data to follow up.</span></dd>
+    <dt><span lang="vi">Mục tiêu</span><span lang="en">Objective</span></dt><dd><span lang="vi">Xây dựng quy trình giám sát hai bài tập vai (con lắc Codman và bài tập với gậy) qua video, rồi đánh giá xem mô hình có dùng được cho người bệnh mới không.</span><span lang="en">Build a video-based workflow to monitor two shoulder exercises (Codman pendulum and stick-assisted), then test whether the models carry over to new patients.</span></dd>
     <dt><span lang="vi">Vai trò</span><span lang="en">Role</span></dt><dd><span lang="vi">Chủ nhiệm đề tài cấp trường, Trường Đại học Y tế công cộng.</span><span lang="en">Project leader, university-level project at Hanoi University of Public Health.</span></dd>
-    <dt><span lang="vi">Dữ liệu</span><span lang="en">Data</span></dt><dd><span lang="vi">45.446 khung hình từ 8 video của 4 người bệnh tại Bệnh viện Đa khoa Phạm Ngọc Thạch.</span><span lang="en">45,446 frames from 8 videos of 4 patients at Pham Ngoc Thach General Hospital.</span></dd>
-    <dt><span lang="vi">Kết quả</span><span lang="en">Results</span></dt><dd><span lang="vi">Góc vai tương quan với tham chiếu kỹ thuật r = 0,94. Macro-F1 đạt 0,964 khi chia theo khung hình, còn 0,652 trên người bệnh mới, nên hệ thống chưa thay được đánh giá chuyên môn. Hai bài báo hội nghị quốc tế, giải Nhất cấp trường và cấp ngành Y tế.</span><span lang="en">Shoulder angles correlated with the technical reference at r = 0.94. Macro-F1 was 0.964 on frame-level splits but 0.652 on unseen patients, so the system cannot yet replace professional assessment. Two international conference papers, First Prize at university and national level.</span></dd>
+    <dt><span lang="vi">Dữ liệu</span><span lang="en">Data</span></dt><dd><span lang="vi">8 video của 4 người bệnh viêm quanh khớp vai tại Bệnh viện Đa khoa Phạm Ngọc Thạch, gồm 45.446 khung hình; 41.186 khung đủ đặc trưng được dùng để so sánh 5 mô hình.</span><span lang="en">8 videos of 4 patients with periarthritis of the shoulder at Pham Ngoc Thach General Hospital, 45,446 frames in total; 41,186 frames with complete features were used to compare 5 models.</span></dd>
+    <dt><span lang="vi">Kết quả</span><span lang="en">Results</span></dt><dd><span lang="vi">Macro-F1 của XGBoost đạt 0,964 khi chia ngẫu nhiên khung hình nhưng chỉ còn 0,652 trên người bệnh mới. Trên 16 cặp góc vai, góc đo tương quan với tham chiếu kỹ thuật r = 0,94 nhưng lệch trung bình +9,4 độ. Đây là nghiên cứu thí điểm, chưa thay được đánh giá chuyên môn. Hai bài báo hội nghị quốc tế, giải Nhất cấp trường và cấp ngành Y tế.</span><span lang="en">XGBoost reached a macro-F1 of 0.964 on random frame splits but only 0.652 on new patients. Across 16 pairs of shoulder angles, measurements correlated with the technical reference at r = 0.94, with a mean bias of +9.4 degrees. This is a pilot study and cannot replace professional assessment. Two international conference papers, First Prize at university and national level.</span></dd>
     <dt><span lang="vi">Hướng dẫn</span><span lang="en">Advisors</span></dt><dd><span lang="vi">TS. Trần Hồng Việt, CN. Nguyễn Thị Thùy Chi.</span><span lang="en">Dr. Tran Hong Viet, Nguyen Thi Thuy Chi.</span></dd>
-    <dt><span lang="vi">Thời gian</span><span lang="en">Duration</span></dt><dd><span lang="vi">12/2025 đến 08/2026</span><span lang="en">December 2025 to August 2026</span></dd>
+    <dt><span lang="vi">Thời gian</span><span lang="en">Duration</span></dt><dd><span lang="vi">12/2025 đến 07/2026</span><span lang="en">December 2025 to July 2026</span></dd>
   </dl>
   <div class="tag-list"><span class="tag">2026</span><span class="tag">Computer Vision</span><span class="tag">Web</span></div>
   <div class="sheet-links"><a class="btn btn-primary btn-sm" href="https://rehab-ai-monitor.com/" target="_blank" rel="noopener noreferrer"><span lang="vi">Mở trang web</span><span lang="en">Open website</span></a></div>
@@ -4042,8 +4042,8 @@ dialog::backdrop {
     <dt><span lang="vi">Vấn đề</span><span lang="en">Problem</span></dt><dd><span lang="vi">Thông tin sai lệch về vaccine lan trên mạng xã hội và khó kiểm chứng thủ công.</span><span lang="en">Vaccine misinformation spreads on social media and is hard to check by hand.</span></dd>
     <dt><span lang="vi">Mục tiêu</span><span lang="en">Objective</span></dt><dd><span lang="vi">Phân loại văn bản tiếng Việt theo ba trục: sai lệch, quan điểm, cảm xúc, kèm lời giải thích.</span><span lang="en">Classify Vietnamese texts by misinformation, stance and sentiment, with an explanation.</span></dd>
     <dt><span lang="vi">Vai trò</span><span lang="en">Role</span></dt><dd><span lang="vi">Đồng tác giả đồ án tốt nghiệp, làm cùng Kim Mạnh Hưng.</span><span lang="en">Co-author of the graduation thesis, with Kim Manh Hung.</span></dd>
-    <dt><span lang="vi">Dữ liệu</span><span lang="en">Data</span></dt><dd><span lang="vi">1.856 văn bản từ báo điện tử, Facebook, YouTube, Reddit và diễn đàn (2020-2026); 186 mẫu kiểm thử được chuyên gia kiểm định.</span><span lang="en">1,856 texts from online news, Facebook, YouTube, Reddit and forums (2020-2026); 186 expert-validated test samples.</span></dd>
-    <dt><span lang="vi">Kết quả</span><span lang="en">Results</span></dt><dd><span lang="vi">PhoBERT-v2 đạt macro-F1 trung bình cao nhất, 0,6967. Nhãn do mô hình ngôn ngữ lớn gán ít khớp với chuyên gia (kappa = 0,0525), nên vẫn cần người kiểm chứng. Một bài báo hội nghị quốc tế, giải Ba cấp trường và Khuyến khích cấp ngành Y tế.</span><span lang="en">PhoBERT-v2 reached the highest average macro-F1, 0.6967. Labels from large language models rarely matched the experts (kappa = 0.0525), so human checking is still needed. One international conference paper, University Third Prize and National Consolation Prize.</span></dd>
+    <dt><span lang="vi">Dữ liệu</span><span lang="en">Data</span></dt><dd><span lang="vi">1.856 văn bản tiếng Việt, chủ yếu từ Facebook và YouTube, cùng báo điện tử, diễn đàn, TikTok, Reddit và một bộ dữ liệu học thuật; 186 mẫu kiểm thử được người kiểm duyệt.</span><span lang="en">1,856 Vietnamese texts, mostly from Facebook and YouTube, plus online news, forums, TikTok, Reddit and an academic dataset; 186 human-reviewed test samples.</span></dd>
+    <dt><span lang="vi">Kết quả</span><span lang="en">Results</span></dt><dd><span lang="vi">PhoBERT-v2 đạt macro-F1 trung bình cao nhất, 0,6967; XLM-R tốt nhất ở trục sai lệch, 0,7038; Gemma 4 tốt nhất ở trục cảm xúc, 0,7700. Nhãn sai lệch do mô hình ngôn ngữ lớn gán rất ít khớp với người kiểm duyệt (kappa = 0,0525), nên vẫn cần con người kiểm chứng. Một bài báo hội nghị quốc tế, giải Ba cấp trường và Khuyến khích cấp ngành Y tế.</span><span lang="en">PhoBERT-v2 had the highest average macro-F1, 0.6967; XLM-R was best on misinformation, 0.7038; Gemma 4 was best on sentiment, 0.7700. Misinformation labels from a large language model rarely matched the human reviewers (kappa = 0.0525), so human checking is still needed. One international conference paper, University Third Prize and National Consolation Prize.</span></dd>
     <dt><span lang="vi">Hướng dẫn</span><span lang="en">Advisor</span></dt><dd><span lang="vi">TS. Trần Lâm Quân.</span><span lang="en">Dr. Tran Lam Quan.</span></dd>
     <dt><span lang="vi">Thời gian</span><span lang="en">Duration</span></dt><dd><span lang="vi">03/2026 đến 05/2026</span><span lang="en">March to May 2026</span></dd>
   </dl>
@@ -4072,13 +4072,13 @@ dialog::backdrop {
 <template id="d5">
   <h3 id="sh"><span lang="vi">Dashboard chất lượng bệnh viện theo 83 tiêu chí của Bộ Y tế</span><span lang="en">Hospital quality dashboard for the 83 Ministry of Health criteria</span></h3>
   <p><span lang="vi">Theo dõi chất lượng, chuyên khoa, tài chính, nhân sự và an toàn y khoa.</span><span lang="en">Tracks quality, clinical departments, finance, staffing and patient safety.</span></p>
-  <div class="tag-list"><span class="tag">2025</span><span class="tag">Power BI</span><span class="tag">SQL Server</span></div>
+  <div class="tag-list"><span class="tag">2025</span><span class="tag">Apache Superset</span><span class="tag">SQL Server</span></div>
   <div class="sheet-links"><a class="btn btn-primary btn-sm" href="https://github.com/quynhphuong1209/Du_An-83_Tieu_Chi_Bo_Y_Te" target="_blank" rel="noopener noreferrer">GitHub</a></div>
 </template>
 
 <template id="d6">
   <h3 id="sh"><span lang="vi">Dashboard bệnh dại tại Việt Nam</span><span lang="en">Rabies dashboard for Vietnam</span></h3>
-  <p><span lang="vi">Bài thực tập nhóm tại Viện Vệ sinh Dịch tễ Trung ương: tiêm chủng, tử vong và xu hướng 2022-2025.</span><span lang="en">Team internship work at the National Institute of Hygiene and Epidemiology: vaccination, deaths and trends, 2022-2025.</span></p>
+  <p><span lang="vi">Dashboard R Shiny do nhóm thực tập 5 người làm tại Viện Vệ sinh Dịch tễ Trung ương (27/10 đến 05/12/2025): tiêm phòng, tử vong và xu hướng theo khu vực, dữ liệu từ 01/2022 đến 06/2025.</span><span lang="en">R Shiny dashboard built by a team of 5 interns at the National Institute of Hygiene and Epidemiology (27 October to 5 December 2025): vaccination, deaths and regional trends, data from January 2022 to June 2025.</span></p>
   <div class="tag-list"><span class="tag">2025</span><span class="tag">R</span><span class="tag">Epidemiology</span></div>
 </template>
 
