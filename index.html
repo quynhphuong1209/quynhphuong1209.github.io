@@ -2510,12 +2510,12 @@ dialog::backdrop {
 /* Dự án phụ thu gọn */
 #moreProjects:not(.all) .extra-proj { display: none; }
 .more-row { display: flex; justify-content: center; margin-top: 22px; }
-/* Trên điện thoại: thu gọn kinh nghiệm và giải thưởng cũ, bấm nút để mở */
-.fold-row { display: none; }
-@media (max-width: 860px) {
-  .fold-row:not([hidden]) { display: flex; }
-  #timelineList.folded .timeline-row:nth-child(n+6), #honorsList.folded .honor-row:nth-child(n+2) { display: none; }
-}
+/* Thu gọn kinh nghiệm, giải thưởng cũ và kỹ năng phụ, bấm nút để mở */
+.fold-row[hidden] { display: none; }
+#timelineList.folded .timeline-row:nth-child(n+6), #honorsList.folded .honor-row:nth-child(n+2) { display: none; }
+.bubbles.folded:not(.picked) .bubble:not(.core) { display: none; }
+.paper-abs .paper-sum { color: var(--ink); }
+.paper-more { width: 92px; margin-top: 14px; }
 /* Vùng bấm tối thiểu 44px trên màn hình cảm ứng, lề âm giữ nguyên bố cục */
 @media (max-width: 860px), (pointer: coarse) {
   .link-ext { min-height: 44px; margin-block: -10px; }
@@ -2831,16 +2831,8 @@ dialog::backdrop {
             <span lang="en"><b>Dinh Le Quynh Phuong</b> holds a Bachelor's degree in Data Science, Very Good classification, from Hanoi University of Public Health (HUPH). She is currently a Research Assistant at <a href="https://www.heallab.vn/members" target="_blank" rel="noopener noreferrer">HEAL Lab</a>, College of Health Sciences, VinUniversity (PI: Dr. Pham Thanh Tung). Her research interests include <b>public health, epidemiology, environmental health, health data science, and artificial intelligence in healthcare</b>.</span>
           </p>
           <p>
-            <span lang="vi">Quỳnh Phương tham gia các dự án nghiên cứu liên ngành về đánh giá phơi nhiễm môi trường, phân tích dữ liệu sức khỏe quần thể, quản lý dữ liệu y tế, phân tích thống kê, tổng quan tài liệu và viết bài khoa học.</span>
-            <span lang="en">She has contributed to interdisciplinary research projects involving environmental exposure assessment, population health data analysis, health data management, statistical analysis, literature reviews, and scientific writing.</span>
-          </p>
-          <p>
-            <span lang="vi">Quỳnh Phương là chủ nhiệm đề tài <a href="https://rehab-ai-monitor.com/" target="_blank" rel="noopener noreferrer">Rehab AI Monitor</a>, ứng dụng thị giác máy tính để giám sát tập phục hồi chức năng từ xa, đạt giải Nhất cấp trường và cấp ngành Y tế năm 2026. Đồ án tốt nghiệp <a href="https://huggingface.co/spaces/quynhphuong1209/VaccineNLP_Ban_chinh_thuc" target="_blank" rel="noopener noreferrer">VaccineNLP</a>, thực hiện cùng Kim Mạnh Hưng dưới sự hướng dẫn của TS. Trần Lâm Quân, phát hiện thông tin sai lệch về vaccine trên các nền tảng số tiếng Việt. Các kết quả được trình bày trong ba bài báo hội nghị quốc tế năm 2026, trong đó có hai bài với vai trò tác giả đầu.</span>
-            <span lang="en">She led <a href="https://rehab-ai-monitor.com/" target="_blank" rel="noopener noreferrer">Rehab AI Monitor</a>, a computer vision application for remote rehabilitation monitoring that won First Prize at the university and national health sector conferences in 2026. Her graduation thesis <a href="https://huggingface.co/spaces/quynhphuong1209/VaccineNLP_Ban_chinh_thuc" target="_blank" rel="noopener noreferrer">VaccineNLP</a>, completed with Kim Manh Hung under the supervision of Dr. Tran Lam Quan, detects vaccine misinformation on Vietnamese digital platforms. This work appears in three international conference papers in 2026, two of them as first author.</span>
-          </p>
-          <p>
-            <span lang="vi">Mục tiêu của Quỳnh Phương là dùng khoa học dữ liệu và các công nghệ AI mới để giải quyết vấn đề sức khỏe cộng đồng và thúc đẩy chăm sóc sức khỏe dựa trên bằng chứng. Mã nguồn và mô hình được chia sẻ trên <a href="https://github.com/quynhphuong1209/" target="_blank" rel="noopener noreferrer">GitHub</a> và <a href="https://huggingface.co/quynhphuong1209/" target="_blank" rel="noopener noreferrer">Hugging Face</a>.</span>
-            <span lang="en">She aims to leverage data science and emerging AI technologies to address public health challenges and advance evidence-based healthcare. Her code and models are available on <a href="https://github.com/quynhphuong1209/" target="_blank" rel="noopener noreferrer">GitHub</a> and <a href="https://huggingface.co/quynhphuong1209/" target="_blank" rel="noopener noreferrer">Hugging Face</a>.</span>
+            <span lang="vi">Quỳnh Phương là chủ nhiệm đề tài <a href="https://rehab-ai-monitor.com/" target="_blank" rel="noopener noreferrer">Rehab AI Monitor</a> về giám sát tập phục hồi chức năng từ xa, và đồng tác giả <a href="https://huggingface.co/spaces/quynhphuong1209/VaccineNLP_Ban_chinh_thuc" target="_blank" rel="noopener noreferrer">VaccineNLP</a> về phát hiện thông tin sai lệch về vaccine. Mục tiêu là dùng dữ liệu và AI để giải quyết vấn đề sức khỏe cộng đồng dựa trên bằng chứng.</span>
+            <span lang="en">She led <a href="https://rehab-ai-monitor.com/" target="_blank" rel="noopener noreferrer">Rehab AI Monitor</a>, on remote rehabilitation monitoring, and co-authored <a href="https://huggingface.co/spaces/quynhphuong1209/VaccineNLP_Ban_chinh_thuc" target="_blank" rel="noopener noreferrer">VaccineNLP</a>, on detecting vaccine misinformation. Her goal is to use data and AI to address public health challenges with evidence.</span>
           </p>
 
           <figure class="about-photo">
@@ -2872,14 +2864,6 @@ dialog::backdrop {
             <li>
               <time>13/11/2026</time>
               <span><span lang="vi">Giải Nhất Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII.</span><span lang="en">First Prize at the 23rd National Youth Science and Technology Conference of the Health Sector.</span></span>
-            </li>
-            <li>
-              <time>23/10/2026</time>
-              <span><span lang="vi">Trình bày poster về phát hiện thông tin sai lệch vắc xin tại Hội nghị Khoa học Y học dự phòng năm 2026.</span><span lang="en">Presented a poster on detecting vaccine misinformation at the Preventive Medicine Scientific Conference 2026.</span></span>
-            </li>
-            <li>
-              <time>12/09/2026</time>
-              <span><span lang="vi">Nhận bằng Cử nhân Khoa học dữ liệu.</span><span lang="en">Received the Bachelor of Data Science degree.</span></span>
             </li>
           </ul>
         </aside>
@@ -3027,7 +3011,7 @@ dialog::backdrop {
           </div>
         </article>
 
-        <article class="card mini-project" data-k="n">
+        <article class="card mini-project extra-proj" data-k="n">
           <div class="project-meta">
             <span class="badge badge-accent"><span lang="vi">Nghiên cứu</span><span lang="en">Research</span></span>
             <span>2025</span>
@@ -3041,7 +3025,7 @@ dialog::backdrop {
           </div>
         </article>
 
-        <article class="card mini-project" data-k="n">
+        <article class="card mini-project extra-proj" data-k="n">
           <div class="project-meta">
             <span class="badge badge-accent"><span lang="vi">Nghiên cứu</span><span lang="en">Research</span></span>
             <span>2024</span>
@@ -3055,7 +3039,7 @@ dialog::backdrop {
           </div>
         </article>
 
-        <article class="card mini-project" data-k="h">
+        <article class="card mini-project extra-proj" data-k="h">
           <div class="project-meta">
             <span class="badge badge-neutral"><span lang="vi">Học tập</span><span lang="en">Coursework</span></span>
             <span>2026</span>
@@ -3083,7 +3067,7 @@ dialog::backdrop {
           </div>
         </article>
       </div>
-      <div class="more-row"><button class="btn btn-secondary" id="toggleProjects" type="button" aria-expanded="false" aria-controls="moreProjects"><span class="p-more"><span lang="vi">Xem thêm 1 dự án</span><span lang="en">Show 1 more</span></span><span class="p-less" hidden><span lang="vi">Thu gọn</span><span lang="en">Show less</span></span></button></div>
+      <div class="more-row"><button class="btn btn-secondary" id="toggleProjects" type="button" aria-expanded="false" aria-controls="moreProjects"><span class="p-more"><span lang="vi">Xem thêm 4 dự án</span><span lang="en">Show 4 more</span></span><span class="p-less" hidden><span lang="vi">Thu gọn</span><span lang="en">Show less</span></span></button></div>
     </div>
   </section>
 
@@ -3210,9 +3194,9 @@ dialog::backdrop {
             <span lang="vi">Lecture Notes in Networks and Systems. Hội nghị quốc tế lần thứ 5 về Tiến bộ trong Công nghệ thông tin và Truyền thông (ICTA 2026), Trường Đại học Hải Phòng, 27 đến 28/11/2026.</span>
             <span lang="en">Lecture Notes in Networks and Systems. 5th International Conference on Advances in Information and Communication Technology (ICTA 2026), Hai Phong University, 27 to 28 November 2026.</span>
           </p>
-          <p class="paper-sum"><span lang="vi">Cùng một mô hình đạt macro-F1 0,964 khi chia ngẫu nhiên khung hình, nhưng còn 0,652 khi thử trên người chưa có trong dữ liệu huấn luyện. Điểm theo khung hình vì vậy có thể cao hơn khả năng thật.</span><span lang="en">The same model reaches 0.964 macro-F1 on a random frame split but 0.652 on people it was not trained on, so frame-level scores can overstate real performance.</span></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
+            <p class="paper-sum"><span lang="vi">Cùng một mô hình đạt macro-F1 0,964 khi chia ngẫu nhiên khung hình, nhưng còn 0,652 khi thử trên người chưa có trong dữ liệu huấn luyện. Điểm theo khung hình vì vậy có thể cao hơn khả năng thật.</span><span lang="en">The same model reaches 0.964 macro-F1 on a random frame split but 0.652 on people it was not trained on, so frame-level scores can overstate real performance.</span></p>
             <p lang="en-x">Frame-level scores can overstate rehabilitation-video performance when adjacent frames from the same person enter training and test sets. We evaluated a traceable MediaPipe-based pipeline on 45,446 frames from eight videos of the four participants, out of eight enrolled outpatients, with a complete record set. Five classifiers were compared across five seeds under stratified 80/20 frame splits and leave-one-participant-out (LOPO) evaluation. XGBoost reached 0.964 ± 0.002 macro-F1 on the frame holdout but 0.652 ± 0.004 under LOPO, against 0.657 ± 0.007 for Histogram Gradient Boosting; their overlapping variation supports no superiority claim. With the participant as the unit of analysis, XGBoost macro-F1 averaged 0.635 across the four held-out participants (between-participant SD 0.066; range 0.538–0.681), an interval far too wide to separate models. Full-pipeline coverage was 99.7% for Codman and 87.6% for stick-assisted exercise, with 4,221 stick-assisted frames retained as UNKNOWN. Because targets were generated from pose-derived angular rules and related pose variables were model inputs, these experiments measure rule-label reproduction rather than independent clinical validity. The system supports professional review and data-quality triage; clinical effectiveness and usability were not evaluated.</p>
           </details>
           </div>
@@ -3233,9 +3217,9 @@ dialog::backdrop {
             <span lang="vi">Hội nghị quốc tế EAI lần thứ 1 về Hệ thống thông minh và Công nghệ tiên tiến (EAI FISAT 2026), TP. Hồ Chí Minh, 25 đến 27/11/2026. Đã trình bày.</span>
             <span lang="en">1st EAI International Conference on Intelligent Systems and Advanced Technologies (EAI FISAT 2026), Ho Chi Minh City, 25 to 27 November 2026. Presented.</span>
           </p>
-          <p class="paper-sum"><span lang="vi">Thử các cách để hệ thống giữ lại những dự đoán chưa đáng tin, trên video của bốn người bệnh. Rủi ro tính gộp che mất khác biệt giữa từng người, nên cần báo cáo riêng cho mỗi người.</span><span lang="en">Tests ways for a system to withhold unreliable predictions, using videos from four patients. Pooled risk hides differences between people, so results should be reported per participant.</span></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
+            <p class="paper-sum"><span lang="vi">Thử các cách để hệ thống giữ lại những dự đoán chưa đáng tin, trên video của bốn người bệnh. Rủi ro tính gộp che mất khác biệt giữa từng người, nên cần báo cáo riêng cho mỗi người.</span><span lang="en">Tests ways for a system to withhold unreliable predictions, using videos from four patients. Pooled risk hides differences between people, so results should be reported per participant.</span></p>
             <p lang="en-x">Rehabilitation-video systems require a policy for withholding unreliable predictions. We evaluated confidence thresholds and learned error routers using eight recordings from four participants, with protocol-label disagreement as the endpoint. Historical participant-held-out predictions comprised 41,186 complete frames. Logistic routing retained 551 errors among 9,179 accepted frames (6.00% risk; 22.29% coverage), but accepted no BN03 frames and only eight BN01 frames. The conditional participant-bootstrap 95% interval was 0.10–37.50%, and paired comparisons did not establish superiority. A provenance audit identified changed frame exports and indirect dependence in the original inner calibration. These historical estimates are therefore distinguished from a fully nested refit on the saved 38,765-frame snapshot, which yielded 37.04% logistic risk at 10.90% coverage. Feature and weighting checks further exposed unstable operating points. Three retrospective dispositions— recapture, expert review, and automatic summary—remain traceable to source evidence. The study demonstrates why pooled risk must be accompanied by participant-level coverage, clustered uncertainty, and versioned evaluation; it does not establish clinical safety or completed clinician adjudication.</p>
           </details>
           </div>
@@ -3256,16 +3240,16 @@ dialog::backdrop {
             <span lang="vi">Hội nghị quốc tế EAI lần thứ 1 về Hệ thống thông minh và Công nghệ tiên tiến (EAI FISAT 2026), TP. Hồ Chí Minh, 25 đến 27/11/2026.</span>
             <span lang="en">1st EAI International Conference on Intelligent Systems and Advanced Technologies (EAI FISAT 2026), Ho Chi Minh City, 25 to 27 November 2026.</span>
           </p>
-          <p class="paper-sum"><span lang="vi">Phân loại 1.856 văn bản tiếng Việt về vaccine theo ba trục: sai lệch, lập trường và cảm xúc. Nhãn sai lệch do LLM gán rất ít khớp với chuyên gia (κ = 0,0525), nên LLM chỉ hỗ trợ chứ chưa thay được người kiểm chứng.</span><span lang="en">Classifies 1,856 Vietnamese texts about vaccines by misinformation, stance and sentiment. LLM labels for misinformation rarely matched the experts (κ = 0.0525), so LLMs can support fact-checkers but not replace them.</span></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
+            <p class="paper-sum"><span lang="vi">Phân loại 1.856 văn bản tiếng Việt về vaccine theo ba trục: sai lệch, lập trường và cảm xúc. Nhãn sai lệch do LLM gán rất ít khớp với chuyên gia (κ = 0,0525), nên LLM chỉ hỗ trợ chứ chưa thay được người kiểm chứng.</span><span lang="en">Classifies 1,856 Vietnamese texts about vaccines by misinformation, stance and sentiment. LLM labels for misinformation rarely matched the experts (κ = 0.0525), so LLMs can support fact-checkers but not replace them.</span></p>
             <p lang="en-x">Vaccine misinformation has become a public-health informatics challenge in Vietnamese digital environments, where social-media posts, comments, and informal vaccine narratives shape vaccine confidence. This paper presents VaccineNLP, an explainable human-in-the-loop (HITL) multi-task NLP framework for Vietnamese vaccine misinformation surveillance. We collected 1,856 Vietnamese vaccine-related texts from online news, Facebook, YouTube, Reddit, and public forums (2020-2026), applied an eight-step Vietnamese preprocessing pipeline, and annotated three axes: misinformation, stance, and sentiment. On a 186-sample expert-validated Gold Test Set, PhoBERT-v2 achieved the highest average Macro F1 (0.6967), XLM-RoBERTa the best misinformation Macro F1 (0.7038), and a QLoRA-tuned Gemma-4 4B the best sentiment Macro F1 (0.7700). Temperature Scaling reduced Expected Calibration Error by 44-56% across the three axes. However, agreement between the LLM annotator and expert labels was very low for misinformation (Cohen’s κ = 0.0525), indicating that LLMs should support, not replace, expert medical fact-checking. Statistical tests further showed that anti-vaccine stance and negative sentiment were strongly associated with misinformation risk. The results support a cautious trustworthy-AI design for Vietnamese infodemic monitoring.</p>
           </details>
           </div>
         </article>
       </div>
 
-      <h3 class="sub-heading"><span lang="vi">Hội nghị trong nước</span><span lang="en">National conferences</span></h3>
+      <h3 class="sub-heading"><span lang="vi">Hội nghị và cuộc thi trong nước</span><span lang="en">National conferences and competitions</span></h3>
       <div class="card group-card">
         <article class="group-item has-page">
           <button class="zoom-btn paper-page" type="button" aria-label="Xem trang 193 kỷ yếu hội nghị ngành Y tế 2026" data-cap-vi="Kỷ yếu Hội nghị tuổi trẻ ngành Y tế lần thứ XXIII, trang 193" data-cap-en="Proceedings of the 23rd national health sector youth conference, page 193">
@@ -3273,52 +3257,22 @@ dialog::backdrop {
           </button>
           <div class="paper-body">
           <div class="pub-top">
-            <span class="badge badge-amber"><span lang="vi">Giải Nhất</span><span lang="en">First Prize</span></span>
-            <span class="badge badge-neutral"><span lang="vi">Báo cáo viên</span><span lang="en">Presenter</span></span>
+            <span class="badge badge-amber"><span lang="vi">Giải Nhất ngành Y tế</span><span lang="en">National First Prize</span></span>
+            <span class="badge badge-amber"><span lang="vi">Giải Nhất cấp trường</span><span lang="en">University First Prize</span></span>
+            <span class="badge badge-neutral"><span lang="vi">Chủ nhiệm, báo cáo viên</span><span lang="en">Leader and presenter</span></span>
           </div>
           <h3>
             <span lang="vi">Ứng dụng Trí tuệ nhân tạo và Thị giác máy tính trong giám sát tập luyện phục hồi chức năng từ xa tại Việt Nam</span>
             <span lang="en">Application of artificial intelligence and computer vision in remote monitoring of rehabilitation exercises in Vietnam</span>
           </h3>
-          <p class="pub-note"><span lang="vi">Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII, Hải Phòng, 11 đến 13/11/2026. Kỷ yếu, trang 193.</span><span lang="en">23rd National Youth Science and Technology Conference of the Health Sector, Hai Phong, 11 to 13 November 2026. Proceedings, page 193.</span></p>
+          <p class="pub-note"><span lang="vi">Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII, Hải Phòng, 11 đến 13/11/2026 (kỷ yếu, trang 193) và Hội nghị tuổi trẻ HUPH, Hà Nội, 01/07/2026.</span><span lang="en">23rd National Youth Science and Technology Conference of the Health Sector, Hai Phong, 11 to 13 November 2026 (proceedings, page 193) and HUPH Youth Conference, Hanoi, 1 July 2026.</span></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
             <p><span lang="vi">Nghiên cứu thử nghiệm quy trình trí tuệ nhân tạo và thị giác máy tính để nhận diện bài tập phục hồi khớp vai bằng MediaPipe Pose. Phân tích gồm 8 video của 4 người bệnh với 45.446 khung hình. Tỷ lệ khung đạt là 71,2% ở bài Codman và 38,7% ở bài tập với gậy; sai số tuyệt đối trung bình tương ứng là 13,5° và 21,4°. Tương quan góc vai với tham chiếu kỹ thuật đạt r = 0,94, độ lệch trung bình +9,4°. Quy trình có giá trị thử nghiệm, chưa đủ cơ sở để suy rộng hoặc thay đánh giá chuyên môn.</span><span lang="en">This pilot study tested an AI and computer vision workflow for shoulder rehabilitation exercises using MediaPipe Pose, on 45,446 frames from eight videos of four patients. The share of frames labelled as passing was 71.2% for Codman and 38.7% for stick-assisted exercises, with mean absolute errors of 13.5° and 21.4°. Shoulder angles correlated with the technical reference at r = 0.94, with a mean bias of +9.4°. The workflow is feasible as a pilot but cannot be generalised or replace professional assessment.</span></p>
-          </details>
-          </div>
-        </article>
-
-        <article class="group-item has-page">
-          <button class="zoom-btn paper-page" type="button" aria-label="Xem tóm tắt đề tài giải Nhất HUPH" data-cap-vi="Tóm tắt đề tài phục hồi chức năng từ xa, 2026" data-cap-en="Abstract of the remote rehabilitation project, 2026">
+            <button class="zoom-btn paper-page paper-more" type="button" aria-label="Xem tóm tắt đề tài giải Nhất HUPH" data-cap-vi="Tóm tắt đề tài phục hồi chức năng từ xa, 2026" data-cap-en="Abstract of the remote rehabilitation project, 2026">
             <img src="images/papers/tom-tat-giai-nhat-phcn-2026.jpg" width="1318" height="1925" loading="lazy" alt="Tóm tắt nghiên cứu của đề tài phục hồi chức năng từ xa">
           </button>
-          <div class="paper-body">
-          <div class="pub-top">
-            <span class="badge badge-amber"><span lang="vi">Giải Nhất</span><span lang="en">First Prize</span></span>
-            <span class="badge badge-neutral"><span lang="vi">Chủ nhiệm đề tài</span><span lang="en">Project leader</span></span>
-          </div>
-          <h3>
-            <span lang="vi">Ứng dụng Trí tuệ nhân tạo và Thị giác máy tính trong giám sát tập luyện phục hồi chức năng từ xa tại Việt Nam</span>
-            <span lang="en">Application of artificial intelligence and computer vision in remote monitoring of rehabilitation exercises in Vietnam</span>
-          </h3>
-          <p class="pub-note"><span lang="vi">Hội nghị Khoa học và Công nghệ tuổi trẻ HUPH, Hà Nội, 01/07/2026.</span><span lang="en">HUPH Youth Science and Technology Conference, Hanoi, 1 July 2026.</span></p>
-          </div>
-        </article>
-
-        <article class="group-item has-page">
-          <button class="zoom-btn paper-page" type="button" aria-label="Xem tóm tắt đề tài thông tin sai lệch về vaccine" data-cap-vi="Tóm tắt đề tài phát hiện thông tin sai lệch về vaccine, 2026" data-cap-en="Abstract of the vaccine misinformation project, 2026">
-            <img src="images/papers/tom-tat-vaccine-2026.jpg" width="1318" height="1925" loading="lazy" alt="Tóm tắt đề tài phát hiện thông tin sai lệch về vaccine">
-          </button>
-          <div class="paper-body">
-          <div class="pub-top">
-            <span class="badge badge-amber"><span lang="vi">Giải Ba</span><span lang="en">Third Prize</span></span>
-            <span class="badge badge-neutral"><span lang="vi">Đồng tác giả</span><span lang="en">Co-author</span></span>
-            <span class="badge badge-neutral"><span lang="vi">Đồ án tốt nghiệp</span><span lang="en">Graduation project</span></span>
-          </div>
-          <h3>
-            <span lang="vi">Phát hiện thông tin sai lệch và phân tích thái độ về vaccine trên các nền tảng số bằng xử lý ngôn ngữ tự nhiên</span><span lang="en">Natural language processing for vaccine misinformation detection and public attitude analysis on digital platforms</span>
-          </h3>
-          <p class="pub-note"><span lang="vi">Cùng Kim Mạnh Hưng. Hội nghị Khoa học và Công nghệ tuổi trẻ HUPH, Hà Nội, 01/07/2026.</span><span lang="en">With Kim Manh Hung. HUPH Youth Science and Technology Conference, Hanoi, 1 July 2026.</span></p>
+          </details>
           </div>
         </article>
 
@@ -3328,16 +3282,20 @@ dialog::backdrop {
           </button>
           <div class="paper-body">
           <div class="pub-top">
-            <span class="badge badge-amber"><span lang="vi">Giải Khuyến khích</span><span lang="en">Consolation Prize</span></span>
+            <span class="badge badge-amber"><span lang="vi">Khuyến khích ngành Y tế</span><span lang="en">National Consolation Prize</span></span>
+            <span class="badge badge-amber"><span lang="vi">Giải Ba cấp trường</span><span lang="en">University Third Prize</span></span>
             <span class="badge badge-neutral"><span lang="vi">Đồng tác giả</span><span lang="en">Co-author</span></span>
           </div>
           <h3>
             <span lang="vi">Phát hiện thông tin sai lệch và phân tích thái độ về vaccine trên các nền tảng số bằng xử lý ngôn ngữ tự nhiên</span><span lang="en">Natural language processing for vaccine misinformation detection and public attitude analysis on digital platforms</span>
           </h3>
-          <p class="pub-note"><span lang="vi">Báo cáo viên: Kim Mạnh Hưng. Cùng hội nghị ngành Y tế lần thứ XXIII. Kỷ yếu, trang 196.</span><span lang="en">Presenter: Kim Manh Hung. Same 23rd national conference. Proceedings, page 196.</span></p>
+          <p class="pub-note"><span lang="vi">Đồ án tốt nghiệp, cùng Kim Mạnh Hưng (báo cáo viên hội nghị ngành Y tế). Cùng hai hội nghị trên, kỷ yếu ngành Y tế, trang 196.</span><span lang="en">Graduation project with Kim Manh Hung (presenter at the national conference). Same two conferences, national proceedings, page 196.</span></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
             <p><span lang="vi">Nghiên cứu xây dựng mô hình xử lý tiếng Việt phân loại nội dung vaccine theo ba trục: sai lệch, lập trường và cảm xúc, từ dữ liệu công khai 01/2020 đến 03/2026. Trên tập kiểm thử (n = 186), PhoBERT-v2 đạt Macro-F1 trung bình cao nhất (0,6967), XLM-R tốt nhất ở trục sai lệch (0,7038), Gemma-4 4B tốt nhất ở trục cảm xúc (0,7700). Mức đồng thuận giữa mô hình ngôn ngữ lớn và nhãn tham chiếu ở trục sai lệch rất thấp (κ = 0,0525), nên chưa thể thay con người trong gán nhãn và kiểm chứng nội dung y khoa.</span><span lang="en">The study built Vietnamese NLP models that classify vaccine content on three axes, misinformation, stance and sentiment, using public data from January 2020 to March 2026. On the test set (n = 186), PhoBERT-v2 had the highest average macro-F1 (0.6967), XLM-R was best for misinformation (0.7038) and Gemma-4 4B for sentiment (0.7700). Agreement between LLM and reference labels on misinformation was very low (kappa = 0.0525), so LLMs cannot yet replace human reviewers.</span></p>
+            <button class="zoom-btn paper-page paper-more" type="button" aria-label="Xem tóm tắt đề tài thông tin sai lệch về vaccine" data-cap-vi="Tóm tắt đề tài phát hiện thông tin sai lệch về vaccine, 2026" data-cap-en="Abstract of the vaccine misinformation project, 2026">
+            <img src="images/papers/tom-tat-vaccine-2026.jpg" width="1318" height="1925" loading="lazy" alt="Tóm tắt đề tài phát hiện thông tin sai lệch về vaccine">
+          </button>
           </details>
           </div>
         </article>
@@ -3352,10 +3310,7 @@ dialog::backdrop {
           </h3>
           <p class="pub-note"><span lang="vi">Kim Mạnh Hưng, Đinh Lê Quỳnh Phương, Trần Lâm Quân, Nguyễn Hằng Nguyệt Vân. Hội nghị Khoa học Y học dự phòng năm 2026, Hội Y học dự phòng Việt Nam, 23/10/2026.</span><span lang="en">Kim Manh Hung, Dinh Le Quynh Phuong, Tran Lam Quan, Nguyen Hang Nguyet Van. Preventive Medicine Scientific Conference 2026, Vietnam Association of Preventive Medicine, 23 October 2026.</span></p>
         </article>
-      </div>
 
-      <h3 class="sub-heading"><span lang="vi">Cuộc thi nghiên cứu</span><span lang="en">Research competitions</span></h3>
-      <div class="card group-card">
         <article class="group-item">
           <div class="pub-top">
             <span class="badge badge-neutral"><span lang="vi">Báo cáo toàn văn</span><span lang="en">Full project report</span></span>
@@ -3729,24 +3684,24 @@ dialog::backdrop {
           <p class="use-hint"><span lang="vi">Bấm kỹ năng có ngôi sao để xem dự án đã áp dụng.</span><span lang="en">Tap a starred skill to see where I used it.</span></p>
         </div>
         <ul class="bubbles" id="bubbles">
-          <li class="bubble g-d" data-g="d"><button type="button" aria-pressed="false" data-use="14 job-helmet">Python</button></li>
-          <li class="bubble g-d" data-g="d"><button type="button" aria-pressed="false" data-use="6">R</button></li>
+          <li class="bubble core g-d" data-g="d"><button type="button" aria-pressed="false" data-use="14 job-helmet">Python</button></li>
+          <li class="bubble core g-d" data-g="d"><button type="button" aria-pressed="false" data-use="6">R</button></li>
           <li class="bubble g-d" data-g="d"><span>RStudio</span></li>
           <li class="bubble g-d" data-g="d"><span>MySQL</span></li>
-          <li class="bubble g-d" data-g="d"><button type="button" aria-pressed="false" data-use="5 job-ghd job-huph">SQL Server</button></li>
-          <li class="bubble g-d" data-g="d"><button type="button" aria-pressed="false" data-use="job-pnt">REDCap</button></li>
+          <li class="bubble core g-d" data-g="d"><button type="button" aria-pressed="false" data-use="5 job-ghd job-huph">SQL Server</button></li>
+          <li class="bubble core g-d" data-g="d"><button type="button" aria-pressed="false" data-use="job-pnt">REDCap</button></li>
           <li class="bubble g-d" data-g="d"><button type="button" aria-pressed="false" data-use="job-adb">MyCap</button></li>
           <li class="bubble g-d" data-g="d"><button type="button" aria-pressed="false" data-use="job-huph">Excel</button></li>
-          <li class="bubble g-a" data-g="a"><button type="button" aria-pressed="false" data-use="0">PyTorch</button></li>
-          <li class="bubble g-a" data-g="a"><button type="button" aria-pressed="false" data-use="bai-bao">MediaPipe Pose</button></li>
-          <li class="bubble g-a" data-g="a"><button type="button" aria-pressed="false" data-use="1 2">LLM</button></li>
+          <li class="bubble core g-a" data-g="a"><button type="button" aria-pressed="false" data-use="0">PyTorch</button></li>
+          <li class="bubble core g-a" data-g="a"><button type="button" aria-pressed="false" data-use="bai-bao">MediaPipe Pose</button></li>
+          <li class="bubble core g-a" data-g="a"><button type="button" aria-pressed="false" data-use="1 2">LLM</button></li>
           <li class="bubble g-a" data-g="a"><span>LLMOps</span></li>
-          <li class="bubble g-a" data-g="a"><button type="button" aria-pressed="false" data-use="1">Fine-tuning</button></li>
+          <li class="bubble core g-a" data-g="a"><button type="button" aria-pressed="false" data-use="1">Fine-tuning</button></li>
           <li class="bubble g-a" data-g="a"><span>TensorFlow</span></li>
           <li class="bubble g-a" data-g="a"><span><span lang="vi">Chuỗi thời gian</span><span lang="en">Time series</span></span></li>
           <li class="bubble g-a" data-g="a"><span><span lang="vi">Cây quyết định</span><span lang="en">Decision trees</span></span></li>
-          <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="6">R Shiny</button></li>
-          <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="5 job-huph">Power BI</button></li>
+          <li class="bubble core g-v" data-g="v"><button type="button" aria-pressed="false" data-use="6">R Shiny</button></li>
+          <li class="bubble core g-v" data-g="v"><button type="button" aria-pressed="false" data-use="5 job-huph">Power BI</button></li>
           <li class="bubble g-v" data-g="v"><span>Apache Superset</span></li>
           <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="job-ghd">C#</button></li>
           <li class="bubble g-v" data-g="v"><button type="button" aria-pressed="false" data-use="job-ghd">ASP.NET MVC</button></li>
@@ -3756,10 +3711,11 @@ dialog::backdrop {
           <li class="bubble g-v" data-g="v"><span>Firebase</span></li>
           <li class="bubble g-v" data-g="v"><span>PHP</span></li>
           <li class="bubble g-v" data-g="v"><span>Jupyter</span></li>
-          <li class="bubble g-y" data-g="y"><span><span lang="vi">Phân tích thống kê</span><span lang="en">Statistical analysis</span></span></li>
+          <li class="bubble core g-y" data-g="y"><span><span lang="vi">Phân tích thống kê</span><span lang="en">Statistical analysis</span></span></li>
           <li class="bubble g-y" data-g="y"><span>ICD-10</span></li>
-          <li class="bubble g-y" data-g="y"><button type="button" aria-pressed="false" data-use="6"><span lang="vi">Dịch tễ học</span><span lang="en">Epidemiology</span></button></li>
+          <li class="bubble core g-y" data-g="y"><button type="button" aria-pressed="false" data-use="6"><span lang="vi">Dịch tễ học</span><span lang="en">Epidemiology</span></button></li>
         </ul>
+        <div class="more-row fold-row" hidden><button class="btn btn-secondary" id="toggleSkills" type="button" aria-expanded="false" aria-controls="bubbles"><span class="p-more"><span lang="vi">Xem đủ 30 kỹ năng</span><span lang="en">Show all 30 skills</span></span><span class="p-less" hidden><span lang="vi">Thu gọn</span><span lang="en">Show less</span></span></button></div>
         <template id="useNames"><a data-to="0">RehabMotion</a><a data-to="1">Rehab-Qwen3.5</a><a data-to="2">VaccineNLP</a><a data-to="5"><span lang="vi">Dashboard 83 tiêu chí</span><span lang="en">83-criteria dashboard</span></a><a data-to="6"><span lang="vi">Dashboard bệnh dại</span><span lang="en">Rabies dashboard</span></a><a data-to="14"><span lang="vi">Kho dữ liệu, khai phá dữ liệu</span><span lang="en">Data warehousing and mining</span></a><a data-to="job-adb"><span lang="vi">Nghiên cứu ADB</span><span lang="en">ADB research</span></a><a data-to="job-pnt"><span lang="vi">BV Phạm Ngọc Thạch</span><span lang="en">Pham Ngoc Thach Hospital</span></a><a data-to="job-helmet">Helmet Project</a><a data-to="job-ghd"><span lang="vi">Thực tập web, GHD</span><span lang="en">Web internship, GHD</span></a><a data-to="job-huph"><span lang="vi">Thực tập HUPH</span><span lang="en">HUPH internship</span></a><a data-to="bai-bao"><span lang="vi">Các bài báo phục hồi chức năng</span><span lang="en">Rehabilitation papers</span></a></template>
       </div>
 
@@ -4009,6 +3965,11 @@ dialog::backdrop {
             <!-- Thêm Email tại đây khi sẵn sàng:
             <a class="btn btn-primary" href="mailto:YOUR_EMAIL">Email</a>
             -->
+          </div>
+          <div class="contact-secondary">
+            <span><span lang="vi">CV đầy đủ, 4 trang:</span><span lang="en">Full CV, 4 pages:</span></span>
+            <a href="cv/CV-Dinh-Le-Quynh-Phuong-VI-day-du.pdf" target="_blank" rel="noopener"><span lang="vi">Tiếng Việt</span><span lang="en">Vietnamese</span></a>
+            <a href="cv/CV-Dinh-Le-Quynh-Phuong-EN-full.pdf" target="_blank" rel="noopener"><span lang="vi">Tiếng Anh</span><span lang="en">English</span></a>
           </div>
           <div class="contact-secondary">
             <span><span lang="vi">Mạng xã hội khác:</span><span lang="en">Elsewhere:</span></span>
@@ -4942,7 +4903,7 @@ dialog::backdrop {
   });
   q('#projFilter').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && b.dataset.k) showAll(true); }, true);
 
-  /* Thu gọn danh sách dài trên điện thoại */
+  /* Thu gọn danh sách dài */
   function fold(listId, btnId) {
     var list = q(listId), b = q(btnId);
     function set(open) {
@@ -4960,6 +4921,9 @@ dialog::backdrop {
   }
   var foldJobs = fold('#timelineList', '#toggleJobs');
   fold('#honorsList', '#toggleHonors');
+  fold('#bubbles', '#toggleSkills');
+  /* Chọn một nhóm kỹ năng thì nhóm đó đã hiện đủ, không cần nút */
+  q('#skillFilter').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) q('#toggleSkills').parentNode.hidden = !!b.dataset.g; }, true);
   /* Chọn bộ lọc hoặc đi từ mục kỹ năng tới thì mở hết */
   q('#expFilter').addEventListener('click', function (e) { if (e.target.closest('button')) foldJobs(true); }, true);
   document.addEventListener('click', function (e) {
