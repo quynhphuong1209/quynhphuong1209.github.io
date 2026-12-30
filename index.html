@@ -25,9 +25,12 @@
     try { return localStorage.getItem(k); } catch (e) { return null; }
   }
   r.lang = get('lang') === 'en' ? 'en' : 'vi';
-  /* Vị trí mặt trời, mặt trăng tại Hà Nội (công thức thiên văn rút gọn, tính theo giờ quốc tế nên khách ở đâu cũng thấy trời Việt Nam) */
+  /* Nơi lấy trời: mặc định Hà Nội; chỉ đổi khi người xem tự bật định vị, toạ độ làm tròn và lưu trên máy họ */
+  window.skyPlace = { lat: 21.03, lon: 105.85, me: false };
+  try { var sp = JSON.parse(get('skyPlace') || 'null'); if (sp && isFinite(sp.lat) && isFinite(sp.lon)) window.skyPlace = { lat: +sp.lat, lon: +sp.lon, me: true }; } catch (e) {}
+  /* Vị trí mặt trời, mặt trăng (công thức thiên văn rút gọn, tính theo giờ quốc tế) */
   window.vnSky = function (ms) {
-    var q = Math.PI / 180, d = ms / 864e5 - 10957.5, e = 23.4397 * q, lat = 21.03 * q, th = (280.16 + 360.9856235 * d + 105.85) * q, S = Math.sin, C = Math.cos;
+    var q = Math.PI / 180, d = ms / 864e5 - 10957.5, e = 23.4397 * q, lat = window.skyPlace.lat * q, th = (280.16 + 360.9856235 * d + window.skyPlace.lon) * q, S = Math.sin, C = Math.cos;
     function at(l, b) {
       var dec = Math.asin(S(b) * C(e) + C(b) * S(e) * S(l)), ra = Math.atan2(S(l) * C(e) - Math.tan(b) * S(e), C(l)), h = th - ra;
       return { alt: Math.asin(S(lat) * S(dec) + C(lat) * C(dec) * C(h)) / q, west: C(dec) * S(h) };
@@ -2596,6 +2599,10 @@ dialog::backdrop {
 .wall-day::after { background: radial-gradient(circle at 50% calc(52% + var(--sun, 0) * 22%), rgba(255, 246, 214, .95) 0 5vmin, rgba(255, 214, 150, .6) 11vmin, rgba(255, 190, 140, .28) 34vmin, transparent 66vmin), linear-gradient(180deg, #B3C9F0 0%, #CBC9EC 30%, #EFCBDB 54%, #FDD3B4 72%, #FFE3B8 100%); }
 footer, footer * { color: var(--ink); }
 #realSky { position: absolute; inset: 0; width: 100%; height: 100%; display: none; } .gl #realSky { display: block; } .gl .wall-photo { display: none; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.sky-pill { cursor: pointer; gap: 6px; } .sky-pill svg { width: 15px; height: 15px; fill: var(--accent-text); } .sky-pill:hover { background: var(--glass-hover); }
+@media (max-width: 860px), (pointer: coarse) { .sky-pill { min-height: 44px; } }
+.site-footer a { color: inherit; }
 .wall-night::after { background: radial-gradient(110% 46% at 50% 108%, rgba(255, 160, 96, .5), rgba(214, 96, 128, .24) 46%, transparent 76%); }
 :root:not([data-theme="dark"]) :is(#shapeSky, .sky-tint, .wall-day::before) { visibility: hidden; }
 .wall-night { background: radial-gradient(95% 38% at 58% 106%, rgba(120, 92, 130, .42), transparent 74%), linear-gradient(180deg, #04071A 0%, #080E28 38%, #10173A 72%, #1D1F45 100%); }
@@ -2764,10 +2771,13 @@ footer, footer * { color: var(--ink); }
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
+          <div class="pill-row">
           <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
             <span lang="vi">Trợ lý nghiên cứu, HEAL Lab (VinUniversity)</span>
             <span lang="en">Research Assistant, HEAL Lab (VinUniversity)</span>
+          </div>
+            <button class="status-pill sky-pill" id="skyPill" type="button" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 4.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg><span id="skyText">Hà Nội</span></button>
           </div>
 
           <h1>
@@ -4052,6 +4062,7 @@ footer, footer * { color: var(--ink); }
       <span lang="vi">2026 Đinh Lê Quỳnh Phương</span>
       <span lang="en">2026 Dinh Le Quynh Phuong</span>
     </span>
+    <span><span lang="vi">Thời tiết:</span><span lang="en">Weather:</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span>
   </div>
 </footer>
 
@@ -4330,13 +4341,14 @@ footer, footer * { color: var(--ink); }
     });
   });
 
-  /* Mặt trời Việt Nam mọc hoặc lặn khi trang đang mở */
-  setInterval(function () {
+  /* Mặt trời mọc hoặc lặn khi trang đang mở, hoặc khi đổi nơi xem trời */
+  window.syncSun = function () {
     var picked = null; try { picked = sessionStorage.getItem('modeNow'); } catch (e) {}
     var t = window.vnTheme(); if (picked || document.hidden || t === root.getAttribute('data-theme')) return;
     root.setAttribute('data-theme', t); root.style.colorScheme = t; save('mode', t);
     document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0A1133' : '#F4F7FC';
-  }, 30000);
+  };
+  setInterval(window.syncSun, 30000);
 
   $('mode').addEventListener('click', function (ev) {
     var btn = $('mode');
@@ -4878,7 +4890,7 @@ footer, footer * { color: var(--ink); }
 
       if (!reduced) {
         if (!dark) meteors = [];
-        if (dark && now >= nextMeteor) {
+        if (dark && now >= nextMeteor && (window.skyCloud || 0) < 0.6) {
           spawnMeteor(now, 0);
           if (Math.random() < 0.42) {
             spawnMeteor(now, 240 + Math.random() * 360);
@@ -5266,6 +5278,60 @@ footer, footer * { color: var(--ink); }
   place();
 })();
 </script>
+<script id="weather-script">
+/* Thời tiết thật: mặc định Hà Nội. Bấm nhãn và cho phép định vị thì theo nơi máy đang ở, lần sau mở ở nơi khác sẽ tự cập nhật */
+(function () {
+  var root = document.documentElement, pill = document.getElementById('skyPill'), out = document.getElementById('skyText');
+  var HN = { lat: 21.03, lon: 105.85, me: false }, data = null, note = null;
+  function clamp(x) { return Math.max(0, Math.min(1, x)); }
+  function kind(c) {
+    return c === 0 ? ['trời quang', 'clear'] : c < 3 ? ['ít mây', 'partly cloudy'] : c === 3 ? ['nhiều mây', 'overcast'] : c < 50 ? ['sương mù', 'fog'] : c < 58 ? ['mưa phùn', 'drizzle']
+      : c === 66 || c === 67 || c === 56 || c === 57 ? ['mưa lạnh', 'freezing rain'] : c === 61 || c === 80 ? ['mưa nhỏ', 'light rain'] : c < 65 || c === 81 ? ['mưa', 'rain'] : c === 65 || c === 82 ? ['mưa to', 'heavy rain'] : c < 80 || c < 90 ? ['có tuyết', 'snow'] : ['có dông', 'thunderstorm'];
+  }
+  function show() {
+    var en = root.lang === 'en' ? 1 : 0, me = window.skyPlace.me, where = me ? ['Nơi bạn đang ở', 'Your location'][en] : ['Hà Nội', 'Hanoi'][en];
+    out.textContent = note ? note[en] : where + (data ? ', ' + Math.round(data.t) + '°C, ' + kind(data.c)[en] : '');
+    pill.title = me ? ['Quay về trời Hà Nội', 'Back to the Hanoi sky'][en] : ['Dùng thời tiết nơi bạn đang ở', 'Use the weather where you are'][en];
+    pill.setAttribute('aria-label', out.textContent + '. ' + pill.title);
+  }
+  function apply(d) {
+    var c = d.c, wet = (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95, snow = (c >= 71 && c <= 77) || c === 85 || c === 86;
+    var heavy = c === 65 || c === 67 || c === 82 || c >= 96 ? 1 : c === 63 || c === 81 || c === 95 ? 0.75 : c === 61 || c === 80 || c === 66 ? 0.5 : 0.3;
+    var cloud = clamp(d.cloud / 100); if (c === 3 || wet || snow) cloud = Math.max(cloud, wet && heavy < 0.5 ? 0.85 : 0.92);
+    window.skyWeather = { cloud: cloud, rain: wet ? heavy : 0, snow: snow ? (c === 71 || c === 85 || c === 77 ? 0.55 : 0.9) : 0, fog: c === 45 || c === 48 ? 0.85 : wet || snow ? 0.22 : 0, wind: clamp(d.wind / 45), storm: c >= 95 };
+    window.skyCloud = cloud;
+  }
+  function load(force) {
+    var p = window.skyPlace, key = p.lat.toFixed(1) + ',' + p.lon.toFixed(1), old = null;
+    try { old = JSON.parse(sessionStorage.getItem('skyData') || 'null'); } catch (e) {}
+    if (old && old.key === key && Date.now() - old.at < 6e5 && !force) { data = old; apply(old); show(); return; }
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + p.lat.toFixed(1) + '&longitude=' + p.lon.toFixed(1) + '&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m', { referrerPolicy: 'no-referrer' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        if (p !== window.skyPlace) return; var q = j.current;
+        data = { key: key, at: Date.now(), t: q.temperature_2m, c: q.weather_code, cloud: q.cloud_cover, wind: q.wind_speed_10m };
+        try { sessionStorage.setItem('skyData', JSON.stringify(data)); } catch (e) {} apply(data); show();
+      }).catch(function () { show(); });
+  }
+  function use(p) {
+    window.skyPlace = p; data = null; note = null;
+    try { if (p.me) localStorage.setItem('skyPlace', JSON.stringify({ lat: p.lat, lon: p.lon })); else localStorage.removeItem('skyPlace'); } catch (e) {}
+    show(); load(); if (window.syncSun) window.syncSun();
+  }
+  function locate(quiet) {
+    if (!navigator.geolocation) { fail(); return; }
+    function fail() { if (quiet) return; note = ['Chưa xem được vị trí', 'Location unavailable']; show(); setTimeout(function () { note = null; show(); }, 3500); }
+    if (!quiet) { note = ['Đang tìm vị trí', 'Finding your location']; show(); }
+    navigator.geolocation.getCurrentPosition(function (g) {
+      var la = Math.round(g.coords.latitude * 10) / 10, lo = Math.round(g.coords.longitude * 10) / 10;
+      if (quiet && la === window.skyPlace.lat && lo === window.skyPlace.lon) return; use({ lat: la, lon: lo, me: true });
+    }, fail, { maximumAge: 6e5, timeout: 12000 });
+  }
+  pill.addEventListener('click', function () { if (window.skyPlace.me) use(HN); else locate(false); });
+  new MutationObserver(show).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  show(); load(); setInterval(function () { if (!document.hidden) load(); }, 3e5);
+  if (window.skyPlace.me) locate(true);
+})();
+</script>
 <script id="real-sky">
 /* Trời và biển dựng bằng WebGL: sóng phản chiếu ánh sáng, mây trôi, mặt trời lặn theo cuộn trang; nền tối là đêm sao trên biển */
 (function () {
@@ -5273,7 +5339,7 @@ footer, footer * { color: var(--ink); }
   var gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); if (!gl) return;
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS = `precision highp float;
-uniform vec2 R, A, Q; uniform float T, S, N;
+uniform vec2 R, A, Q, X; uniform vec4 W; uniform float T, S, N;
 float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
 const mat2 M=mat2(.8,.6,-.6,.8);
@@ -5293,6 +5359,10 @@ vec3 sky(vec3 d){
   n+=vec3(.50,.60,.85)*(.10*pow(m,14.)+.22*pow(m,220.))*Q.x;
   return mix(c,n,N);
 }
+/* trời u ám: mây dày xám, có vệt sáng tối */
+vec3 gray(float n){ vec3 g=mix(vec3(.86,.88,.91),vec3(.62,.66,.72),smoothstep(.25,.85,n)); g=mix(g,g*vec3(.98,.90,.90),S); g=mix(g,g*.86,W.y); return mix(g,mix(vec3(.085,.095,.130),vec3(.035,.042,.066),smoothstep(.25,.85,n)),N); }
+float rain(vec2 p){ float s=0.; for(int k=0;k<3;k++){ float f=float(k),g=26.+f*20.; vec2 q=vec2(p.x+p.y*(.05+.16*W.w),p.y)*vec2(g,2.1+f*.9); q.y+=T*(7.+f*2.6)+h2(vec2(floor(q.x),f))*19.; vec2 i=floor(q),u=fract(q); float z=h2(i+f*11.); if(z<W.y*.62) s+=smoothstep(.5,.0,abs(u.x-.5)*(6.5-f))*smoothstep(0.,.35,u.y)*smoothstep(1.,.55,u.y)*(.55-f*.12); } return s; }
+float snow(vec2 p){ float s=0.; for(int k=0;k<4;k++){ float f=float(k),g=7.+f*5.; vec2 q=p*g; q.y+=T*(.75+f*.22); q.x+=sin(T*.5+f*2.+q.y*.35)*.35+T*W.w*.5; vec2 i=floor(q),u=fract(q)-.5; float z=h2(i+f*9.); if(z<X.x*.55){ vec2 o=(vec2(h2(i+2.),h2(i+5.))-.5)*.6; s+=smoothstep(.10+.05*z,.02,length(u-o))*(.9-f*.14); } } return s; }
 vec3 stars(vec3 d){
   vec2 u=vec2(atan(d.x,d.z),asin(d.y)); vec3 c=vec3(0.);
   vec2 b=mat2(.72,-.69,.69,.72)*(u-vec2(-.12,.62)); float band=exp(-b.y*b.y*16.), dust=fbm(b*vec2(3.2,6.)+3.);
@@ -5310,28 +5380,31 @@ void main(){
   if(d.y>0.){
     c=sky(d); float m=max(dot(d,L),0.);
     vec2 cp=d.xz/(d.y+.11); vec2 w=vec2(T*.010,T*.004);
-    float n=fbm(cp*vec2(.62,1.25)+w+fbm(cp*.9+w*1.7)*.75), cl=smoothstep(.47,.86,n)*smoothstep(.0,.14,d.y);
-    float thin=smoothstep(.40,.95,fbm(cp*vec2(.32,2.1)+w*2.+20.))*.45*smoothstep(.03,.2,d.y);
+    float n=fbm(cp*vec2(.62,1.25)+w+fbm(cp*.9+w*1.7)*.75), cl=smoothstep(mix(.60,.16,W.x),mix(.94,.50,W.x),n)*smoothstep(.0,.14,d.y), ov=smoothstep(.55,1.,W.x);
+    float thin=smoothstep(.40,.95,fbm(cp*vec2(.32,2.1)+w*2.+20.))*.45*smoothstep(.03,.2,d.y)*smoothstep(.0,.25,W.x);
     vec3 lit=mix(vec3(1.),mix(vec3(1.,.80,.72),vec3(1.,.66,.44),pow(m,3.)),smoothstep(.1,1.,S)), sh=mix(vec3(.80,.85,.92),vec3(.66,.60,.76),S);
     float edge=smoothstep(.47,1.02,n); vec3 cc=mix(lit,sh,edge*.75)+lit*pow(m,24.)*.25*(1.-edge);
     vec3 ncc=vec3(.045,.058,.105)+vec3(.20,.24,.36)*pow(m,10.)*Q.x;
-    if(N>.01) c+=stars(d)*N*(1.-cl*.85);
-    c=mix(c,mix(cc,ncc,N),clamp(cl*mix(.80,.55,N)+thin*mix(.8,.12,N),0.,1.));
-    float disc=smoothstep(.99965,.99985,dot(d,L)); c=mix(c,mix(vec3(1.),vec3(1.,.97,.86),S),disc*(1.-N)*(1.-cl*.5));
+    if(N>.01) c+=stars(d)*N*(1.-cl*.92)*(1.-ov);
+    c=mix(c,mix(cc,ncc,N),clamp(cl*mix(.80,.62,N)+thin*mix(.8,.12,N),0.,1.));
+    c=mix(c,gray(n),ov*.88); c+=vec3(.55,.60,.80)*X.y*(.25+.75*smoothstep(.35,.8,n));
+    float disc=smoothstep(.99965,.99985,dot(d,L)); c=mix(c,mix(vec3(1.),vec3(1.,.97,.86),S),disc*(1.-N)*(1.-cl*.5)*(1.-ov));
     vec3 rt=normalize(cross(vec3(0.,1.,0.),L)),up=cross(L,rt); vec2 q=vec2(dot(d,rt),dot(d,up))/.0235; float rr=dot(q,q);
     if(rr<1.1&&dot(d,L)>0.){ vec3 mn=vec3(q,-sqrt(max(0.,1.-rr))); float lit=smoothstep(-.05,.22,dot(mn,vec3(sin(Q.y),0.,cos(Q.y)))); float sea=smoothstep(.42,.66,fbm(q*1.9+4.)); vec3 face=vec3(.95,.95,.93)*(1.-.24*sea)*(.90+.10*fbm(q*9.));
-      c=mix(c,mix(c+vec3(.018,.022,.032),face,lit),(1.-smoothstep(.90,1.04,rr))*N*step(.001,Q.x)); }
+      c=mix(c,mix(c+vec3(.018,.022,.032),face,lit),(1.-smoothstep(.90,1.04,rr))*N*step(.001,Q.x)*(1.-ov*.96)*(1.-cl*.6)); }
   } else {
     float t=1.7/max(-d.y,.0012); vec2 p=vec2(d.x,d.z)*t; float far=exp(-t*.012), e=.012+t*.0022;
-    float a=wave(p),bx=wave(p+vec2(e,0.)),by=wave(p+vec2(0.,e)); vec3 n=normalize(vec3(-(bx-a)/e*.30*far,1.,-(by-a)/e*.30*far-.02));
+    float a=wave(p),bx=wave(p+vec2(e,0.)),by=wave(p+vec2(0.,e)); vec3 n=normalize(vec3(-(bx-a)/e*(.24+.16*W.w)*far,1.,-(by-a)/e*(.24+.16*W.w)*far-.02));
     float nv=max(dot(n,-d),0.), F=.03+.97*pow(1.-nv,5.); vec3 r=reflect(d,n); r.y=abs(r.y)+.004; r=normalize(r);
     vec3 deep=mix(mix(vec3(.24,.50,.64),vec3(.27,.40,.60),S),vec3(.010,.026,.062),N);
     deep+=mix(vec3(.10,.17,.16),vec3(.006,.014,.028),N)*smoothstep(.45,.95,a)*far;
-    c=mix(deep,sky(r),clamp(F*1.05+.12,0.,1.));
+    float ov=smoothstep(.55,1.,W.x); c=mix(mix(deep,mix(vec3(.40,.48,.55),vec3(.012,.018,.032),N),ov*.7),mix(sky(r),gray(.45),ov*.9),clamp(F*1.05+.12,0.,1.));
     float g=max(dot(r,L),0.); vec3 sc=mix(mix(vec3(1.,.97,.88),vec3(1.,.76,.46),S),vec3(.72,.80,1.),N);
-    c=1.-(1.-min(c,1.))*(1.-min(sc*(pow(g,420.)*1.3+pow(g,70.)*.22)*mix(1.,.62*Q.x,N),1.));
-    c=mix(sky(normalize(vec3(d.x,.006,d.z))),c,exp(-t*.0045)*.96+.04*step(t,900.));
+    c=1.-(1.-min(c,1.))*(1.-min(sc*(pow(g,420.)*1.3+pow(g,70.)*.22)*mix(1.,.62*Q.x,N)*(1.-.96*smoothstep(.55,1.,W.x)),1.));
+    c=mix(mix(sky(normalize(vec3(d.x,.006,d.z))),gray(.4),ov*.9),c,exp(-t*.0045)*.96+.04*step(t,900.));
   }
+  float mist=W.z*(.35+.65*exp(-abs(uv.y-hz)*3.2)); c=mix(c,mix(vec3(.87,.89,.91),vec3(.075,.085,.115),N),mist*.92);
+  vec2 sp=vec2(uv.x*asp,uv.y); if(W.y>.01) c=mix(c,mix(vec3(.97),vec3(.55,.62,.75),N),rain(sp)*mix(.42,.30,N)); if(X.x>.01) c=mix(c,mix(vec3(1.),vec3(.80,.85,.95),N),snow(sp)*mix(.95,.75,N));
   c=mix(c,vec3(1.),.05*(1.-N)); c+=(h2(gl_FragCoord.xy+fract(T))-.5)/200.;
   gl_FragColor=vec4(clamp(c,0.,1.),1.);
 }`;
@@ -5339,7 +5412,7 @@ void main(){
   var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); if (!v || !f) return;
   var P = gl.createProgram(); gl.attachShader(P, v); gl.attachShader(P, f); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return; gl.useProgram(P);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(P, 'p'), 2, gl.FLOAT, false, 0, 0);
-  var uR = gl.getUniformLocation(P, 'R'), uT = gl.getUniformLocation(P, 'T'), uS = gl.getUniformLocation(P, 'S'), uN = gl.getUniformLocation(P, 'N'), uA = gl.getUniformLocation(P, 'A'), uQ = gl.getUniformLocation(P, 'Q'), st = null, cur = null;
+  var uR = gl.getUniformLocation(P, 'R'), uT = gl.getUniformLocation(P, 'T'), uS = gl.getUniformLocation(P, 'S'), uN = gl.getUniformLocation(P, 'N'), uA = gl.getUniformLocation(P, 'A'), uQ = gl.getUniformLocation(P, 'Q'), uW = gl.getUniformLocation(P, 'W'), uX = gl.getUniformLocation(P, 'X'), wx = null, bolt = 0, nextBolt = 0, st = null, cur = null;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, q = 0.8, last = 0, slow = 0, S = 0, N = root.dataset.theme === 'dark' ? 1 : 0;
   wall.classList.add('gl');
   function size() { var k = q * Math.min(1.25, devicePixelRatio || 1), w = Math.max(2, Math.round(innerWidth * k)), h = Math.max(2, Math.round(cv.clientHeight * k)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } }
@@ -5349,12 +5422,17 @@ void main(){
     var b = n ? v.moon : v.sun, half = 0.525 * innerWidth / Math.max(1, innerHeight), x = b.west * Math.min(0.86, half * 0.9), up = Math.sin(b.alt * Math.PI / 180);
     var y = up > 0 ? 0.02 + 0.56 * Math.pow(up, 0.85) : up * 1.6, step = function (a, c, q) { q = Math.max(0, Math.min(1, (q - a) / (c - a))); return q * q * (3 - 2 * q); };
     var glow = n ? step(-0.5, 5, b.alt) * (0.18 + 0.82 * (1 - Math.cos(v.phase)) / 2) : 0;
-    return { n: n, t: t, v: [x, y, glow, v.phase, n ? step(-17, -4, v.sun.alt) : 1 - step(1, 26, v.sun.alt)] };
+    return { n: n, t: t, p: window.skyPlace, v: [x, y, glow, v.phase, n ? step(-17, -4, v.sun.alt) : 1 - step(1, 26, v.sun.alt)] };
   }
   function draw(t) {
     var n = root.getAttribute('data-theme') === 'dark' ? 1 : 0, k = reduced || !cur ? 1 : 0.06;
-    if (!st || st.n !== n || t - st.t > 5000) st = aim(n, t);
+    if (!st || st.n !== n || st.p !== window.skyPlace || t - st.t > 5000) st = aim(n, t);
     if (!cur) cur = st.v.slice(); else for (var i = 0; i < 5; i++) cur[i] += (st.v[i] - cur[i]) * k;
+    var w = window.skyWeather || { cloud: 0.3, rain: 0, fog: 0, wind: 0.3, snow: 0, storm: false }, W = [w.cloud, w.rain, w.fog, w.wind, w.snow];
+    if (!wx) wx = W.slice(); else for (var j = 0; j < 5; j++) wx[j] += (W[j] - wx[j]) * (reduced ? 1 : 0.03);
+    /* chớp xa sau mây: thưa và êm, không nháy liên tục */
+    if (w.storm && !reduced) { if (!nextBolt) nextBolt = t + 5000; if (t > nextBolt) { bolt = 1; nextBolt = t + 9000 + Math.random() * 12000; } } bolt *= 0.9;
+    gl.uniform4f(uW, wx[0], wx[1], wx[2], wx[3]); gl.uniform2f(uX, wx[4], bolt * 0.55);
     S = cur[4]; N += (n - N) * k; if (Math.abs(n - N) < 0.004) N = n;
     gl.uniform2f(uA, cur[0], cur[1]); gl.uniform2f(uQ, cur[2], cur[3]);
     gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, 40 + t / 1000); gl.uniform1f(uS, S); gl.uniform1f(uN, N); gl.drawArrays(gl.TRIANGLES, 0, 3);
