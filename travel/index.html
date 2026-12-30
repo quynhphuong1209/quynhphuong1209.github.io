@@ -6,14 +6,15 @@
 <title>Nơi đã đến - Đinh Lê Quỳnh Phương</title>
 <meta name="description" content="Những nơi Đinh Lê Quỳnh Phương đã đến, kèm ảnh.">
 <link rel="icon" type="image/png" sizes="64x64" href="../images/icons/favicon-64.png">
-<meta name="theme-color" content="#0A1133">
+<meta name="theme-color" content="#B4C8E4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
 <script>
 (function () {
   var r = document.documentElement;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   r.lang = get('lang') === 'en' ? 'en' : 'vi';
-  r.dataset.theme = get('mode') === 'light' ? 'light' : 'dark';
+  r.dataset.theme = get('mode') === 'dark' ? 'dark' : 'light';
+  if (r.dataset.theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#0A1133';
 })();
 </script>
 <style>
