@@ -57,7 +57,7 @@
   var gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); if (!gl) return;
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS = `precision highp float;
-uniform vec2 R, A, Q, X; uniform vec4 W; uniform float T, S, N;
+uniform vec2 R, A, Q, X, K; uniform vec4 W; uniform float T, S, N;
 float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
 const mat2 M=mat2(.8,.6,-.6,.8);
@@ -108,7 +108,7 @@ void main(){
     c=mix(c,gray(n),ov*.88); c+=vec3(.55,.60,.80)*X.y*(.25+.75*smoothstep(.35,.8,n));
     float disc=smoothstep(.99965,.99985,dot(d,L)); c=mix(c,mix(vec3(1.),vec3(1.,.97,.86),S),disc*(1.-N)*(1.-cl*.5)*(1.-ov));
     vec3 rt=normalize(cross(vec3(0.,1.,0.),L)),up=cross(L,rt); vec2 q=vec2(dot(d,rt),dot(d,up))/.0235; float rr=dot(q,q);
-    if(rr<1.1&&dot(d,L)>0.){ vec3 mn=vec3(q,-sqrt(max(0.,1.-rr))); float lit=smoothstep(-.05,.22,dot(mn,vec3(sin(Q.y),0.,cos(Q.y)))); float sea=smoothstep(.42,.66,fbm(q*1.9+4.)); vec3 face=vec3(.95,.95,.93)*(1.-.24*sea)*(.90+.10*fbm(q*9.));
+    if(rr<1.1&&dot(d,L)>0.){ vec3 mn=vec3(q,-sqrt(max(0.,1.-rr))); float lit=smoothstep(-.05,.22,dot(mn,vec3(normalize(K+vec2(1e-4,0.))*abs(sin(Q.y)),cos(Q.y)))); float sea=smoothstep(.42,.66,fbm(q*1.9+4.)); vec3 face=vec3(.95,.95,.93)*(1.-.24*sea)*(.90+.10*fbm(q*9.));
       c=mix(c,mix(c+vec3(.018,.022,.032),face,lit),(1.-smoothstep(.90,1.04,rr))*N*step(.001,Q.x)*(1.-ov*.96)*(1.-cl*.6)); }
   } else {
     float t=1.7/max(-d.y,.0012); vec2 p=vec2(d.x,d.z)*t; float far=exp(-t*.012), e=.012+t*.0022;
@@ -130,7 +130,7 @@ void main(){
   var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); if (!v || !f) return;
   var P = gl.createProgram(); gl.attachShader(P, v); gl.attachShader(P, f); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return; gl.useProgram(P);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(P, 'p'), 2, gl.FLOAT, false, 0, 0);
-  var uR = gl.getUniformLocation(P, 'R'), uT = gl.getUniformLocation(P, 'T'), uS = gl.getUniformLocation(P, 'S'), uN = gl.getUniformLocation(P, 'N'), uA = gl.getUniformLocation(P, 'A'), uQ = gl.getUniformLocation(P, 'Q'), uW = gl.getUniformLocation(P, 'W'), uX = gl.getUniformLocation(P, 'X'), wx = null, bolt = 0, nextBolt = 0, st = null, cur = null;
+  var uR = gl.getUniformLocation(P, 'R'), uT = gl.getUniformLocation(P, 'T'), uS = gl.getUniformLocation(P, 'S'), uN = gl.getUniformLocation(P, 'N'), uA = gl.getUniformLocation(P, 'A'), uQ = gl.getUniformLocation(P, 'Q'), uW = gl.getUniformLocation(P, 'W'), uX = gl.getUniformLocation(P, 'X'), uK = gl.getUniformLocation(P, 'K'), wx = null, bolt = 0, nextBolt = 0, st = null, cur = null;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, q = 0.8, last = 0, slow = 0, S = 0, N = root.dataset.theme === 'dark' ? 1 : 0;
   wall.classList.add('gl');
   function size() { var k = q * Math.min(1.25, devicePixelRatio || 1), w = Math.max(2, Math.round(innerWidth * k)), h = Math.max(2, Math.round(cv.clientHeight * k)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } }
@@ -140,19 +140,19 @@ void main(){
     var b = n ? v.moon : v.sun, half = 0.525 * innerWidth / Math.max(1, innerHeight), x = b.west * Math.min(0.86, half * 0.9), up = Math.sin(b.alt * Math.PI / 180);
     var y = up > 0 ? 0.02 + 0.56 * Math.pow(up, 0.85) : up * 1.6, step = function (a, c, q) { q = Math.max(0, Math.min(1, (q - a) / (c - a))); return q * q * (3 - 2 * q); };
     var glow = n ? step(-0.5, 5, b.alt) * (0.18 + 0.82 * (1 - Math.cos(v.phase)) / 2) : 0;
-    return { n: n, t: t, p: window.skyPlace, v: [x, y, glow, v.phase, n ? step(-17, -4, v.sun.alt) : 1 - step(1, 26, v.sun.alt)] };
+    return { n: n, t: t, p: window.skyPlace, v: [x, y, glow, v.phase, n ? step(-17, -4, v.sun.alt) : 1 - step(1, 26, v.sun.alt), v.lit[0], v.lit[1]] };
   }
   function draw(t) {
     var n = root.getAttribute('data-theme') === 'dark' ? 1 : 0, k = reduced || !cur ? 1 : 0.06;
     if (!st || st.n !== n || st.p !== window.skyPlace || t - st.t > 5000) st = aim(n, t);
-    if (!cur) cur = st.v.slice(); else for (var i = 0; i < 5; i++) cur[i] += (st.v[i] - cur[i]) * k;
+    if (!cur) cur = st.v.slice(); else for (var i = 0; i < 7; i++) cur[i] += (st.v[i] - cur[i]) * k;
     var w = window.skyWeather || { cloud: 0.3, rain: 0, fog: 0, wind: 0.3, snow: 0, storm: false }, W = [w.cloud, w.rain, w.fog, w.wind, w.snow];
     if (!wx) wx = W.slice(); else for (var j = 0; j < 5; j++) wx[j] += (W[j] - wx[j]) * (reduced ? 1 : 0.03);
     /* chớp xa sau mây: thưa và êm, không nháy liên tục */
     if (w.storm && !reduced) { if (!nextBolt) nextBolt = t + 5000; if (t > nextBolt) { bolt = 1; nextBolt = t + 9000 + Math.random() * 12000; } } bolt *= 0.9;
     gl.uniform4f(uW, wx[0], wx[1], wx[2], wx[3]); gl.uniform2f(uX, wx[4], bolt * 0.55);
     S = cur[4]; N += (n - N) * k; if (Math.abs(n - N) < 0.004) N = n;
-    gl.uniform2f(uA, cur[0], cur[1]); gl.uniform2f(uQ, cur[2], cur[3]);
+    gl.uniform2f(uA, cur[0], cur[1]); gl.uniform2f(uQ, cur[2], cur[3]); gl.uniform2f(uK, cur[5], cur[6]);
     gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, 40 + t / 1000); gl.uniform1f(uS, S); gl.uniform1f(uN, N); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function tick(t) {
