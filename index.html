@@ -1610,6 +1610,8 @@ img {
   overflow: hidden;
 }
 
+.org-pair { display: grid; gap: 8px; align-content: start; }
+
 .org-logo.bleed {
   padding: 0;
 }
@@ -2577,10 +2579,10 @@ dialog::backdrop {
 .timeline-row.found { animation: found 2.4s ease-out; }
 @keyframes found { 0%, 45% { background: var(--accent-soft); } }
 @media (max-width: 560px) { .skill-sky { padding: 18px 16px; } .bubbles { gap: 10px 8px; } .bubble > * { padding: 0 14px; font-size: .9062rem; } .bubbles.picked .bubble:not(.on) { display: none; } .bubbles.picked .bubble.on > * { min-height: 48px; padding: 0 18px; font-size: 1rem; } }
-/* Nền: sáng gọn, không có trời sao ở chế độ sáng; đêm sâu ở chế độ tối */
+/* Nền: sáng có sao màu lấp lánh nhẹ; đêm sâu ở chế độ tối */
 .wall-photo { inset: -4%; }
 .wall-day { background: linear-gradient(180deg, #F8FAFD 0%, #EEF3FA 100%); }
-:root:not([data-theme="dark"]) :is(#starSky, #meteorSky, #shapeSky, .sky-tint, .wall-day::before) { visibility: hidden; }
+:root:not([data-theme="dark"]) :is(#meteorSky, #shapeSky, .sky-tint, .wall-day::before) { visibility: hidden; }
 .wall-night { background: radial-gradient(95% 38% at 58% 106%, rgba(120, 92, 130, .42), transparent 74%), linear-gradient(180deg, #04071A 0%, #080E28 38%, #10173A 72%, #1D1F45 100%); }
 .wall-photo::before { content: ""; position: absolute; left: -20%; top: 18%; width: 140%; height: 34%; pointer-events: none; rotate: -24deg; border-radius: 50%; animation: drift 120s ease-in-out infinite alternate; }
 .wall-night::before { background: radial-gradient(closest-side, rgba(146, 164, 214, .15), transparent); }
@@ -3391,7 +3393,7 @@ dialog::backdrop {
       <div class="card timeline-card" id="timelineList">
         <article class="timeline-row" data-k="nc">
           <div class="timeline-date"><span lang="vi">08/2026 - nay</span><span lang="en">08/2026 - present</span></div>
-          <div class="org-logo"><img src="images/logos/vinuni.jpg" width="44" height="44" loading="lazy" alt="VinUniversity"></div>
+          <div class="org-pair"><div class="org-logo"><img src="images/logos/heal-lab.png" width="44" height="44" loading="lazy" alt="HEAL Lab"></div><div class="org-logo"><img src="images/logos/vinuni.jpg" width="44" height="44" loading="lazy" alt="VinUniversity"></div></div>
           <div class="timeline-body">
             <div class="timeline-head">
               <h3><span lang="vi">Trợ lý nghiên cứu, VinUniversity</span><span lang="en">Research Assistant, VinUniversity</span></h3>
@@ -5318,7 +5320,7 @@ dialog::backdrop {
   var root = document.documentElement, cv = document.getElementById('starSky'), c = cv.getContext('2d');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W = 0, H = 0, field = [], gp = 0, last = 0, mx = 0, my = 0, cx = 0, cy = 0;
-  var NIGHT = ['255,255,255', '214,226,255', '255,244,222'];
+  var NIGHT = ['255,255,255', '214,226,255', '255,244,222'], DAY = ['58,120,220', '128,104,224', '226,158,40'];
   function gauss() { return (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2; }
   function size() {
     var d = Math.min(2, devicePixelRatio || 1);
@@ -5344,22 +5346,24 @@ dialog::backdrop {
     c.strokeStyle = g; c.lineWidth = w; c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); c.stroke();
   }
   function draw(t) {
-    var dark = root.getAttribute('data-theme') === 'dark', sec = t / 1000, small = W < 861, mode = dark ? 1 : 0.85;
+    var dark = root.getAttribute('data-theme') === 'dark', sec = t / 1000, small = W < 861, mode = dark ? 1 : 0.95;
     c.clearRect(0, 0, W, H);
     field.forEach(function (s) {
       var y = ((s.y * H - scrollY * s.z) % (H + 20) + H + 20) % (H + 20) - 10, x = s.x * W - cx * s.z * 300;
-      var a = s.a * (0.78 + 0.22 * Math.sin(sec * s.v + s.p)) * mode * (dark ? 1 : Math.max(0, 1 - y / H * 1.1)), rgb = dark ? s.k : '255,255,255';
+      var tw = Math.sin(sec * s.v * (dark ? 1 : 1.7) + s.p), a = s.a * (dark ? 0.78 + 0.22 * tw : 0.56 + 0.44 * tw) * mode, rgb = dark ? s.k : DAY[Math.floor(s.p * 10) % 3];
       if (a < 0.02) return;
       c.globalAlpha = Math.min(1, a); c.fillStyle = 'rgb(' + rgb + ')'; dot(x, y, s.r);
       if (s.m > 0.55) glow(x, y, 7 + s.m * 5, rgb, 0.4);
+      /* Nền sáng: sao to nháy thành tia bốn cánh */
+      if (!dark && s.m > 0.16 && tw > 0) { c.globalAlpha = 1; ray(x, y, (5 + s.m * 9) * tw, Math.PI / 2, rgb, 0.75 * tw, 1); ray(x, y, (4 + s.m * 7) * tw, 0, rgb, 0.75 * tw, 1); }
     });
     c.globalAlpha = 1;
     /* Ngôi sao dẫn đường: đi trong lề trang để không che chữ */
     var goal = scrollY / Math.max(1, root.scrollHeight - innerHeight); gp += (goal - gp) * (reduced ? 1 : 0.035);
-    var q = small ? 0.7 : 1, b = 0.5 + 0.5 * Math.sin(sec * 0.7), rgb = dark ? '255,246,226' : '255,255,255';
+    var q = small ? 0.7 : 1, b = 0.5 + 0.5 * Math.sin(sec * 0.7), rgb = dark ? '255,246,226' : '240,178,64';
     var X = W * (small ? 0.9 : 0.562 + 0.4 * Math.tanh(9 * Math.sin(gp * Math.PI * 4.5))) - cx * 12;
     var Y = H * ((small ? 0.2 : 0.2) + 0.16 * Math.sin(gp * Math.PI * 2)) - cy * 9;
-    glow(X, Y, (92 + 12 * b) * q, dark ? '196,212,255' : '255,250,236', dark ? 0.34 : 0.7);
+    glow(X, Y, (92 + 12 * b) * q, dark ? '196,212,255' : '255,214,130', dark ? 0.34 : 0.4);
     glow(X, Y, (20 + 3 * b) * q, rgb, 0.95);
     ray(X, Y, (40 + 7 * b) * q, Math.PI / 2, rgb, dark ? 0.75 : 0.95, 1.1); ray(X, Y, (30 + 5 * b) * q, 0, rgb, dark ? 0.6 : 0.85, 1);
     c.fillStyle = '#FFFFFF'; dot(X, Y, 2.5 * q);
