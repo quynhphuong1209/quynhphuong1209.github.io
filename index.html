@@ -2608,6 +2608,9 @@ dialog::backdrop {
 .news-list a { color: var(--ink); text-decoration: none; }
 .news-list a::after { content: ""; position: absolute; inset: 0; }
 .news-list a:hover { color: var(--accent-text); text-decoration: underline; }
+.src-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; }
+.honor-link { color: inherit; text-decoration: underline; text-decoration-color: var(--accent-text); text-underline-offset: 3px; }
+.honor-link:hover { color: var(--accent-text); }
 .spec { display: grid; grid-template-columns: 116px minmax(0, 1fr); margin: 0; font-size: .9625rem; line-height: 1.55; }
 .spec dt, .spec dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--sep); }
 .spec dt { font-weight: 650; color: var(--ink); }
@@ -2865,7 +2868,7 @@ dialog::backdrop {
             <li>
               <img src="images/tin-rehab.webp" width="168" height="126" loading="lazy" alt="">
               <time>28/11/2026</time>
-              <span><a href="#bai-bao"><span lang="vi">Bài báo về phục hồi chức năng vai tại nhà có trong kỷ yếu ICTA 2026.</span><span lang="en">A paper on at-home shoulder rehabilitation appears in the ICTA 2026 proceedings.</span></a></span>
+              <span><a href="https://drive.google.com/file/d/1ABCSKjHMy3dE264UGaSIlW6tnhxeJ939/view" target="_blank" rel="noopener noreferrer"><span lang="vi">Bài báo về phục hồi chức năng vai tại nhà có trong kỷ yếu tóm tắt ICTA 2026, trang 67.</span><span lang="en">A paper on at-home shoulder rehabilitation appears in the ICTA 2026 proceedings abstracts, page 67.</span></a></span>
             </li>
             <li>
               <img src="images/tin-bo-y-te.webp" width="168" height="126" loading="lazy" alt="">
@@ -3206,6 +3209,7 @@ dialog::backdrop {
             <span lang="vi">Lecture Notes in Networks and Systems. Hội nghị quốc tế lần thứ 5 về Tiến bộ trong Công nghệ thông tin và Truyền thông (ICTA 2026), Trường Đại học Hải Phòng, 27 đến 28/11/2026.</span>
             <span lang="en">Lecture Notes in Networks and Systems. 5th International Conference on Advances in Information and Communication Technology (ICTA 2026), Hai Phong University, 27 to 28 November 2026.</span>
           </p>
+          <p class="src-links"><a class="link-ext" href="https://drive.google.com/file/d/1ABCSKjHMy3dE264UGaSIlW6tnhxeJ939/view" target="_blank" rel="noopener noreferrer"><span lang="vi">Kỷ yếu tóm tắt ICTA 2026, trang 67</span><span lang="en">ICTA 2026 proceedings abstracts, page 67</span></a> <a class="link-ext" href="https://ictu.icta-conf.com/2026/conference-program/?q=At-Home%20Shoulder%20Rehabilitation" target="_blank" rel="noopener noreferrer"><span lang="vi">Lịch trình bày</span><span lang="en">Presentation schedule</span></a></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
             <p class="paper-sum"><span lang="vi">Cùng một mô hình đạt macro-F1 0,964 khi chia ngẫu nhiên khung hình, nhưng còn 0,652 khi thử trên người chưa có trong dữ liệu huấn luyện. Điểm theo khung hình vì vậy có thể cao hơn khả năng thật.</span><span lang="en">The same model reaches 0.964 macro-F1 on a random frame split but 0.652 on people it was not trained on, so frame-level scores can overstate real performance.</span></p>
@@ -3226,9 +3230,10 @@ dialog::backdrop {
           <h3 lang="en-x">Retrospective Risk-Aware Computer Vision for Rehabilitation Video Monitoring: Machine-Learning Error Models under Participant Shift</h3>
           <p class="pub-authors"><b>Quynh Phuong Dinh Le</b>, Manh Hung Kim, Thanh Nga Nguyen Thi, Thom Nguyen Thi, Thu Huong Nguyen Thi, Thuy Chi Nguyen Thi, Hong Viet Tran, Lam Quan Tran</p>
           <p class="pub-note">
-            <span lang="vi">Hội nghị quốc tế EAI lần thứ 1 về Hệ thống thông minh và Công nghệ tiên tiến (EAI FISAT 2026), TP. Hồ Chí Minh, 25 đến 27/11/2026. Đã trình bày.</span>
-            <span lang="en">1st EAI International Conference on Intelligent Systems and Advanced Technologies (EAI FISAT 2026), Ho Chi Minh City, 25 to 27 November 2026. Presented.</span>
+            <span lang="vi">Hội nghị quốc tế EAI FPT lần thứ nhất về Hệ thống thông minh và Công nghệ tiên tiến (1st EAI FPT International Conference on Intelligent Systems and Advanced Technologies, EAI FISAT 2026), do Trường Đại học FPT phối hợp với Liên minh Đổi mới sáng tạo châu Âu (European Alliance for Innovation, EAI) tổ chức tại TP. Hồ Chí Minh, 25 đến 27/11/2026. Đã trình bày.</span>
+            <span lang="en">1st EAI FPT International Conference on Intelligent Systems and Advanced Technologies (EAI FISAT 2026), organized by FPT University with the European Alliance for Innovation (EAI), Ho Chi Minh City, 25 to 27 November 2026. Presented.</span>
           </p>
+          <p class="src-links"><a class="link-ext" href="https://fisat.eai-conferences.org/2026/wp-content/uploads/sites/1055/2026/11/FISAT-2026-Infomation-All-Sessions.pdf#page=7" target="_blank" rel="noopener noreferrer"><span lang="vi">Chương trình EAI FISAT 2026, trang 7</span><span lang="en">EAI FISAT 2026 program, page 7</span></a> <a class="link-ext" href="https://fisat.eai-conferences.org/2026/accepted-papers/" target="_blank" rel="noopener noreferrer"><span lang="vi">Danh sách bài được nhận</span><span lang="en">Accepted papers</span></a></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
             <p class="paper-sum"><span lang="vi">Thử các cách để hệ thống giữ lại những dự đoán chưa đáng tin, trên video của bốn người bệnh. Rủi ro tính gộp che mất khác biệt giữa từng người, nên cần báo cáo riêng cho mỗi người.</span><span lang="en">Tests ways for a system to withhold unreliable predictions, using videos from four patients. Pooled risk hides differences between people, so results should be reported per participant.</span></p>
@@ -3249,9 +3254,10 @@ dialog::backdrop {
           <h3 lang="en-x">VaccineNLP: An Explainable Human-in-the-Loop Multi-Task NLP Framework for Vietnamese Vaccine Misinformation Surveillance</h3>
           <p class="pub-authors">Manh Hung Kim, <b>Quynh Phuong Dinh Le</b>, Hang Nguyet Van Nguyen, Hong Viet Tran, Lam Quan Tran</p>
           <p class="pub-note">
-            <span lang="vi">Hội nghị quốc tế EAI lần thứ 1 về Hệ thống thông minh và Công nghệ tiên tiến (EAI FISAT 2026), TP. Hồ Chí Minh, 25 đến 27/11/2026.</span>
-            <span lang="en">1st EAI International Conference on Intelligent Systems and Advanced Technologies (EAI FISAT 2026), Ho Chi Minh City, 25 to 27 November 2026.</span>
+            <span lang="vi">Hội nghị quốc tế EAI FPT lần thứ nhất về Hệ thống thông minh và Công nghệ tiên tiến (1st EAI FPT International Conference on Intelligent Systems and Advanced Technologies, EAI FISAT 2026), do Trường Đại học FPT phối hợp với Liên minh Đổi mới sáng tạo châu Âu (European Alliance for Innovation, EAI) tổ chức tại TP. Hồ Chí Minh, 25 đến 27/11/2026.</span>
+            <span lang="en">1st EAI FPT International Conference on Intelligent Systems and Advanced Technologies (EAI FISAT 2026), organized by FPT University with the European Alliance for Innovation (EAI), Ho Chi Minh City, 25 to 27 November 2026.</span>
           </p>
+          <p class="src-links"><a class="link-ext" href="https://fisat.eai-conferences.org/2026/wp-content/uploads/sites/1055/2026/11/FISAT-2026-Infomation-All-Sessions.pdf#page=6" target="_blank" rel="noopener noreferrer"><span lang="vi">Chương trình EAI FISAT 2026, trang 6</span><span lang="en">EAI FISAT 2026 program, page 6</span></a> <a class="link-ext" href="https://fisat.eai-conferences.org/2026/accepted-papers/" target="_blank" rel="noopener noreferrer"><span lang="vi">Danh sách bài được nhận</span><span lang="en">Accepted papers</span></a></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
             <p class="paper-sum"><span lang="vi">Phân loại 1.856 văn bản tiếng Việt về vaccine theo ba trục: sai lệch, lập trường và cảm xúc. Nhãn sai lệch do LLM gán rất ít khớp với chuyên gia (κ = 0,0525), nên LLM chỉ hỗ trợ chứ chưa thay được người kiểm chứng.</span><span lang="en">Classifies 1,856 Vietnamese texts about vaccines by misinformation, stance and sentiment. LLM labels for misinformation rarely matched the experts (κ = 0.0525), so LLMs can support fact-checkers but not replace them.</span></p>
@@ -3278,6 +3284,7 @@ dialog::backdrop {
             <span lang="en">Application of artificial intelligence and computer vision in remote monitoring of rehabilitation exercises in Vietnam</span>
           </h3>
           <p class="pub-note"><span lang="vi">Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII, Hải Phòng, 11 đến 13/11/2026 (kỷ yếu, trang 193) và Hội nghị tuổi trẻ HUPH, Hà Nội, 01/07/2026.</span><span lang="en">23rd National Youth Science and Technology Conference of the Health Sector, Hai Phong, 11 to 13 November 2026 (proceedings, page 193) and HUPH Youth Conference, Hanoi, 1 July 2026.</span></p>
+          <p class="src-links"><a class="link-ext" href="https://huph.edu.vn/post/tu-hao-huph-ghi-dau-an-voi-8-giai-thuong-tai-hoi-nghi-khoa-hoc-va-cong-nghe-tuoi-tre-nganh-y-te-lan-thu-xxiii-nam-2026" target="_blank" rel="noopener noreferrer"><span lang="vi">Bài viết của HUPH</span><span lang="en">HUPH article</span></a> <a class="link-ext" href="https://baohaiphong.vn/454-bao-cao-khoa-hoc-tai-hoi-nghi-cua-tuoi-tre-nganh-y-te-558304.html" target="_blank" rel="noopener noreferrer"><span lang="vi">Báo Hải Phòng</span><span lang="en">Hai Phong Newspaper</span></a> <a class="link-ext" href="https://huph.edu.vn/sites/qlkhhtpt/hoi-nghi-khoa-hoc-cong-nghe-tuoi-tre-truong-dai-hoc-y-te-cong-cong-nam-2026" target="_blank" rel="noopener noreferrer"><span lang="vi">Hội nghị cấp trường</span><span lang="en">University conference</span></a></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
             <p><span lang="vi">Nghiên cứu thử nghiệm quy trình trí tuệ nhân tạo và thị giác máy tính để nhận diện bài tập phục hồi khớp vai bằng MediaPipe Pose. Phân tích gồm 8 video của 4 người bệnh với 45.446 khung hình. Tỷ lệ khung đạt là 71,2% ở bài Codman và 38,7% ở bài tập với gậy; sai số tuyệt đối trung bình tương ứng là 13,5° và 21,4°. Tương quan góc vai với tham chiếu kỹ thuật đạt r = 0,94, độ lệch trung bình +9,4°. Quy trình có giá trị thử nghiệm, chưa đủ cơ sở để suy rộng hoặc thay đánh giá chuyên môn.</span><span lang="en">This pilot study tested an AI and computer vision workflow for shoulder rehabilitation exercises using MediaPipe Pose, on 45,446 frames from eight videos of four patients. The share of frames labelled as passing was 71.2% for Codman and 38.7% for stick-assisted exercises, with mean absolute errors of 13.5° and 21.4°. Shoulder angles correlated with the technical reference at r = 0.94, with a mean bias of +9.4°. The workflow is feasible as a pilot but cannot be generalised or replace professional assessment.</span></p>
@@ -3302,6 +3309,7 @@ dialog::backdrop {
             <span lang="vi">Phát hiện thông tin sai lệch và phân tích thái độ về vaccine trên các nền tảng số bằng xử lý ngôn ngữ tự nhiên</span><span lang="en">Natural language processing for vaccine misinformation detection and public attitude analysis on digital platforms</span>
           </h3>
           <p class="pub-note"><span lang="vi">Đồ án tốt nghiệp, cùng Kim Mạnh Hưng (báo cáo viên hội nghị ngành Y tế). Cùng hai hội nghị trên, kỷ yếu ngành Y tế, trang 196.</span><span lang="en">Graduation project with Kim Manh Hung (presenter at the national conference). Same two conferences, national proceedings, page 196.</span></p>
+          <p class="src-links"><a class="link-ext" href="https://huph.edu.vn/post/tu-hao-huph-ghi-dau-an-voi-8-giai-thuong-tai-hoi-nghi-khoa-hoc-va-cong-nghe-tuoi-tre-nganh-y-te-lan-thu-xxiii-nam-2026" target="_blank" rel="noopener noreferrer"><span lang="vi">Bài viết của HUPH</span><span lang="en">HUPH article</span></a></p>
           <details class="paper-abs">
             <summary><span lang="vi">Đọc tóm tắt</span><span lang="en">Read abstract</span></summary>
             <p><span lang="vi">Nghiên cứu xây dựng mô hình xử lý tiếng Việt phân loại nội dung vaccine theo ba trục: sai lệch, lập trường và cảm xúc, từ dữ liệu công khai 01/2020 đến 03/2026. Trên tập kiểm thử (n = 186), PhoBERT-v2 đạt Macro-F1 trung bình cao nhất (0,6967), XLM-R tốt nhất ở trục sai lệch (0,7038), Gemma-4 4B tốt nhất ở trục cảm xúc (0,7700). Mức đồng thuận giữa mô hình ngôn ngữ lớn và nhãn tham chiếu ở trục sai lệch rất thấp (κ = 0,0525), nên chưa thể thay con người trong gán nhãn và kiểm chứng nội dung y khoa.</span><span lang="en">The study built Vietnamese NLP models that classify vaccine content on three axes, misinformation, stance and sentiment, using public data from January 2020 to March 2026. On the test set (n = 186), PhoBERT-v2 had the highest average macro-F1 (0.6967), XLM-R was best for misinformation (0.7038) and Gemma-4 4B for sentiment (0.7700). Agreement between LLM and reference labels on misinformation was very low (kappa = 0.0525), so LLMs cannot yet replace human reviewers.</span></p>
@@ -3575,7 +3583,7 @@ dialog::backdrop {
               <span><span lang="vi">Tặng nhóm tác giả đề tài đạt giải Nhất tại Hội nghị ngành Y tế lần thứ XXIII, 13/11/2026</span><span lang="en">For the First Prize team at the 23rd health sector conference, 13 November 2026</span></span>
             </div>
             <div class="honor-item">
-              <b><span lang="vi">Giải Khuyến khích cấp quốc gia, đồng tác giả</span><span lang="en">National Consolation Prize, co-author</span></b>
+              <b><a class="honor-link" href="https://huph.edu.vn/post/tu-hao-huph-ghi-dau-an-voi-8-giai-thuong-tai-hoi-nghi-khoa-hoc-va-cong-nghe-tuoi-tre-nganh-y-te-lan-thu-xxiii-nam-2026" target="_blank" rel="noopener noreferrer"><span lang="vi">Giải Khuyến khích cấp quốc gia, đồng tác giả</span><span lang="en">National Consolation Prize, co-author</span></a></b>
               <span><span lang="vi">Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII, 11/2026</span><span lang="en">23rd National Youth Science and Technology Conference of the Health Sector, November 2026</span></span>
             </div>
             <div class="honor-item">
@@ -3583,11 +3591,11 @@ dialog::backdrop {
               <span><span lang="vi">Trường Đại học Y tế công cộng, 08/2026</span><span lang="en">Hanoi University of Public Health, August 2026</span></span>
             </div>
             <div class="honor-item">
-              <b><span lang="vi">Giải Ba cấp trường, đồng tác giả</span><span lang="en">University Third Prize, co-author</span></b>
+              <b><a class="honor-link" href="https://huph.edu.vn/sites/qlkhhtpt/hoi-nghi-khoa-hoc-cong-nghe-tuoi-tre-truong-dai-hoc-y-te-cong-cong-nam-2026" target="_blank" rel="noopener noreferrer"><span lang="vi">Giải Ba cấp trường, đồng tác giả</span><span lang="en">University Third Prize, co-author</span></a></b>
               <span><span lang="vi">Đồ án tốt nghiệp, Hội nghị Khoa học và Công nghệ tuổi trẻ HUPH, 07/2026</span><span lang="en">Graduation project, HUPH Youth Science and Technology Conference, July 2026</span></span>
             </div>
             <div class="honor-item">
-              <b><span lang="vi">Top 40 đội Việt Nam, Harvard HSIL Hackathon lần thứ 7</span><span lang="en">Top 40 teams in Vietnam, 7th Harvard HSIL Hackathon</span></b>
+              <b><a class="honor-link" href="https://vietnamnews.vn/society/1779207/hsil-global-hackathon-2026-kicks-off-vietnamese-participants-to-design-healthcare-solutions.html" target="_blank" rel="noopener noreferrer"><span lang="vi">Top 40 đội Việt Nam, Harvard HSIL Hackathon lần thứ 7</span><span lang="en">Top 40 teams in Vietnam, 7th Harvard HSIL Hackathon</span></a></b>
               <span><span lang="vi">SentinAI - Mạng lưới cảnh báo dịch sớm phi tập trung (Hub Việt Nam, 04/2026)</span><span lang="en">SentinAI - Decentralized Early Disease Warning System (Vietnam Hub, April 2026)</span></span>
             </div>
             <div class="honor-item">
