@@ -48,6 +48,7 @@ h1 { margin: 18px 0 4px; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1
 .pin text { transition: font-size .3s var(--ease); }
 .pin:hover .dot { transform: scale(1.35); }
 .pin.on .dot, .pin.on:hover .dot { transform: scale(1.75); } .pin.on text { font-size: 13.5px; font-weight: 800; }
+.lead-line { stroke: var(--ink); stroke-width: .9; opacity: .7; }
 .pin circle.hit { fill: transparent; stroke: none; }
 .pin:focus-visible { outline: none; } .pin:focus-visible circle.dot { stroke: var(--link); stroke-width: 4; }
 #filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
@@ -153,12 +154,13 @@ dialog button { min-height: 44px; padding: 0 22px; border-radius: 999px; border:
 </div>
 <dialog id="box" aria-label="Ảnh / Photo"><img alt=""><p aria-live="polite"></p><div class="ctl"><button type="button" data-step="-1"><span lang="vi">Trước</span><span lang="en">Previous</span></button><button type="button"><span lang="vi">Đóng</span><span lang="en">Close</span></button><button type="button" data-step="1"><span lang="vi">Sau</span><span lang="en">Next</span></button></div></dialog>
 <script>
-/* Bản đồ: mỗi điểm có tên, vĩ độ (lat), kinh độ (lon), phía đặt nhãn và độ lệch nhãn. */
+/* Bản đồ: mỗi điểm có tên, vĩ độ (lat), kinh độ (lon), phía đặt nhãn, độ lệch nhãn dy và dx (dx có vạch nối về điểm). */
 var PLACES = {
   "phu-tho": { vi: "Phú Thọ", en: "Phu Tho", lat: 21.4, lon: 105.23, side: "l", dy: -5 },
   "hai-phong": { vi: "Hải Phòng", en: "Hai Phong", lat: 20.8449, lon: 106.6881, side: "r", dy: -4 },
   "cat-ba": { vi: "Cát Bà", en: "Cat Ba", lat: 20.727, lon: 107.048, side: "r", dy: 9 },
   "ha-noi": { vi: "Hà Nội", en: "Hanoi", lat: 21.0285, lon: 105.8542, side: "l", dy: 5 },
+  "hung-yen": { vi: "Hưng Yên", en: "Hung Yen", lat: 20.78, lon: 106.03, side: "r", dy: 30, dx: 30 },
   "ninh-binh": { vi: "Ninh Bình", en: "Ninh Binh", lat: 20.2506, lon: 105.9745, side: "l", dy: 4 },
   "sa-pa": { vi: "Sa Pa", en: "Sa Pa", lat: 22.3364, lon: 103.8438, side: "r", dy: 4 },
   "da-nang": { vi: "Đà Nẵng", en: "Da Nang", lat: 15.995, lon: 107.996, side: "r", dy: 4 },
@@ -188,6 +190,12 @@ var STOPS = [
       ["travel/hai-phong-gap-go.jpg", 1400, 1400, "Tại phòng báo cáo", "At the presentation room"],
       ["hoi-nghi-hai-phong.jpg", 1170, 1560, "Tại Hội nghị tuổi trẻ ngành Y tế", "At the national youth conference"],
       ["bao-cao-hai-phong.jpg", 1152, 2048, "Trình bày đề tài tại Hải Phòng", "Presenting the project in Hai Phong"]
+    ] },
+  { id: "ecopark-2026", place: "hung-yen", kind: "di", time: "2026", vi: "Ecopark, Hưng Yên", en: "Ecopark, Hung Yen",
+    noteVi: "Đi chơi cùng HEAL Lab.",
+    noteEn: "A day out with HEAL Lab.",
+    shots: [
+      ["travel/ecopark-heal-lab.jpg", 1276, 956, "Cùng HEAL Lab ở Ecopark", "With HEAL Lab at Ecopark"]
     ] },
   { id: "huph-2026", place: "ha-noi", kind: "hn", time: "07/2026", vi: "Hội nghị HUPH, Hà Nội", en: "HUPH conference, Hanoi",
     noteVi: "Hội nghị Khoa học và Công nghệ tuổi trẻ, Trường Đại học Y tế Công cộng.",
@@ -396,7 +404,8 @@ var STOPS = [
     var g = el('g', { 'class': 'pin', tabindex: 0, role: 'button', 'aria-label': p.vi + ' / ' + p.en }, $('pins')); g.dataset.id = id;
     el('circle', { cx: x, cy: y, r: 10, 'class': 'hit' }, g); g.style.setProperty('--d', (i * .37 % 3).toFixed(2) + 's');
     ['halo', 'halo b'].forEach(function (c) { el('circle', { cx: x, cy: y, r: 8, 'class': c }, g); }); el('circle', { cx: x, cy: y, r: 4.4, 'class': 'dot' }, g);
-    label(g, left ? x - 10 : x + 10, y + p.dy, p.vi, p.en, '', left ? 'end' : 'start');
+    if (p.dx) el('line', { x1: x + 4, y1: y + 4, x2: x + p.dx + 7, y2: y + p.dy - 5, 'class': 'lead-line' }, g); /* nhãn đặt xa thì có vạch nối */
+    label(g, left ? x - 10 : x + 10 + (p.dx || 0), y + p.dy, p.vi, p.en, '', left ? 'end' : 'start');
     function open() {
       var s = STOPS.filter(function (s) { return s.place === id; })[0];
       filter(''); mark(id); go(s.id);
