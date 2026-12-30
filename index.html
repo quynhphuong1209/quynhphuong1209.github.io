@@ -2610,7 +2610,7 @@ dialog::backdrop {
 .news-list a:hover { color: var(--accent-text); text-decoration: underline; }
 .src-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; }
 .award-foot { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.award-body > .link-ext + .link-ext, .award-wide .link-ext + .link-ext { margin-left: 18px; }
+.award-wide-body > .badge { justify-self: start; }
 .honor-fb { display: inline-block; font-size: .85rem; font-weight: 600; color: var(--accent-text); text-decoration: none; }
 .honor-fb:hover { text-decoration: underline; }
 @media (max-width: 860px) { .honor-fb { padding: 8px 0; } }
@@ -3572,11 +3572,26 @@ dialog::backdrop {
           <span class="fig-cap" style="margin-top:0"><span lang="vi">Lễ 20/11/2026 tại HUPH. Ảnh: Trường Đại học Y tế công cộng.</span><span lang="en">Ceremony at HUPH, 20 November 2026. Photo: HUPH.</span></span>
           <h3><span lang="vi">Phần thưởng của Bộ Y tế cho nhóm sinh viên đạt giải cao</span><span lang="en">Ministry of Health reward for the prize-winning student team</span></h3>
           <p><span lang="vi">TS. Nguyễn Ngô Quang, Cục trưởng Cục Khoa học Công nghệ và Đào tạo, trao thưởng cho nhóm sinh viên đạt giải tại hội nghị ngành Y tế lần thứ XXIII.</span><span lang="en">Dr. Nguyen Ngo Quang, Director of the Administration of Science, Technology and Training, rewarded the students who won prizes at the 23rd health sector conference.</span></p>
-          <div>
+          <div class="award-foot">
             <a class="link-ext" href="https://huph.edu.vn/post/truong-dai-hoc-y-te-cong-cong-long-trong-to-chuc-le-ky-niem-44-nam-ngay-nha-giao-viet-nam-2011" target="_blank" rel="noopener noreferrer">
               <span lang="vi">Đọc bài viết của HUPH</span><span lang="en">Read the HUPH article</span>
             </a>
               <a class="link-ext" href="https://www.facebook.com/truongdaihocytecongconghuph/posts/pfbid02PFzetXxn7SrA82L4tNFMoVNZj4LFsUDcYuatPyseXV71CrUnLMeYGzg3th3V281Fl" target="_blank" rel="noopener noreferrer"><span lang="vi">Facebook HUPH</span><span lang="en">HUPH on Facebook</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card award-wide">
+        <button class="zoom-btn" type="button" aria-label="Phóng to ảnh đội thi tại Harvard HSIL Hackathon 2026" data-cap-vi="Đội thi trên sân khấu Harvard HSIL Hackathon, Vietnam Hub, 04/2026" data-cap-en="The team on stage at the Harvard HSIL Hackathon, Vietnam Hub, April 2026">
+          <img src="images/hackathon-hsil.jpg" width="1000" height="572" loading="lazy" alt="Đội thi tại Harvard HSIL Hackathon 2026">
+        </button>
+        <div class="award-wide-body">
+          <span class="badge badge-amber"><span lang="vi">Top 41 đội Việt Nam, 2026</span><span lang="en">Top 41 teams in Vietnam, 2026</span></span>
+          <h3><span lang="vi">Harvard HSIL Hackathon lần thứ 7</span><span lang="en">7th Harvard HSIL Hackathon</span></h3>
+          <p><span lang="vi">SentinAI, mạng lưới cảnh báo dịch sớm phi tập trung, là một trong 41 đội được chọn vào Vietnam Hub của cuộc thi do Harvard Health Systems Innovation Lab khởi xướng, tại Đại học Phenikaa, khai mạc ngày 10/04/2026.</span><span lang="en">SentinAI, a decentralized early disease warning system, was one of 41 teams selected for the Vietnam Hub of the Harvard Health Systems Innovation Lab hackathon, held at Phenikaa University and opened on 10 April 2026.</span></p>
+          <div class="award-foot">
+            <a class="link-ext" href="https://vietnamnews.vn/society/1779207/hsil-global-hackathon-2026-kicks-off-vietnamese-participants-to-design-healthcare-solutions.html" target="_blank" rel="noopener noreferrer"><span lang="vi">Bài viết của Vietnam News</span><span lang="en">Vietnam News article</span></a>
+            <a class="link-ext" href="https://www.facebook.com/daihocphenikaa/posts/pfbid0zJiu4n6ySu8xm4pLk1YN5pmaA7Mnyy7pN9iUQLtKfKEwN4nBWVVQFjsYgDsRDT5sl" target="_blank" rel="noopener noreferrer"><span lang="vi">Facebook Đại học Phenikaa</span><span lang="en">Phenikaa University on Facebook</span></a>
           </div>
         </div>
       </article>
@@ -3603,11 +3618,6 @@ dialog::backdrop {
               <b><a class="honor-link" href="https://huph.edu.vn/sites/qlkhhtpt/hoi-nghi-khoa-hoc-cong-nghe-tuoi-tre-truong-dai-hoc-y-te-cong-cong-nam-2026" target="_blank" rel="noopener noreferrer"><span lang="vi">Giải Ba cấp trường, đồng tác giả</span><span lang="en">University Third Prize, co-author</span></a></b>
               <span><span lang="vi">Đồ án tốt nghiệp, Hội nghị Khoa học và Công nghệ tuổi trẻ HUPH, 07/2026</span><span lang="en">Graduation project, HUPH Youth Science and Technology Conference, July 2026</span></span>
               <a class="honor-fb" href="https://www.facebook.com/truongdaihocytecongconghuph/posts/pfbid0uVh5SCPuJMWxRuxKTwKcqd9BmUyAUTjHu45de6V3hgtjWDHtoQdFVMakdH97qRxXl" target="_blank" rel="noopener noreferrer"><span lang="vi">Facebook HUPH</span><span lang="en">HUPH on Facebook</span></a>
-            </div>
-            <div class="honor-item">
-              <b><a class="honor-link" href="https://vietnamnews.vn/society/1779207/hsil-global-hackathon-2026-kicks-off-vietnamese-participants-to-design-healthcare-solutions.html" target="_blank" rel="noopener noreferrer"><span lang="vi">Top 40 đội Việt Nam, Harvard HSIL Hackathon lần thứ 7</span><span lang="en">Top 40 teams in Vietnam, 7th Harvard HSIL Hackathon</span></a></b>
-              <span><span lang="vi">SentinAI - Mạng lưới cảnh báo dịch sớm phi tập trung (Hub Việt Nam, 04/2026)</span><span lang="en">SentinAI - Decentralized Early Disease Warning System (Vietnam Hub, April 2026)</span></span>
-              <a class="honor-fb" href="https://www.facebook.com/daihocphenikaa/posts/pfbid0zJiu4n6ySu8xm4pLk1YN5pmaA7Mnyy7pN9iUQLtKfKEwN4nBWVVQFjsYgDsRDT5sl" target="_blank" rel="noopener noreferrer"><span lang="vi">Facebook Đại học Phenikaa</span><span lang="en">Phenikaa University on Facebook</span></a>
             </div>
             <div class="honor-item">
               <b><span lang="vi">Học bổng loại Giỏi, kỳ I năm học 2025-2026</span><span lang="en">Very Good-level merit scholarship, Semester I 2025-2026</span></b>
