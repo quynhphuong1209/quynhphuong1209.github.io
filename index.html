@@ -2579,10 +2579,16 @@ dialog::backdrop {
 .timeline-row.found { animation: found 2.4s ease-out; }
 @keyframes found { 0%, 45% { background: var(--accent-soft); } }
 @media (max-width: 560px) { .skill-sky { padding: 18px 16px; } .bubbles { gap: 10px 8px; } .bubble > * { padding: 0 14px; font-size: .9062rem; } .bubbles.picked .bubble:not(.on) { display: none; } .bubbles.picked .bubble.on > * { min-height: 48px; padding: 0 18px; font-size: 1rem; } }
-/* Nền: sáng có sao màu lấp lánh nhẹ; đêm sâu ở chế độ tối */
+/* Nền: sáng là trời chiều có sao màu lấp lánh; đêm sâu ở chế độ tối */
 .wall-photo { inset: -4%; }
-.wall-day { background: linear-gradient(180deg, #F8FAFD 0%, #EEF3FA 100%); }
-:root:not([data-theme="dark"]) :is(#meteorSky, #shapeSky, .sky-tint, .wall-day::before) { visibility: hidden; }
+.wall-day { background: linear-gradient(180deg, #E6EEFB 0%, #F3F1FA 52%, #FCEFE6 100%); }
+/* Hoàng hôn: đậm dần theo cuộn trang (--sun từ 0 đến 1), mặt trời hạ xuống chân trời */
+.wall-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--sun, 0); }
+.wall-day::after { background: radial-gradient(circle at 50% calc(52% + var(--sun, 0) * 22%), rgba(255, 246, 214, .95) 0 5vmin, rgba(255, 214, 150, .6) 11vmin, rgba(255, 190, 140, .28) 34vmin, transparent 66vmin), linear-gradient(180deg, #B3C9F0 0%, #CBC9EC 30%, #EFCBDB 54%, #FDD3B4 72%, #FFE3B8 100%); }
+#sea { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 26%; display: block; transform: translateY(102%); }
+footer, footer * { color: var(--ink); }
+.wall-night::after { background: radial-gradient(110% 46% at 50% 108%, rgba(255, 160, 96, .5), rgba(214, 96, 128, .24) 46%, transparent 76%); }
+:root:not([data-theme="dark"]) :is(#shapeSky, .sky-tint, .wall-day::before) { visibility: hidden; }
 .wall-night { background: radial-gradient(95% 38% at 58% 106%, rgba(120, 92, 130, .42), transparent 74%), linear-gradient(180deg, #04071A 0%, #080E28 38%, #10173A 72%, #1D1F45 100%); }
 .wall-photo::before { content: ""; position: absolute; left: -20%; top: 18%; width: 140%; height: 34%; pointer-events: none; rotate: -24deg; border-radius: 50%; animation: drift 120s ease-in-out infinite alternate; }
 .wall-night::before { background: radial-gradient(closest-side, rgba(146, 164, 214, .15), transparent); }
@@ -2646,6 +2652,7 @@ dialog::backdrop {
 <div class="ios-wallpaper" aria-hidden="true">
   <div class="wall-photo wall-night"></div>
   <div class="wall-photo wall-day"></div>
+  <canvas id="sea"></canvas>
   <div class="wall-scrim"></div>
   <div class="sky-tint"></div>
   <canvas id="starSky"></canvas>
@@ -4411,10 +4418,12 @@ dialog::backdrop {
     }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
     sections.forEach(function (s) { io.observe(s); });
   }
+  var wallpaper = document.querySelector('.ios-wallpaper');
   function onScroll() {
     var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     var prog = Math.max(0, Math.min(1, window.scrollY / docH));
     if (scrollBar) scrollBar.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
+    wallpaper.style.setProperty('--sun', prog.toFixed(3));
     if (window.scrollY >= docH - 40) updateActiveNav('lien-he');
     else if (window.scrollY < 140) updateActiveNav('');
   }
@@ -4862,7 +4871,7 @@ dialog::backdrop {
               spawnMeteor(now, 560 + Math.random() * 360);
             }
           }
-          nextMeteor = now + 1700 + Math.random() * 2100;
+          nextMeteor = now + (dark ? 1700 + Math.random() * 2100 : 3200 + Math.random() * 3200);
         }
 
         var alive = [];
@@ -4891,9 +4900,9 @@ dialog::backdrop {
             grad.addColorStop(0.22, 'rgba(205,228,255,' + (m.peak * fade * 0.65) + ')');
             grad.addColorStop(1, 'rgba(180,210,255,0)');
           } else {
-            grad.addColorStop(0, 'rgba(255,255,255,' + (m.peak * fade * 0.55) + ')');
-            grad.addColorStop(0.3, 'rgba(220,234,255,' + (m.peak * fade * 0.25) + ')');
-            grad.addColorStop(1, 'rgba(220,234,255,0)');
+            grad.addColorStop(0, 'rgba(214,132,30,' + (m.peak * fade * 0.95) + ')');
+            grad.addColorStop(0.3, 'rgba(150,112,226,' + (m.peak * fade * 0.55) + ')');
+            grad.addColorStop(1, 'rgba(96,130,226,0)');
           }
 
           ctx.globalAlpha = 1;
@@ -4907,9 +4916,9 @@ dialog::backdrop {
 
           var haloR = m.width * 5.2;
           var halo = ctx.createRadialGradient(hx, hy, 0, hx, hy, haloR);
-          halo.addColorStop(0, 'rgba(255,255,255,' + (0.9 * fade * modeScale) + ')');
-          halo.addColorStop(0.35, 'rgba(210,232,255,' + (0.35 * fade * modeScale) + ')');
-          halo.addColorStop(1, 'rgba(210,232,255,0)');
+          halo.addColorStop(0, (dark ? 'rgba(255,255,255,' : 'rgba(255,190,80,') + (0.9 * fade * (dark ? 1 : 0.8)) + ')');
+          halo.addColorStop(0.35, (dark ? 'rgba(210,232,255,' : 'rgba(255,190,80,') + (0.35 * fade * (dark ? 1 : 0.8)) + ')');
+          halo.addColorStop(1, dark ? 'rgba(210,232,255,0)' : 'rgba(255,190,80,0)');
           ctx.fillStyle = halo;
           ctx.beginPath();
           ctx.arc(hx, hy, haloR, 0, Math.PI * 2);
@@ -5312,6 +5321,43 @@ dialog::backdrop {
   new MutationObserver(function () { requestAnimationFrame(place); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   place();
+})();
+</script>
+<script id="sea-script">
+/* Mặt biển dâng lên ở nửa cuối trang, vệt nắng (hoặc ánh trăng) lấp lánh trên sóng */
+(function () {
+  var root = document.documentElement, cv = document.getElementById('sea'), c = cv.getContext('2d');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, last = 0, up = 0, G = [];
+  for (var i = 0; i < 90; i++) { var d = Math.random(); G.push({ d: d, x: (Math.random() + Math.random() + Math.random() - 1.5) * (0.1 + d * 0.34), p: Math.random() * 6.3, v: 0.7 + Math.random() * 1.5, w: 0.5 + Math.random() }); }
+  function size() { var k = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * k; cv.height = H * k; c.setTransform(k, 0, 0, k, 0, 0); if (reduced) frame(1500); }
+  function draw(t) {
+    var dark = root.getAttribute('data-theme') === 'dark', sec = t / 1000, g = c.createLinearGradient(0, 0, 0, H);
+    c.clearRect(0, 0, W, H);
+    (dark ? ['#2B3B78', '#142456', '#0A1538'] : ['#C4D3F0', '#94B9E8', '#78A8DF']).forEach(function (k, i) { g.addColorStop(i / 2, k); });
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for (var b = 0; b < 6; b++) { /* các lớp sóng, càng gần càng cao */
+      var y0 = H * (0.1 + 0.9 * Math.pow(b / 6, 1.35)), am = 1.2 + b * 1.5, len = 90 + b * 58;
+      c.beginPath(); c.moveTo(0, H);
+      for (var x = 0; x <= W + 12; x += 12) c.lineTo(x, y0 + Math.sin(x / len + sec * (0.32 + b * 0.05) + b * 1.9) * am + Math.sin(x / (len * 0.43) - sec * 0.4 + b) * am * 0.4);
+      c.lineTo(W, H); c.closePath(); c.fillStyle = dark ? 'rgba(96,136,226,.10)' : 'rgba(62,122,206,.10)'; c.fill();
+    }
+    G.forEach(function (q) {
+      var a = Math.max(0, Math.sin(sec * q.v + q.p)); if (!a) return;
+      var w = (5 + q.d * 26) * q.w; c.globalAlpha = a * (dark ? 0.55 : 0.9); c.fillStyle = dark ? '#C9DAFF' : '#FFF3D2';
+      c.beginPath(); c.ellipse(W / 2 + q.x * W, 4 + q.d * (H - 8), w, 0.7 + q.d * 1.1, 0, 0, 6.3); c.fill();
+    });
+    c.globalAlpha = 1;
+  }
+  function frame(t) {
+    var goal = scrollY / Math.max(1, root.scrollHeight - innerHeight), k = Math.max(0, Math.min(1, (goal - 0.5) / 0.45)); k = k * k * (3 - 2 * k);
+    up += (k - up) * (reduced ? 1 : 0.07); cv.style.transform = 'translateY(' + ((1 - up) * 102).toFixed(2) + '%)';
+    if (up > 0.01) draw(t);
+  }
+  function tick(t) { requestAnimationFrame(tick); if (t - last < 33 || document.hidden || document.querySelector('dialog[open]')) return; last = t; frame(t); }
+  size(); new ResizeObserver(size).observe(cv);
+  if (reduced) { addEventListener('scroll', function () { frame(1500); }, { passive: true }); new MutationObserver(function () { frame(1500); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+  else requestAnimationFrame(tick);
 })();
 </script>
 <script id="star-script">
