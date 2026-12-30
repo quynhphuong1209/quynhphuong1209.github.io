@@ -142,6 +142,16 @@ void main(){
     var glow = n ? step(-0.5, 5, b.alt) * (0.18 + 0.82 * (1 - Math.cos(v.phase)) / 2) : 0;
     return { n: n, t: t, p: window.skyPlace, v: [x, y, glow, v.phase, n ? step(-17, -4, v.sun.alt) : 1 - step(1, 26, v.sun.alt), v.lit[0], v.lit[1]] };
   }
+  /* Mở trang hoặc đổi sáng tối: trăng, mặt trời nhô lên từ mặt biển rồi về đúng vị trí thật; người chọn giảm chuyển động thì đứng yên */
+  var from = 0, side = -1, RISE = 4500;
+  function rise(t, n) {
+    if (reduced || st.v[1] <= 0) return null;
+    if (side !== n) { side = n; from = t; }
+    var p = (t - from) / RISE; if (p >= 1) return null;
+    p = Math.max(0, p); p = p * p * (3 - 2 * p);
+    var x = st.v[0], edge = Math.min(0.86, 0.4725 * innerWidth / Math.max(1, innerHeight)), x0 = Math.min(x, Math.max(-edge, x - 0.2));
+    return [x0 + (x - x0) * p, -0.05 + (st.v[1] + 0.05) * p, 0.3 + 0.7 * p];
+  }
   function draw(t) {
     var n = root.getAttribute('data-theme') === 'dark' ? 1 : 0, k = reduced || !cur ? 1 : 0.06;
     if (!st || st.n !== n || st.p !== window.skyPlace || t - st.t > 5000) st = aim(n, t);
@@ -152,7 +162,8 @@ void main(){
     if (w.storm && !reduced) { if (!nextBolt) nextBolt = t + 5000; if (t > nextBolt) { bolt = 1; nextBolt = t + 9000 + Math.random() * 12000; } } bolt *= 0.9;
     gl.uniform4f(uW, wx[0], wx[1], wx[2], wx[3]); gl.uniform2f(uX, wx[4], bolt * 0.55);
     S = cur[4]; N += (n - N) * k; if (Math.abs(n - N) < 0.004) N = n;
-    gl.uniform2f(uA, cur[0], cur[1]); gl.uniform2f(uQ, cur[2], cur[3]); gl.uniform2f(uK, cur[5], cur[6]);
+    var up = rise(t, n); if (up) { cur[0] = up[0]; cur[1] = up[1]; }
+    gl.uniform2f(uA, cur[0], cur[1]); gl.uniform2f(uQ, cur[2] * (up ? up[2] : 1), cur[3]); gl.uniform2f(uK, cur[5], cur[6]);
     gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, 40 + t / 1000); gl.uniform1f(uS, S); gl.uniform1f(uN, N); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function tick(t) {
