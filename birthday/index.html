@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ngày sinh nhật - Đinh Lê Quỳnh Phương</title>
+<meta name="description" content="Trang sinh nhật của Đinh Lê Quỳnh Phương: khu vườn, bánh kem và năm ngọn nến.">
+<link rel="icon" type="image/png" sizes="64x64" href="../images/icons/favicon-64.png">
+<meta name="theme-color" content="#17302B">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Inter:opsz,wght@14..32,400..700&display=swap&subset=vietnamese">
+<script>
+try { document.documentElement.lang = localStorage.getItem('lang') === 'en' ? 'en' : 'vi'; } catch (e) {}
+</script>
+<style>
+:root { --garden: #17302B; --moss: #2F4F2E; --gown: #FFF1DC; --soft: #D5DCC6; --gold: #E3B65B; --gem: #7FC4D6; --flame: #FFC65C; color-scheme: dark; }
+* { box-sizing: border-box; }
+html[lang="vi"] [lang="en"], html[lang="en"] [lang="vi"] { display: none !important; }
+body { margin: 0; color: var(--gown); background: var(--garden); font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; overflow-x: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2.5px solid var(--gem); outline-offset: 4px; border-radius: 6px; }
+.bar { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 14px clamp(18px, 5vw, 72px); }
+.bar a, .bar button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-weight: 600; text-decoration: none; color: var(--gown); }
+.bar button { min-width: 44px; border: 1px solid rgba(255,241,220,.45); border-radius: 50%; background: rgba(23,48,43,.6); font-size: .875rem; }
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.portrait { position: absolute; inset: 0 0 0 auto; width: 56%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 32%; transition: filter 1.4s ease; }
+.words { position: relative; z-index: 2; padding: 84px 0 48px clamp(18px, 5vw, 72px); max-width: 640px; }
+h1 { margin: 0; font: 400 clamp(4.6rem, 10vw, 8.6rem)/.95 "Imperial Script", cursive; color: var(--gown); }
+.lead { max-width: 30em; margin: 22px 0 0; color: var(--soft); }
+.days { margin: 6px 0 0; color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Năm ngọn nến như trên bàn trong ảnh: chạm để thổi */
+.candles { display: flex; align-items: flex-end; gap: clamp(4px, 1.2vw, 14px); margin: 40px 0 0 -12px; }
+.candle { position: relative; width: 52px; height: calc(var(--h) + 62px); padding: 0; border: 0; background: none; }
+.candle::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 17px; height: var(--h); margin-left: -8.5px; border-radius: 5px 5px 2px 2px; background: linear-gradient(90deg, #D9C6A6, #FFF6E6 38%, #EADABD); }
+.candle::after { content: ""; position: absolute; left: 50%; bottom: var(--h); width: 2px; height: 9px; margin-left: -1px; background: #3A2C1D; }
+.flame { position: absolute; left: 50%; bottom: calc(var(--h) + 5px); width: 18px; height: 38px; margin-left: -9px; border-radius: 50% 50% 46% 46% / 68% 68% 32% 32%; background: radial-gradient(ellipse at 50% 82%, #FFFBEA 0 18%, var(--flame) 48%, #F08A2C 88%); box-shadow: 0 0 26px 9px rgba(255,190,90,.4); transform-origin: 50% 100%; transition: transform .28s ease-in, opacity .28s; }
+.candle:nth-child(2n) .flame { animation-delay: -.7s; } .candle:nth-child(3n) .flame { animation-delay: -1.3s; }
+.smoke { position: absolute; left: 50%; bottom: calc(var(--h) + 8px); width: 6px; height: 34px; margin-left: -3px; border-radius: 6px; background: rgba(255,241,220,.55); filter: blur(4px); opacity: 0; }
+.candle.out .flame { transform: scale(.2, 0) skewX(-30deg); opacity: 0; animation: none; }
+.hint { min-height: 3.2em; margin: 16px 0 0; color: var(--soft); max-width: 30em; }
+.again { min-height: 44px; margin-top: 4px; padding: 0 20px; border: 1px solid var(--gold); border-radius: 999px; background: none; color: var(--gold); font-weight: 600; }
+.again[hidden] { display: none; }
+.done .portrait img { filter: brightness(.82) saturate(.92); }
+@media (prefers-reduced-motion: no-preference) {
+  .flame { animation: flicker 1.9s ease-in-out infinite; }
+  .candle.out .smoke { animation: smoke 1.5s ease-out; }
+}
+@keyframes flicker { 0%, 100% { transform: scale(1) rotate(-1.5deg); } 35% { transform: scale(.93, 1.07) rotate(1.8deg); } 70% { transform: scale(1.04, .95) rotate(-.8deg); } }
+@keyframes smoke { 0% { opacity: .9; transform: none; } 100% { opacity: 0; transform: translate(12px, -58px) scale(2.2, 1.5); } }
+.petal { position: fixed; z-index: 4; top: -30px; left: var(--x); width: var(--s); height: calc(var(--s) * 1.35); border-radius: 80% 10% 70% 20%; background: var(--c); pointer-events: none; animation: fall var(--t) linear var(--d) both; }
+@keyframes fall { to { transform: translate(var(--w), 108vh) rotate(var(--r)); } }
+/* Hai tấm ảnh còn lại, đặt lệch như ảnh dán trong sổ */
+.album { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .8fr); gap: clamp(20px, 5vw, 72px); align-items: start; max-width: 1080px; margin: 0 auto; padding: clamp(56px, 9vw, 120px) clamp(18px, 5vw, 48px); }
+figure { margin: 0; } figure + figure { margin-top: clamp(0px, 11vw, 150px); }
+figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+figcaption { margin-top: 12px; color: var(--soft); max-width: 34em; }
+.home { display: block; width: fit-content; margin: 0 auto; padding: 14px 0 64px; color: var(--gold); font-weight: 600; text-underline-offset: 5px; }
+@media (max-width: 820px) {
+  .hero { display: block; min-height: 0; }
+  .portrait { position: relative; width: 100%; height: 112vw; max-height: 74svh; -webkit-mask-image: linear-gradient(#000 66%, transparent); mask-image: linear-gradient(#000 66%, transparent); }
+  .portrait img { object-position: 62% 42%; }
+  .words { margin-top: -70px; padding: 0 18px 24px; }
+  h1 { font-size: clamp(4.4rem, 22vw, 6.6rem); }
+  .lead { margin-top: 14px; } .candles { margin-top: 28px; }
+  .bar a { padding: 0 16px; border-radius: 999px; background: rgba(23,48,43,.6); }
+}
+@media (max-width: 560px) { .album { grid-template-columns: 1fr; } figure + figure { margin: 0 0 0 22%; } }
+</style>
+</head>
+<body>
+<nav class="bar">
+  <a href="../"><span lang="vi">Về trang chủ</span><span lang="en">Back to home</span></a>
+  <button type="button" id="lang" aria-label="Đổi ngôn ngữ">EN</button>
+</nav>
+<main id="page">
+  <section class="hero">
+    <div class="portrait"><img src="../images/birthday/vuon.webp" width="1200" height="1800" fetchpriority="high" alt="Quỳnh Phương trong váy trắng, ngồi bên bàn bánh kem giữa khu vườn"></div>
+    <div class="words">
+      <h1><span lang="vi">Mười hai tháng chín</span><span lang="en">Twelfth of September</span></h1>
+      <p class="lead"><span lang="vi">Một chương nhỏ trong câu chuyện của mình: váy trắng, khu vườn xanh và chiếc bánh có vương miện.</span><span lang="en">A small chapter of my story: a white gown, a green garden and a cake that wears a crown.</span></p>
+      <p class="days" id="days"></p>
+      <div class="candles" id="candles" role="group" aria-label="Năm ngọn nến"></div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+      <button class="again" id="again" type="button" hidden><span lang="vi">Thắp lại nến</span><span lang="en">Light the candles again</span></button>
+    </div>
+  </section>
+  <section class="album">
+    <figure>
+      <img src="../images/birthday/banh-kem.webp" width="640" height="960" loading="lazy" alt="Quỳnh Phương chống cằm bên chiếc bánh kem đội vương miện nhỏ">
+      <figcaption><span lang="vi">Chiếc bánh kem và chiếc vương miện nhỏ.</span><span lang="en">The cake and its little crown.</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../images/birthday/vuong-mien.webp" width="1012" height="1800" loading="lazy" alt="Vương miện đính đá xanh và kẹp nơ đặt trên nền ren trắng">
+      <figcaption><span lang="vi">Vương miện đá xanh và chiếc kẹp nơ.</span><span lang="en">A blue-stone tiara and a bow clip.</span></figcaption>
+    </figure>
+  </section>
+  <a class="home" href="../#ky-niem"><span lang="vi">Xem tiếp các khoảnh khắc khác</span><span lang="en">See more moments</span></a>
+</main>
+<script>
+(function () {
+  var root = document.documentElement, $ = function (i) { return document.getElementById(i); };
+  var box = $('candles'), hint = $('hint'), again = $('again'), left = 5;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var T = {
+    vi: { start: 'Chạm vào từng ngọn nến để thổi tắt.', some: function (n) { return 'Còn ' + n + ' ngọn nữa.'; }, end: 'Nến tắt hết rồi. Cảm ơn bạn đã thổi nến cùng mình, giờ thì ước một điều nhé.', today: 'Hôm nay là sinh nhật mình.', wait: function (n) { return 'Còn ' + n + ' ngày nữa đến sinh nhật.'; }, candle: 'Thổi ngọn nến ' },
+    en: { start: 'Touch each candle to blow it out.', some: function (n) { return n + ' to go.'; }, end: 'All out. Thank you for blowing out the candles with me. Now make a wish.', today: 'Today is my birthday.', wait: function (n) { return n + (n === 1 ? ' day' : ' days') + ' until my birthday.'; }, candle: 'Blow out candle ' }
+  };
+  function text() {
+    var t = T[root.lang], p = new Date(Date.now() + 7 * 36e5), y = p.getUTCFullYear(), d = Date.UTC(y, p.getUTCMonth(), p.getUTCDate()), b = Date.UTC(y, 8, 12);
+    if (d > b) b = Date.UTC(y + 1, 8, 12);
+    $('days').textContent = d === b ? t.today : t.wait(Math.round((b - d) / 864e5));
+    hint.textContent = left === 5 ? t.start : left ? t.some(left) : t.end;
+    [].forEach.call(box.children, function (c, i) { c.setAttribute('aria-label', t.candle + (i + 1)); });
+    $('lang').textContent = root.lang === 'vi' ? 'EN' : 'VI';
+  }
+  function petals() {
+    if (calm) return;
+    var C = ['#FFF1DC', '#F7DDB9', '#E3B65B', '#7FC4D6', '#FFFFFF'];
+    for (var i = 0; i < 44; i++) {
+      var e = document.createElement('i'), r = Math.random; e.className = 'petal';
+      e.style.cssText = '--x:' + r() * 100 + 'vw;--s:' + (8 + r() * 11) + 'px;--c:' + C[i % 5] + ';--t:' + (4.5 + r() * 4) + 's;--d:' + r() * 2.4 + 's;--w:' + (r() * 240 - 120) + 'px;--r:' + (r() * 900 - 450) + 'deg';
+      e.addEventListener('animationend', function () { this.remove(); }); document.body.appendChild(e);
+    }
+  }
+  [92, 74, 112, 84, 100].forEach(function (h) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'candle'; b.style.setProperty('--h', h + 'px');
+    b.innerHTML = '<span class="flame"></span><span class="smoke"></span>';
+    b.addEventListener('click', function () {
+      if (b.classList.contains('out')) return;
+      b.classList.add('out'); b.setAttribute('aria-disabled', 'true'); left--; text();
+      if (!left) { $('page').classList.add('done'); again.hidden = false; petals(); }
+    });
+    box.appendChild(b);
+  });
+  again.addEventListener('click', function () {
+    [].forEach.call(box.children, function (c) { c.classList.remove('out'); c.removeAttribute('aria-disabled'); });
+    left = 5; $('page').classList.remove('done'); box.firstChild.focus(); again.hidden = true; text();
+  });
+  $('lang').addEventListener('click', function () {
+    root.lang = root.lang === 'vi' ? 'en' : 'vi'; try { localStorage.setItem('lang', root.lang); } catch (e) {} text();
+  });
+  text();
+})();
+</script>
+</body>
+</html>
