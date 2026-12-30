@@ -2146,6 +2146,7 @@ dialog::backdrop {
 
 .sheet-scroll {
   overflow-y: auto;
+  grid-auto-rows: max-content;
   padding: 20px 24px 24px;
   display: grid;
   gap: 16px;
@@ -2596,6 +2597,23 @@ footer, footer * { color: var(--ink); }
 .has-logo > div > .li-logos.more { display: flex; gap: 8px; margin-top: 9px; }
 .has-logo > div > span:not(.li-logos) { display: block; font-size: .875rem; color: var(--muted); margin-top: 2px; }
 @media (max-width: 360px) { .group-item.has-page { grid-template-columns: 76px minmax(0, 1fr); } .paper-abs p { margin-left: -90px; } .paper-body .badge { white-space: normal; } }
+/* Giải thưởng dạng thẻ nhỏ */
+.award-minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.award-minis.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+.award-mini { display: flex; flex-direction: column; gap: 14px; padding: 12px 12px 18px; }
+.award-mini .zoom-btn { aspect-ratio: 16 / 10 !important; flex: none; border: 1px solid var(--glass-outline); }
+.award-mini .award-wide-body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; gap: 9px; padding: 0 8px; }
+.award-mini h3 { font-size: 1.0625rem; line-height: 1.35; } .award-mini p { font-size: .9rem; line-height: 1.55; }
+.award-mini .award-foot { margin-top: auto; }
+.two .award-mini { flex-direction: row; align-items: center; padding: 12px; } .two .award-mini .zoom-btn { width: 44%; aspect-ratio: 4 / 3 !important; }
+.more-src { flex-basis: 100%; font-size: .9rem; } .more-src summary { width: fit-content; cursor: pointer; color: var(--accent-text); font-weight: 600; padding: 4px 0; } .more-src a { display: block; padding: 5px 0; }
+.project-body .result { padding: 9px 13px; border-radius: 13px; background: var(--seg-track); color: var(--ink); font-size: .9rem; line-height: 1.5; } .result b { color: var(--accent-text); font-weight: 650; margin-right: 4px; }
+@media (max-width: 860px) {
+  .award-minis, .award-minis.two { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .more-src summary, .more-src a { min-height: 44px; display: flex; align-items: center; }
+}
+@media (min-width: 561px) and (max-width: 860px) { .award-mini { flex-direction: row; align-items: center; padding: 12px; } .award-mini .zoom-btn { width: 40%; aspect-ratio: 4 / 3 !important; } }
+@media (max-width: 560px) { .two .award-mini { flex-direction: column; align-items: stretch; padding: 12px 12px 18px; } .two .award-mini .zoom-btn { width: 100%; aspect-ratio: 16 / 10 !important; } }
 /* Màn hình lớn và TV: phóng cả nội dung theo cỡ màn hình */
 :root { --z: 1; }
 @media (min-width: 1880px) and (min-height: 900px) { :root { --z: 1.15; } }
@@ -2963,6 +2981,7 @@ footer, footer * { color: var(--ink); }
               <span lang="en">Rehab AI Monitor: remote rehabilitation monitoring</span>
             </h3>
             <p><span lang="vi">Quay bài tập bằng điện thoại, AI đo góc vai, bác sĩ xem lại từ xa.</span><span lang="en">Record on a phone, AI measures shoulder angles, clinicians review remotely.</span></p>
+            <p class="result"><b><span lang="vi">Kết quả</span><span lang="en">Results</span></b> <span lang="vi">Giải Nhất cấp trường và giải Nhất ngành Y tế 2026, hai bài báo hội nghị quốc tế.</span><span lang="en">University and national health sector First Prizes in 2026, two international conference papers.</span></p>
             <div class="tag-list">
               <span class="tag">Computer Vision</span>
               <span class="tag">Web</span>
@@ -2982,8 +3001,8 @@ footer, footer * { color: var(--ink); }
 
         <article class="card project-card">
           <div class="project-visual">
-            <button class="zoom-btn" type="button" aria-label="Phóng to ảnh giao diện VaccineNLP" data-cap-vi="Giao diện VaccineNLP" data-cap-en="VaccineNLP interface">
-              <img src="images/sp-vaccine-chinh-thuc.jpg" width="1541" height="963" loading="lazy" alt="Giao diện VaccineNLP">
+            <button class="zoom-btn" type="button" aria-label="Phóng to ảnh VaccineNLP đang phân tích bình luận" data-cap-vi="VaccineNLP đang phân tích bình luận về vaccine (Hình 4, bài báo EAI FISAT 2026)" data-cap-en="VaccineNLP analyzing comments about vaccines (Fig. 4, EAI FISAT 2026 paper)">
+              <img src="images/sp-vaccine-ket-qua.webp" width="1286" height="764" loading="lazy" alt="Giao diện VaccineNLP">
             </button>
           </div>
           <div class="project-body">
@@ -2996,6 +3015,7 @@ footer, footer * { color: var(--ink); }
               <span lang="en">VaccineNLP: detecting vaccine misinformation</span>
             </h3>
             <p><span lang="vi">PhoBERT phân loại, Gemma giải thích. Cùng Kim Mạnh Hưng.</span><span lang="en">PhoBERT classifies, Gemma explains. With Kim Manh Hung.</span></p>
+            <p class="result"><b><span lang="vi">Kết quả</span><span lang="en">Results</span></b> <span lang="vi">Bài báo tại EAI FISAT 2026, giải Ba cấp trường và giải Khuyến khích ngành Y tế 2026.</span><span lang="en">Paper at EAI FISAT 2026, university Third Prize and national health sector Consolation Prize in 2026.</span></p>
             <div class="tag-list">
               <span class="tag">NLP</span>
               <span class="tag">Explainable AI</span>
@@ -3608,14 +3628,15 @@ footer, footer * { color: var(--ink); }
         </article>
       </div>
 
-      <article class="card award-wide">
+      <div class="award-minis">
+      <article class="card award-mini">
         <button class="zoom-btn" type="button" aria-label="Phóng to ảnh trao phần thưởng của Bộ Y tế tại lễ 20/11/2026" data-cap-vi="Trao phần thưởng cho nhóm sinh viên trên sân khấu lễ 20/11/2026 tại Trường Đại học Y tế công cộng" data-cap-en="Ministry of Health award ceremony at HUPH, 20 November 2026">
           <img src="images/khen-thuong-2011.jpg" width="1800" height="1200" loading="lazy" style="object-position:50% 35%" alt="Trao phần thưởng cho nhóm sinh viên trên sân khấu lễ 20/11/2026 tại Trường Đại học Y tế công cộng">
         </button>
         <div class="award-wide-body">
-          <span class="fig-cap" style="margin-top:0"><span lang="vi">Lễ 20/11/2026 tại Trường Đại học Y tế công cộng. Ảnh: nhà trường.</span><span lang="en">Ceremony at HUPH, 20 November 2026. Photo: HUPH.</span></span>
+          <span class="badge badge-amber"><span lang="vi">Phần thưởng, 2026</span><span lang="en">Reward, 2026</span></span>
           <h3><span lang="vi">Phần thưởng của Bộ Y tế cho nhóm sinh viên đạt giải cao</span><span lang="en">Ministry of Health reward for the prize-winning student team</span></h3>
-          <p><span lang="vi">TS. Nguyễn Ngô Quang, Cục trưởng Cục Khoa học Công nghệ và Đào tạo, trao thưởng.</span><span lang="en">Presented by Dr. Nguyen Ngo Quang, Director of the Administration of Science, Technology and Training.</span></p>
+          <p><span lang="vi">TS. Nguyễn Ngô Quang, Cục trưởng Cục Khoa học Công nghệ và Đào tạo, trao tại lễ 20/11/2026. Ảnh: nhà trường.</span><span lang="en">Presented by Dr. Nguyen Ngo Quang, Director of the Administration of Science, Technology and Training, 20 November 2026. Photo: HUPH.</span></p>
           <div class="award-foot">
             <a class="link-ext" href="https://huph.edu.vn/post/truong-dai-hoc-y-te-cong-cong-long-trong-to-chuc-le-ky-niem-44-nam-ngay-nha-giao-viet-nam-2011" target="_blank" rel="noopener noreferrer">
               <span lang="vi">Đọc bài viết của nhà trường</span><span lang="en">Read the HUPH article</span>
@@ -3624,8 +3645,7 @@ footer, footer * { color: var(--ink); }
           </div>
         </div>
       </article>
-
-      <article class="card award-wide">
+      <article class="card award-mini">
         <button class="zoom-btn" type="button" aria-label="Phóng to ảnh đội thi tại Harvard HSIL Hackathon 2026" data-cap-vi="Đội thi trên sân khấu Harvard HSIL Hackathon, Vietnam Hub, 04/2026" data-cap-en="The team on stage at the Harvard HSIL Hackathon, Vietnam Hub, April 2026">
           <img src="images/hackathon-hsil.jpg" width="1000" height="572" loading="lazy" alt="Đội thi tại Harvard HSIL Hackathon 2026">
         </button>
@@ -3635,15 +3655,16 @@ footer, footer * { color: var(--ink); }
           <p><span lang="vi">Chủ đề Building High-Value Health Systems: Leveraging AI. Đại học Phenikaa, Hà Nội, 10 đến 11/04/2026. Dự án SentinAI: Mạng lưới cảnh báo dịch sớm phi tập trung.</span><span lang="en">Theme: Building High-Value Health Systems: Leveraging AI. Phenikaa University, Hanoi, 10 to 11 April 2026. Project SentinAI: Decentralized Early Disease Warning System.</span></p>
           <div class="award-foot">
             <a class="link-ext" href="https://vietnamnews.vn/society/1779207/hsil-global-hackathon-2026-kicks-off-vietnamese-participants-to-design-healthcare-solutions.html" target="_blank" rel="noopener noreferrer"><span lang="vi">Bài viết của Vietnam News</span><span lang="en">Vietnam News article</span></a>
+            <details class="more-src"><summary><span lang="vi">Thêm 4 nguồn</span><span lang="en">4 more sources</span></summary>
             <a class="link-ext" href="https://giaoducthoidai.vn/hsil-global-hackathon-2026-phep-thu-cho-he-sinh-thai-kien-tao-phenikaa-post774657.html" target="_blank" rel="noopener noreferrer"><span lang="vi">Báo Giáo dục và Thời đại</span><span lang="en">Giao duc va Thoi dai</span></a>
             <a class="link-ext" href="https://laodong.vn/ldt/dao-tao/san-choi-toan-cau-cho-nguoi-viet-tim-giai-phap-ai-phat-trien-he-thong-y-te-1662735.ldo" target="_blank" rel="noopener noreferrer"><span lang="vi">Báo Lao Động</span><span lang="en">Lao Dong</span></a>
             <a class="link-ext" href="https://hsph.harvard.edu/research/health-systems-innovation-lab/work/hsil-hackathon-2026-building-high-value-health-systems-leveraging-ai/" target="_blank" rel="noopener noreferrer"><span lang="vi">Trang Harvard</span><span lang="en">Harvard event page</span></a>
             <a class="link-ext" href="https://www.facebook.com/daihocphenikaa/posts/pfbid0zJiu4n6ySu8xm4pLk1YN5pmaA7Mnyy7pN9iUQLtKfKEwN4nBWVVQFjsYgDsRDT5sl" target="_blank" rel="noopener noreferrer"><span lang="vi">Facebook Đại học Phenikaa</span><span lang="en">Phenikaa University on Facebook</span></a>
+            </details>
           </div>
         </div>
       </article>
-
-      <article class="card award-wide">
+      <article class="card award-mini">
         <button class="zoom-btn" type="button" aria-label="Phóng to ảnh team Hackathon NGY 2023" data-cap-vi="Team tại lễ trao chứng nhận NGƯỚC, Đại sứ quán Hoa Kỳ, Hà Nội, 2023" data-cap-en="The team at the NGUOC certificate ceremony, U.S. Embassy, Hanoi, 2023">
           <img src="images/travel/nguoc-team.jpg" width="1365" height="910" loading="lazy" alt="Team Hackathon NGY 2023 cầm chứng nhận tại Đại sứ quán Hoa Kỳ">
         </button>
@@ -3656,6 +3677,7 @@ footer, footer * { color: var(--ink); }
           </div>
         </div>
       </article>
+      </div>
 
       <h3 class="sub-heading"><span lang="vi">Học bổng và giải học thuật khác</span><span lang="en">Scholarships and other academic honors</span></h3>
       <div class="card honors-card" id="honorsList">
@@ -3712,7 +3734,8 @@ footer, footer * { color: var(--ink); }
       <div class="more-row fold-row" hidden><button class="btn btn-secondary" id="toggleHonors" type="button" aria-expanded="false" aria-controls="honorsList"><span class="p-more"><span lang="vi">Xem thêm 3 mục từ 2025 về trước</span><span lang="en">Show 3 more from 2025 and earlier</span></span><span class="p-less" hidden><span lang="vi">Thu gọn</span><span lang="en">Show less</span></span></button></div>
 
       <h3 class="sub-heading"><span lang="vi">Thể thao và ngoại khóa</span><span lang="en">Sports and activities</span></h3>
-      <article class="card award-wide">
+      <div class="award-minis two">
+      <article class="card award-mini">
         <button class="zoom-btn" type="button" style="aspect-ratio:4/3" aria-label="Phóng to ảnh tình nguyện viên A80" data-cap-vi="Cùng các bạn tình nguyện viên A80 dịp Quốc khánh 2/9/2025" data-cap-en="With fellow A80 volunteers for National Day, 2 September 2025">
           <img src="images/tinh-nguyen-a80.webp" width="960" height="959" loading="lazy" style="object-position:50% 60%" alt="Quỳnh Phương cùng các bạn tình nguyện viên A80">
         </button>
@@ -3722,7 +3745,7 @@ footer, footer * { color: var(--ink); }
           <p><span lang="vi">Giấy khen của Đoàn Thanh niên Trường Đại học Y tế công cộng, 09/2025.</span><span lang="en">Commended by the HUPH Youth Union, September 2025.</span></p>
         </div>
       </article>
-      <article class="card award-wide">
+      <article class="card award-mini">
         <button class="zoom-btn" type="button" style="aspect-ratio:4/3" aria-label="Phóng to ảnh đội bóng rổ Junsport 2018" data-cap-vi="Đội bóng rổ nhận huy chương, Giải bóng rổ học viên Junsport, 22/07/2018" data-cap-en="The basketball team with their medals, Junsport student tournament, 22 July 2018">
           <img src="images/bong-ro-junsport-2018.webp" width="960" height="720" loading="lazy" alt="Đội bóng rổ nhận huy chương tại Giải bóng rổ học viên Junsport 2018">
         </button>
@@ -3732,6 +3755,7 @@ footer, footer * { color: var(--ink); }
           <p><span lang="vi">Ngày 22/07/2018.</span><span lang="en">22 July 2018.</span></p>
         </div>
       </article>
+      </div>
       <div class="card honors-card" style="margin-top:20px">
         <div class="honor-row">
           <div class="honor-year">2017</div>
@@ -4200,7 +4224,7 @@ footer, footer * { color: var(--ink); }
 </template>
 
 <template id="d2">
-  <div class="sheet-media"><img src="images/sp-vaccine-chinh-thuc.jpg" width="1541" height="963" alt="Giao diện VaccineNLP"></div>
+  <div class="sheet-media"><img src="images/sp-vaccine-phan-tich.webp" width="1000" height="672" alt="Giao diện VaccineNLP"></div>
   <h3 id="sh"><span lang="vi">VaccineNLP: phát hiện thông tin sai lệch về vaccine</span><span lang="en">VaccineNLP: detecting vaccine misinformation</span></h3>
   <dl class="spec">
     <dt><span lang="vi">Vấn đề</span><span lang="en">Problem</span></dt><dd><span lang="vi">Thông tin sai lệch về vaccine lan trên mạng xã hội và khó kiểm chứng thủ công.</span><span lang="en">Vaccine misinformation spreads on social media and is hard to check by hand.</span></dd>
@@ -4550,7 +4574,7 @@ footer, footer * { color: var(--ink); }
   onScroll();
 
   /* Choreographed Scroll Reveals & Animated Counters */
-  var revealSel = '.metric-item, .bio-card, .news-card, .project-card, .mini-project, .group-card, .timeline-card, .award-card, .award-wide, .honors-card, .edu-feature, .skill-sky, .list-card, .gallery-item, .contact-card';
+  var revealSel = '.metric-item, .bio-card, .news-card, .project-card, .mini-project, .group-card, .timeline-card, .award-card, .award-mini, .honors-card, .edu-feature, .skill-sky, .list-card, .gallery-item, .contact-card';
   var revealItems = all(revealSel);
   function animateCount(el) {
     if (el.dataset.counted) return;
