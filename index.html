@@ -2578,6 +2578,16 @@ footer, footer * { color: var(--ink); }
 .edu-grid .edu-feature { grid-template-columns: 1fr; gap: 14px; align-content: start; } .edu-grid .edu-details { padding: 0 6px 4px; } .edu-grid .edu-item { padding-bottom: 0; border-bottom: 0; }
 @media (max-width: 860px) { .edu-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+/* Màn hình rộng: dãn trang ra hai bên, tên và ảnh đầu trang lớn hơn */
+@media (min-width: 1200px) {
+  :root { --max-w: clamp(1120px, 90vw, 1360px); }
+  .hero { padding-top: clamp(40px, 7vh, 84px); }
+  .hero-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); }
+  .hero-copy { gap: 24px; }
+  .hero-copy h1 { font-size: clamp(3.9rem, 5.6vw, 5.25rem); }
+  .hero-role { font-size: clamp(1.4rem, 1.8vw, 1.65rem); }
+  .hero-media { max-width: clamp(380px, 31vw, 460px); }
+}
 /* Poster vuông trong khung ngang: hiện trọn ảnh, nền mờ lấy từ chính poster */
 .poster-fit { position: relative; }
 .poster-fit::before { content: ""; position: absolute; inset: -24px; background: url(images/truyen-thong-nohs.webp) center / cover; filter: blur(16px) saturate(1.1); }
