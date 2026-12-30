@@ -2578,6 +2578,10 @@ footer, footer * { color: var(--ink); }
 .edu-grid .edu-feature { grid-template-columns: 1fr; gap: 14px; align-content: start; } .edu-grid .edu-details { padding: 0 6px 4px; } .edu-grid .edu-item { padding-bottom: 0; border-bottom: 0; }
 @media (max-width: 860px) { .edu-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+/* Poster vuông trong khung ngang: hiện trọn ảnh, nền mờ lấy từ chính poster */
+.poster-fit { position: relative; }
+.poster-fit::before { content: ""; position: absolute; inset: -24px; background: url(images/truyen-thong-nohs.webp) center / cover; filter: blur(16px) saturate(1.1); }
+.poster-fit img { position: relative; object-fit: contain; }
 .wall-night::after { background: radial-gradient(110% 46% at 50% 108%, rgba(255, 160, 96, .5), rgba(214, 96, 128, .24) 46%, transparent 76%); }
 :root:not([data-theme="dark"]) :is(#shapeSky, .sky-tint, .wall-day::before) { visibility: hidden; }
 .wall-night { background: radial-gradient(95% 38% at 58% 106%, rgba(120, 92, 130, .42), transparent 74%), linear-gradient(180deg, #04071A 0%, #080E28 38%, #10173A 72%, #1D1F45 100%); }
@@ -3739,8 +3743,8 @@ footer, footer * { color: var(--ink); }
           <a class="link-ext" href="https://www.facebook.com/story.php?story_fbid=1014075271259228&amp;id=100079702920678" target="_blank" rel="noopener noreferrer"><span lang="vi">Đọc bài trên Facebook HUPH</span><span lang="en">Read on HUPH Facebook</span></a>
         </article>
         <article class="card press-card">
-          <button class="zoom-btn" type="button" aria-label="Phóng to ảnh: Chia sẻ về các phiên SCOPH tại August Meeting 2026. Ảnh: NOHS / IFMSA Vietnam" data-cap-vi="Chia sẻ về các phiên SCOPH tại August Meeting 2026. Ảnh: NOHS / IFMSA Vietnam" data-cap-en="Reflections on the SCOPH sessions at August Meeting 2026. Image: NOHS / IFMSA Vietnam">
-            <img src="images/truyen-thong-nohs.webp" width="1003" height="1004" loading="lazy" style="object-position:50% 100%" alt="Chia sẻ về các phiên SCOPH tại August Meeting 2026. Ảnh: NOHS / IFMSA Vietnam">
+          <button class="zoom-btn poster-fit" type="button" aria-label="Phóng to ảnh: Chia sẻ về các phiên SCOPH tại August Meeting 2026. Ảnh: NOHS / IFMSA Vietnam" data-cap-vi="Chia sẻ về các phiên SCOPH tại August Meeting 2026. Ảnh: NOHS / IFMSA Vietnam" data-cap-en="Reflections on the SCOPH sessions at August Meeting 2026. Image: NOHS / IFMSA Vietnam">
+            <img src="images/truyen-thong-nohs.webp" width="1003" height="1004" loading="lazy" alt="Chia sẻ về các phiên SCOPH tại August Meeting 2026. Ảnh: NOHS / IFMSA Vietnam">
           </button>
           <span class="fig-cap" style="margin-top:0"><span lang="vi">NOHS / IFMSA Vietnam, 15/08/2026</span><span lang="en">NOHS / IFMSA Vietnam, 15 August 2026</span></span>
           <h4><span lang="vi">Chia sẻ về IFMSA August Meeting 2026</span><span lang="en">Reflections on the IFMSA August Meeting 2026</span></h4>
