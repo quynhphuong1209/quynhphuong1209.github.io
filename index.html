@@ -2700,6 +2700,38 @@ footer, footer * { color: var(--ink); }
 .spec dt { font-weight: 650; color: var(--ink); }
 .spec dd { color: var(--muted); }
 @media (max-width: 560px) { .spec { grid-template-columns: minmax(0, 1fr); } .spec dt { padding-bottom: 0; } .spec dd { border-top: 0; padding-top: 2px; } }
+/* Thanh điều hướng là một khối duy nhất: mở hồ sơ hoặc menu thì chính thanh nở ra để chứa */
+.nav-dock { background: none; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; isolation: isolate; }
+.nav-dock::before { content: ""; position: absolute; z-index: -1; inset: -1px -1px calc(-1px - var(--grow, 0px)); border-radius: 30px; background: var(--glass-strong); -webkit-backdrop-filter: blur(32px) saturate(200%); backdrop-filter: blur(32px) saturate(200%); border: 1px solid var(--glass-border); box-shadow: var(--popover-shadow); transition: bottom .42s var(--spring-smooth), background-color .25s ease; }
+.nav-dock.grown::before { background: var(--island); transition: bottom .72s var(--spring-bounce), background-color .25s ease; }
+:root { --island: rgba(250, 251, 255, .94); }
+:root[data-theme="dark"] { --island: rgba(20, 26, 50, .94); }
+.nav-dock.grown .nav-progress { opacity: 0; }
+.nav-progress { transition: opacity .25s ease; }
+.profile-card, .mobile-drawer { top: 58px; background: none; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transform: translateY(-14px) scale(.96); transform-origin: 50% 0; transition: opacity .16s ease, transform .3s var(--spring-smooth), filter .16s ease; }
+.profile-card { left: 0; right: 0; margin-inline: auto; width: min(calc(100% - 2 * clamp(12px, 3vw, 24px)), 440px); }
+.profile-card.is-open, .mobile-drawer.open { transform: none; transition: opacity .34s ease .1s, transform .7s var(--spring-bounce) .04s, filter .34s ease .1s; }
+@media (min-width: 560px) { .nav-dock.island { width: 440px; } }
+@media (min-width: 1101px) {
+  .nav-dock.island .nav-links a { max-width: 0; padding-inline: 0; opacity: 0; visibility: hidden; }
+  .nav-dock.island .nav-blob { opacity: 0 !important; }
+}
+/* Bấm tên mục: chữ trên thanh bay xuống và lớn thành tiêu đề của phần đó */
+::view-transition-group(chapter) { z-index: 40; animation-duration: .72s; }
+::view-transition-old(chapter), ::view-transition-new(chapter) { width: auto; height: 100%; }
+.section-head h2 > span { width: fit-content; }
+/* Danh sách thu gọn: cả thẻ co giãn theo nội dung */
+::view-transition-old(fold), ::view-transition-new(fold) { width: 100%; height: 100%; object-fit: none; object-position: 0 0; overflow: clip; border-radius: var(--radius-card); }
+/* Ảnh nở từ hình giọt nước thành khung đầy đủ theo tay cuộn */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* overflow: hidden tạo vùng cuộn riêng làm mất mốc cuộn của trang, nên dùng clip */
+    :is(.project-card, .mini-project, .award-card, .award-mini, .press-card, .story-card), :is(.project-card, .mini-project, .award-card, .award-mini, .press-card) .zoom-btn { overflow: clip; }
+    :is(.project-card, .mini-project, .award-card, .award-mini, .press-card) .zoom-btn:not(.poster-fit) { background: none; }
+    :is(.project-card, .mini-project, .award-card, .award-mini, .press-card) .zoom-btn:not(.poster-fit) img, .story-card img { animation: bloom linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+  }
+}
+@keyframes bloom { from { clip-path: inset(16% 24% round 130px 40px 130px 40px); } to { clip-path: inset(0% 0% round 18px 18px 18px 18px); } }
 </style>
 </head>
 <body>
@@ -4510,15 +4542,26 @@ footer, footer * { color: var(--ink); }
   var menuBtn = $('menuToggle');
   var drawer = $('mobileDrawer');
 
+  /* Thanh nở ra đúng bằng chiều cao phần đang mở */
+  var dockEl = document.querySelector('.nav-dock');
+  function growDock() {
+    var p = profileCard.classList.contains('is-open'), d = drawer.classList.contains('open');
+    dockEl.style.setProperty('--grow', (p ? profileCard.offsetHeight : d ? drawer.offsetHeight : 0) + 'px');
+    dockEl.classList.toggle('grown', p || d);
+    dockEl.classList.toggle('island', p);
+  }
+  window.addEventListener('resize', growDock);
   function setProfile(open) {
     profileCard.classList.toggle('is-open', open);
     profileCard.inert = !open;
     profileBtn.setAttribute('aria-expanded', String(open));
+    growDock();
   }
   function setDrawer(open) {
     drawer.classList.toggle('open', open);
     drawer.inert = !open;
     menuBtn.setAttribute('aria-expanded', String(open));
+    growDock();
   }
 
   profileBtn.addEventListener('click', function (e) {
@@ -4533,8 +4576,30 @@ footer, footer * { color: var(--ink); }
     setProfile(false);
     setDrawer(open);
   });
-  drawer.addEventListener('click', function (e) {
-    if (e.target.closest('a')) setDrawer(false);
+  /* Tên mục trên thanh biến thành tiêu đề của phần được chọn */
+  function shown(el) {
+    return el && (Array.prototype.filter.call(el.querySelectorAll('span[lang]'), function (x) { return x.offsetWidth; })[0] || null);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.nav-links a, .mobile-drawer a, .metric-item, .hero-actions a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var hash = a.getAttribute('href'), sec = document.querySelector(hash);
+    if (!sec) return;
+    if (reduced || !document.startViewTransition) { setDrawer(false); return; }
+    e.preventDefault();
+    var from = shown(a), to = shown(sec.querySelector('.section-head h2, h2'));
+    if (from && to) from.style.viewTransitionName = 'chapter';
+    morph(function () {
+      if (from) from.style.viewTransitionName = '';
+      setDrawer(false);
+      root.style.scrollBehavior = 'auto';
+      if (location.hash !== hash) location.hash = hash;
+      sec.scrollIntoView();
+      if (from && to) to.style.viewTransitionName = 'chapter';
+    }).then(function () {
+      root.style.scrollBehavior = '';
+      if (to) to.style.viewTransitionName = '';
+    });
   });
   document.addEventListener('click', function (e) {
     if (profileCard.classList.contains('is-open') && !profileCard.contains(e.target) && !profileBtn.contains(e.target)) {
@@ -5075,9 +5140,12 @@ footer, footer * { color: var(--ink); }
     }
     b.parentNode.hidden = false; set(false);
     b.addEventListener('click', function () {
-      var open = list.classList.contains('folded');
-      set(open);
-      if (!open) b.scrollIntoView({ block: 'center', behavior: 'instant' });
+      var open = list.classList.contains('folded'), box = list.closest('.card') || list;
+      function go() { set(open); if (!open) b.scrollIntoView({ block: 'center', behavior: 'instant' }); }
+      if (reduced || !document.startViewTransition) { go(); return; }
+      box.style.viewTransitionName = 'fold';
+      var vt = document.startViewTransition(go); vt.ready.catch(function () {});
+      vt.finished.catch(function () {}).then(function () { box.style.viewTransitionName = ''; });
     });
     return set;
   }
