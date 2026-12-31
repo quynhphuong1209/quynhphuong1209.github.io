@@ -2732,6 +2732,8 @@ footer, footer * { color: var(--ink); }
   }
 }
 @keyframes bloom { from { clip-path: inset(16% 24% round 130px 40px 130px 40px); } to { clip-path: inset(0% 0% round 18px 18px 18px 18px); } }
+/* Ảnh chưa về thì hiện nền màu thay vì để trống */
+.zoom-btn img, .story-card img { background: linear-gradient(135deg, var(--accent-soft), var(--indigo-soft)), var(--seg-track); }
 </style>
 </head>
 <body>
@@ -2864,7 +2866,7 @@ footer, footer * { color: var(--ink); }
         <figure class="hero-media">
           <div class="hero-portrait-frame">
             <button class="zoom-btn hero-portrait" type="button" aria-label="Phóng to ảnh chân dung Đinh Lê Quỳnh Phương" data-cap-vi="Đinh Lê Quỳnh Phương trong lễ tốt nghiệp" data-cap-en="Dinh Le Quynh Phuong at graduation">
-              <img src="images/chan-dung.jpg" width="2048" height="1365" alt="Đinh Lê Quỳnh Phương trong lễ tốt nghiệp">
+              <img fetchpriority="high" src="images/nho/chan-dung.webp" data-full="images/chan-dung.jpg" width="2048" height="1365" alt="Đinh Lê Quỳnh Phương trong lễ tốt nghiệp">
             </button>
           </div>
           <figcaption class="hero-caption">
@@ -2939,7 +2941,7 @@ footer, footer * { color: var(--ink); }
 
           <figure class="about-photo">
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh: Làm việc nhóm tại Harvard HSIL Hackathon, 04/2026">
-              <img src="images/lam-viec-hsil.jpg" width="1000" height="617" loading="lazy" alt="Làm việc nhóm tại Harvard HSIL Hackathon, 04/2026">
+              <img src="images/nho/lam-viec-hsil.webp" data-full="images/lam-viec-hsil.jpg" width="1000" height="617" loading="lazy" alt="Làm việc nhóm tại Harvard HSIL Hackathon, 04/2026">
             </button>
             <figcaption class="fig-cap">
               <span lang="vi">Làm việc nhóm tại Harvard Health Systems Innovation Lab (HSIL) Hackathon, 04/2026</span>
@@ -3003,7 +3005,7 @@ footer, footer * { color: var(--ink); }
         <article class="card project-card">
           <div class="project-visual">
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh giao diện Rehab AI Monitor" data-cap-vi="Giao diện Rehab AI Monitor" data-cap-en="Rehab AI Monitor interface">
-              <img src="images/sp-rehab.jpg" width="812" height="552" loading="lazy" alt="Giao diện Rehab AI Monitor">
+              <img src="images/nho/sp-rehab.webp" data-full="images/sp-rehab.jpg" width="812" height="552" loading="lazy" alt="Giao diện Rehab AI Monitor">
             </button>
           </div>
           <div class="project-body">
@@ -3037,7 +3039,7 @@ footer, footer * { color: var(--ink); }
         <article class="card project-card">
           <div class="project-visual">
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh VaccineNLP đang phân tích bình luận" data-cap-vi="VaccineNLP đang phân tích bình luận về vaccine (Hình 4, bài báo EAI FISAT 2026)" data-cap-en="VaccineNLP analyzing comments about vaccines (Fig. 4, EAI FISAT 2026 paper)">
-              <img src="images/sp-vaccine-ket-qua.webp" width="1286" height="764" loading="lazy" alt="Giao diện VaccineNLP">
+              <img src="images/nho/sp-vaccine-ket-qua.webp" data-full="images/sp-vaccine-ket-qua.webp" width="1286" height="764" loading="lazy" alt="Giao diện VaccineNLP">
             </button>
           </div>
           <div class="project-body">
@@ -3200,7 +3202,7 @@ footer, footer * { color: var(--ink); }
         <article class="card project-card model-card">
           <div class="project-visual">
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh giao diện RehabMotion Playground" data-cap-vi="Giao diện RehabMotion Playground" data-cap-en="RehabMotion Playground interface">
-              <img src="images/sp-motion.jpg" width="1280" height="800" loading="lazy" alt="Giao diện RehabMotion Playground">
+              <img src="images/nho/sp-motion.webp" data-full="images/sp-motion.jpg" width="1280" height="800" loading="lazy" alt="Giao diện RehabMotion Playground">
             </button>
           </div>
           <div class="project-body">
@@ -3298,7 +3300,7 @@ footer, footer * { color: var(--ink); }
       <div class="card group-card">
         <article class="group-item has-page">
           <button class="zoom-btn paper-page" type="button" aria-label="Xem tóm tắt bài báo ICTA 2026" data-cap-vi="Tóm tắt bài báo ICTA 2026 (bản thảo của tác giả)" data-cap-en="Abstract of the ICTA 2026 paper (author manuscript)">
-            <img src="images/papers/icta-2026-tom-tat.jpg" width="1318" height="1926" loading="lazy" alt="Tóm tắt bài báo ICTA 2026">
+            <img src="images/nho/papers/icta-2026-tom-tat.webp" data-full="images/papers/icta-2026-tom-tat.jpg" width="1318" height="1926" loading="lazy" alt="Tóm tắt bài báo ICTA 2026">
           </button>
           <div class="paper-body">
           <div class="pub-top">
@@ -3323,7 +3325,7 @@ footer, footer * { color: var(--ink); }
 
         <article class="group-item has-page">
           <button class="zoom-btn paper-page" type="button" aria-label="Xem tóm tắt bài báo EAI FISAT 2026" data-cap-vi="Tóm tắt bài báo EAI FISAT 2026 (bản thảo của tác giả)" data-cap-en="Abstract of the EAI FISAT 2026 paper (author manuscript)">
-            <img src="images/papers/fisat-risk-aware-tom-tat.jpg" width="1318" height="1926" loading="lazy" alt="Tóm tắt bài báo EAI FISAT 2026">
+            <img src="images/nho/papers/fisat-risk-aware-tom-tat.webp" data-full="images/papers/fisat-risk-aware-tom-tat.jpg" width="1318" height="1926" loading="lazy" alt="Tóm tắt bài báo EAI FISAT 2026">
           </button>
           <div class="paper-body">
           <div class="pub-top">
@@ -3347,7 +3349,7 @@ footer, footer * { color: var(--ink); }
 
         <article class="group-item has-page">
           <button class="zoom-btn paper-page" type="button" aria-label="Xem tóm tắt bài báo VaccineNLP, EAI FISAT 2026" data-cap-vi="Tóm tắt bài báo VaccineNLP, EAI FISAT 2026 (bản thảo của tác giả)" data-cap-en="Abstract of the VaccineNLP, EAI FISAT 2026 paper (author manuscript)">
-            <img src="images/papers/fisat-vaccinenlp-tom-tat.jpg" width="1318" height="1926" loading="lazy" alt="Tóm tắt bài báo VaccineNLP, EAI FISAT 2026">
+            <img src="images/nho/papers/fisat-vaccinenlp-tom-tat.webp" data-full="images/papers/fisat-vaccinenlp-tom-tat.jpg" width="1318" height="1926" loading="lazy" alt="Tóm tắt bài báo VaccineNLP, EAI FISAT 2026">
           </button>
           <div class="paper-body">
           <div class="pub-top">
@@ -3374,7 +3376,7 @@ footer, footer * { color: var(--ink); }
       <div class="card group-card">
         <article class="group-item has-page">
           <button class="zoom-btn paper-page" type="button" aria-label="Xem trang 193 kỷ yếu hội nghị ngành Y tế 2026" data-cap-vi="Kỷ yếu Hội nghị tuổi trẻ ngành Y tế lần thứ XXIII, trang 193" data-cap-en="Proceedings of the 23rd national health sector youth conference, page 193">
-            <img src="images/papers/ky-yeu-xxiii-tr193.jpg" width="1341" height="1902" loading="lazy" alt="Trang 193 kỷ yếu hội nghị tuổi trẻ ngành Y tế lần thứ XXIII">
+            <img src="images/nho/papers/ky-yeu-xxiii-tr193.webp" data-full="images/papers/ky-yeu-xxiii-tr193.jpg" width="1341" height="1902" loading="lazy" alt="Trang 193 kỷ yếu hội nghị tuổi trẻ ngành Y tế lần thứ XXIII">
           </button>
           <div class="paper-body">
           <div class="pub-top">
@@ -3392,7 +3394,7 @@ footer, footer * { color: var(--ink); }
           <p class="pub-note"><span lang="vi">Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII, Hải Phòng, 11 đến 13/11/2026 (kỷ yếu, trang 193) và Hội nghị tuổi trẻ Trường Đại học Y tế công cộng, Hà Nội, 01/07/2026.</span><span lang="en">23rd National Youth Science and Technology Conference of the Health Sector, Hai Phong, 11 to 13 November 2026 (proceedings, page 193) and HUPH Youth Conference, Hanoi, 1 July 2026.</span></p>
             <p><span lang="vi">Nghiên cứu thử nghiệm quy trình trí tuệ nhân tạo và thị giác máy tính để nhận diện bài tập phục hồi khớp vai bằng MediaPipe Pose. Phân tích gồm 8 video của 4 người bệnh với 45.446 khung hình. Tỷ lệ khung đạt là 71,2% ở bài Codman và 38,7% ở bài tập với gậy; sai số tuyệt đối trung bình tương ứng là 13,5° và 21,4°. Tương quan góc vai với tham chiếu kỹ thuật đạt r = 0,94, độ lệch trung bình +9,4°. Quy trình có giá trị thử nghiệm, chưa đủ cơ sở để suy rộng hoặc thay đánh giá chuyên môn.</span><span lang="en">This pilot study tested an AI and computer vision workflow for shoulder rehabilitation exercises using MediaPipe Pose, on 45,446 frames from eight videos of four patients. The share of frames labelled as passing was 71.2% for Codman and 38.7% for stick-assisted exercises, with mean absolute errors of 13.5° and 21.4°. Shoulder angles correlated with the technical reference at r = 0.94, with a mean bias of +9.4°. The workflow is feasible as a pilot but cannot be generalised or replace professional assessment.</span></p>
             <button class="zoom-btn paper-page paper-more" type="button" aria-label="Xem tóm tắt đề tài giải Nhất Trường Đại học Y tế công cộng" data-cap-vi="Tóm tắt đề tài phục hồi chức năng từ xa, 2026" data-cap-en="Abstract of the remote rehabilitation project, 2026">
-            <img src="images/papers/tom-tat-giai-nhat-phcn-2026.jpg" width="1318" height="1925" loading="lazy" alt="Tóm tắt nghiên cứu của đề tài phục hồi chức năng từ xa">
+            <img src="images/nho/papers/tom-tat-giai-nhat-phcn-2026.webp" data-full="images/papers/tom-tat-giai-nhat-phcn-2026.jpg" width="1318" height="1925" loading="lazy" alt="Tóm tắt nghiên cứu của đề tài phục hồi chức năng từ xa">
           </button>
           </details>
           </div>
@@ -3400,7 +3402,7 @@ footer, footer * { color: var(--ink); }
 
         <article class="group-item has-page">
           <button class="zoom-btn paper-page" type="button" aria-label="Xem trang 196 kỷ yếu hội nghị ngành Y tế 2026" data-cap-vi="Kỷ yếu Hội nghị tuổi trẻ ngành Y tế lần thứ XXIII, trang 196" data-cap-en="Proceedings of the 23rd national health sector youth conference, page 196">
-            <img src="images/papers/ky-yeu-xxiii-tr196.jpg" width="1341" height="1902" loading="lazy" alt="Trang 196 kỷ yếu hội nghị tuổi trẻ ngành Y tế lần thứ XXIII">
+            <img src="images/nho/papers/ky-yeu-xxiii-tr196.webp" data-full="images/papers/ky-yeu-xxiii-tr196.jpg" width="1341" height="1902" loading="lazy" alt="Trang 196 kỷ yếu hội nghị tuổi trẻ ngành Y tế lần thứ XXIII">
           </button>
           <div class="paper-body">
           <div class="pub-top">
@@ -3417,7 +3419,7 @@ footer, footer * { color: var(--ink); }
           <p class="pub-note"><span lang="vi">Đồ án tốt nghiệp, cùng Kim Mạnh Hưng (báo cáo viên hội nghị ngành Y tế). Cùng hai hội nghị trên, kỷ yếu ngành Y tế, trang 196.</span><span lang="en">Graduation project with Kim Manh Hung (presenter at the national conference). Same two conferences, national proceedings, page 196.</span></p>
             <p><span lang="vi">Nghiên cứu xây dựng mô hình xử lý tiếng Việt phân loại nội dung vaccine theo ba trục: sai lệch, lập trường và cảm xúc, từ dữ liệu công khai 01/2020 đến 03/2026. Trên tập kiểm thử (n = 186), PhoBERT-v2 đạt Macro-F1 trung bình cao nhất (0,6967), XLM-R tốt nhất ở trục sai lệch (0,7038), Gemma-4 4B tốt nhất ở trục cảm xúc (0,7700). Mức đồng thuận giữa mô hình ngôn ngữ lớn và nhãn tham chiếu ở trục sai lệch rất thấp (κ = 0,0525), nên chưa thể thay con người trong gán nhãn và kiểm chứng nội dung y khoa.</span><span lang="en">The study built Vietnamese NLP models that classify vaccine content on three axes, misinformation, stance and sentiment, using public data from January 2020 to March 2026. On the test set (n = 186), PhoBERT-v2 had the highest average macro-F1 (0.6967), XLM-R was best for misinformation (0.7038) and Gemma-4 4B for sentiment (0.7700). Agreement between LLM and reference labels on misinformation was very low (kappa = 0.0525), so LLMs cannot yet replace human reviewers.</span></p>
             <button class="zoom-btn paper-page paper-more" type="button" aria-label="Xem tóm tắt đề tài thông tin sai lệch về vaccine" data-cap-vi="Tóm tắt đề tài phát hiện thông tin sai lệch về vaccine, 2026" data-cap-en="Abstract of the vaccine misinformation project, 2026">
-            <img src="images/papers/tom-tat-vaccine-2026.jpg" width="1318" height="1925" loading="lazy" alt="Tóm tắt đề tài phát hiện thông tin sai lệch về vaccine">
+            <img src="images/nho/papers/tom-tat-vaccine-2026.webp" data-full="images/papers/tom-tat-vaccine-2026.jpg" width="1318" height="1925" loading="lazy" alt="Tóm tắt đề tài phát hiện thông tin sai lệch về vaccine">
           </button>
           </details>
           </div>
@@ -3606,7 +3608,7 @@ footer, footer * { color: var(--ink); }
       <div class="awards-top">
         <article class="card award-card">
           <button class="zoom-btn" type="button" aria-label="Phóng to ảnh nhận giải tại Hải Phòng" data-cap-vi="Đoàn Trường Đại học Y tế công cộng nhận giải tại Hội nghị tuổi trẻ ngành Y tế" data-cap-en="HUPH team receiving awards at the national health youth conference">
-            <img src="images/nhan-giai-hai-phong.jpg" width="1170" height="1110" loading="lazy" style="object-position:50% 58%" alt="Đoàn Trường Đại học Y tế công cộng nhận giải tại Hội nghị tuổi trẻ ngành Y tế">
+            <img src="images/nho/nhan-giai-hai-phong.webp" data-full="images/nhan-giai-hai-phong.jpg" width="1170" height="1110" loading="lazy" style="object-position:50% 58%" alt="Đoàn Trường Đại học Y tế công cộng nhận giải tại Hội nghị tuổi trẻ ngành Y tế">
           </button>
           <div class="award-body">
             <div>
@@ -3635,7 +3637,7 @@ footer, footer * { color: var(--ink); }
 
         <article class="card award-card">
           <button class="zoom-btn" type="button" aria-label="Phóng to ảnh nhận giải tại Trường Đại học Y tế công cộng" data-cap-vi="Quỳnh Phương nhận giải Nhất tại hội nghị Trường Đại học Y tế công cộng, 01/07/2026" data-cap-en="Receiving the First Prize at the HUPH conference, 1 July 2026">
-            <img src="images/nhan-giai-huph-2026.webp" width="2000" height="1333" loading="lazy" style="scale:1.4;transform-origin:46% 0" alt="Quỳnh Phương cầm giấy khen giải Nhất tại hội nghị Trường Đại học Y tế công cộng 2026">
+            <img src="images/nho/nhan-giai-huph-2026.webp" data-full="images/nhan-giai-huph-2026.webp" width="2000" height="1333" loading="lazy" style="scale:1.4;transform-origin:46% 0" alt="Quỳnh Phương cầm giấy khen giải Nhất tại hội nghị Trường Đại học Y tế công cộng 2026">
           </button>
           <div class="award-body">
             <div>
@@ -3666,7 +3668,7 @@ footer, footer * { color: var(--ink); }
       <div class="award-minis">
       <article class="card award-mini">
         <button class="zoom-btn" type="button" aria-label="Phóng to ảnh trao phần thưởng của Bộ Y tế tại lễ 20/11/2026" data-cap-vi="Trao phần thưởng cho nhóm sinh viên trên sân khấu lễ 20/11/2026 tại Trường Đại học Y tế công cộng" data-cap-en="Ministry of Health award ceremony at HUPH, 20 November 2026">
-          <img src="images/khen-thuong-2011.jpg" width="1800" height="1200" loading="lazy" style="object-position:50% 35%" alt="Trao phần thưởng cho nhóm sinh viên trên sân khấu lễ 20/11/2026 tại Trường Đại học Y tế công cộng">
+          <img src="images/nho/khen-thuong-2011.webp" data-full="images/khen-thuong-2011.jpg" width="1800" height="1200" loading="lazy" style="object-position:50% 35%" alt="Trao phần thưởng cho nhóm sinh viên trên sân khấu lễ 20/11/2026 tại Trường Đại học Y tế công cộng">
         </button>
         <div class="award-wide-body">
           <span class="badge badge-amber"><span lang="vi">Phần thưởng, 2026</span><span lang="en">Reward, 2026</span></span>
@@ -3682,7 +3684,7 @@ footer, footer * { color: var(--ink); }
       </article>
       <article class="card award-mini">
         <button class="zoom-btn" type="button" aria-label="Phóng to ảnh đội thi tại Harvard HSIL Hackathon 2026" data-cap-vi="Đội thi trên sân khấu Harvard HSIL Hackathon, Vietnam Hub, 04/2026" data-cap-en="The team on stage at the Harvard HSIL Hackathon, Vietnam Hub, April 2026">
-          <img src="images/hackathon-hsil.jpg" width="1000" height="572" loading="lazy" alt="Đội thi tại Harvard HSIL Hackathon 2026">
+          <img src="images/nho/hackathon-hsil.webp" data-full="images/hackathon-hsil.jpg" width="1000" height="572" loading="lazy" alt="Đội thi tại Harvard HSIL Hackathon 2026">
         </button>
         <div class="award-wide-body">
           <span class="badge badge-amber"><span lang="vi">Top 41 đội tại Vietnam Hub, 2026</span><span lang="en">Top 41 teams, Vietnam Hub, 2026</span></span>
@@ -3701,7 +3703,7 @@ footer, footer * { color: var(--ink); }
       </article>
       <article class="card award-mini">
         <button class="zoom-btn" type="button" aria-label="Phóng to ảnh team Hackathon NGY 2023" data-cap-vi="Team tại lễ trao chứng nhận NGƯỚC, Đại sứ quán Hoa Kỳ, Hà Nội, 2023" data-cap-en="The team at the NGUOC certificate ceremony, U.S. Embassy, Hanoi, 2023">
-          <img src="images/travel/nguoc-team.jpg" width="1365" height="910" loading="lazy" alt="Team Hackathon NGY 2023 cầm chứng nhận tại Đại sứ quán Hoa Kỳ">
+          <img src="images/nho/travel/nguoc-team.webp" data-full="images/travel/nguoc-team.jpg" width="1365" height="910" loading="lazy" alt="Team Hackathon NGY 2023 cầm chứng nhận tại Đại sứ quán Hoa Kỳ">
         </button>
         <div class="award-wide-body">
           <span class="badge badge-amber"><span lang="vi">Giải Ba theo nhóm, 2023</span><span lang="en">Third Prize, team, 2023</span></span>
@@ -3772,7 +3774,7 @@ footer, footer * { color: var(--ink); }
       <div class="award-minis two">
       <article class="card award-mini">
         <button class="zoom-btn" type="button" style="aspect-ratio:4/3" aria-label="Phóng to ảnh tình nguyện viên A80" data-cap-vi="Cùng các bạn tình nguyện viên A80 dịp Quốc khánh 2/9/2025" data-cap-en="With fellow A80 volunteers for National Day, 2 September 2025">
-          <img src="images/tinh-nguyen-a80.webp" width="960" height="959" loading="lazy" style="object-position:50% 60%" alt="Quỳnh Phương cùng các bạn tình nguyện viên A80">
+          <img src="images/nho/tinh-nguyen-a80.webp" data-full="images/tinh-nguyen-a80.webp" width="960" height="959" loading="lazy" style="object-position:50% 60%" alt="Quỳnh Phương cùng các bạn tình nguyện viên A80">
         </button>
         <div class="award-wide-body">
           <span class="badge badge-amber"><span lang="vi">Giấy khen, 2025</span><span lang="en">Commendation, 2025</span></span>
@@ -3782,7 +3784,7 @@ footer, footer * { color: var(--ink); }
       </article>
       <article class="card award-mini">
         <button class="zoom-btn" type="button" style="aspect-ratio:4/3" aria-label="Phóng to ảnh đội bóng rổ Junsport 2018" data-cap-vi="Đội bóng rổ nhận huy chương, Giải bóng rổ học viên Junsport, 22/07/2018" data-cap-en="The basketball team with their medals, Junsport student tournament, 22 July 2018">
-          <img src="images/bong-ro-junsport-2018.webp" width="960" height="720" loading="lazy" alt="Đội bóng rổ nhận huy chương tại Giải bóng rổ học viên Junsport 2018">
+          <img src="images/nho/bong-ro-junsport-2018.webp" data-full="images/bong-ro-junsport-2018.webp" width="960" height="720" loading="lazy" alt="Đội bóng rổ nhận huy chương tại Giải bóng rổ học viên Junsport 2018">
         </button>
         <div class="award-wide-body">
           <span class="badge badge-amber"><span lang="vi">Giải Nhì theo đội, 2018</span><span lang="en">Second Prize, team, 2018</span></span>
@@ -3807,7 +3809,7 @@ footer, footer * { color: var(--ink); }
       <div class="press-grid">
         <article class="card press-card">
           <button class="zoom-btn poster-fit" type="button" aria-label="Phóng to ảnh: Chia sẻ về các phiên SCOPH tại August Meeting 2026. Ảnh: NOHS / IFMSA Vietnam" data-cap-vi="Chia sẻ về các phiên SCOPH tại August Meeting 2026. Ảnh: NOHS / IFMSA Vietnam" data-cap-en="Reflections on the SCOPH sessions at August Meeting 2026. Image: NOHS / IFMSA Vietnam">
-            <img src="images/truyen-thong-nohs.webp" width="1003" height="1004" loading="lazy" alt="Chia sẻ về các phiên SCOPH tại August Meeting 2026. Ảnh: NOHS / IFMSA Vietnam">
+            <img src="images/nho/truyen-thong-nohs.webp" data-full="images/truyen-thong-nohs.webp" width="1003" height="1004" loading="lazy" alt="Chia sẻ về các phiên SCOPH tại August Meeting 2026. Ảnh: NOHS / IFMSA Vietnam">
           </button>
           <span class="fig-cap" style="margin-top:0"><span lang="vi">NOHS / IFMSA Vietnam, 15/08/2026</span><span lang="en">NOHS / IFMSA Vietnam, 15 August 2026</span></span>
           <h4><span lang="vi">Chia sẻ về IFMSA August Meeting 2026</span><span lang="en">Reflections on the IFMSA August Meeting 2026</span></h4>
@@ -3816,7 +3818,7 @@ footer, footer * { color: var(--ink); }
         </article>
         <article class="card press-card">
           <button class="zoom-btn" type="button" aria-label="Phóng to ảnh: Bài chia sẻ hành trình theo đuổi Khoa học dữ liệu. Ảnh: nhà trường" data-cap-vi="Bài chia sẻ hành trình theo đuổi Khoa học dữ liệu. Ảnh: nhà trường" data-cap-en="Feature on my path into Data Science. Image: HUPH">
-            <img src="images/truyen-thong-huph.webp" width="1368" height="881" loading="lazy" style="object-position:50% 50%" alt="Bài chia sẻ hành trình theo đuổi Khoa học dữ liệu. Ảnh: nhà trường">
+            <img src="images/nho/truyen-thong-huph.webp" data-full="images/truyen-thong-huph.webp" width="1368" height="881" loading="lazy" style="object-position:50% 50%" alt="Bài chia sẻ hành trình theo đuổi Khoa học dữ liệu. Ảnh: nhà trường">
           </button>
           <span class="fig-cap" style="margin-top:0"><span lang="vi">Trường Đại học Y tế công cộng, 08/07/2026</span><span lang="en">Hanoi University of Public Health, 8 July 2026</span></span>
           <h4><span lang="vi">Chia sẻ kinh nghiệm học tập: hành trình với ngành Khoa học dữ liệu</span><span lang="en">Student story: finding my way in Data Science</span></h4>
@@ -3825,7 +3827,7 @@ footer, footer * { color: var(--ink); }
         </article>
         <article class="card press-card">
           <button class="zoom-btn poster-fit" type="button" style="--fill:url(images/don-doan-uppsala-2025.webp)" aria-label="Phóng to ảnh: Đón đoàn sinh viên Đại học Uppsala tại thư viện trường. Ảnh: nhà trường" data-cap-vi="Đón đoàn sinh viên Đại học Uppsala, Thụy Điển, tại thư viện trường, 10/2025. Ảnh: nhà trường" data-cap-en="Hosting students from Uppsala University, Sweden, at the university library, October 2025. Photo: HUPH">
-            <img src="images/don-doan-uppsala-2025.webp" width="1394" height="767" loading="lazy" alt="Đón đoàn sinh viên Đại học Uppsala, Thụy Điển, tại thư viện trường. Ảnh: nhà trường">
+            <img src="images/nho/don-doan-uppsala-2025.webp" data-full="images/don-doan-uppsala-2025.webp" width="1394" height="767" loading="lazy" alt="Đón đoàn sinh viên Đại học Uppsala, Thụy Điển, tại thư viện trường. Ảnh: nhà trường">
           </button>
           <span class="fig-cap" style="margin-top:0"><span lang="vi">Trường Đại học Y tế công cộng, 27/10/2025</span><span lang="en">Hanoi University of Public Health, 27 October 2025</span></span>
           <h4><span lang="vi">Đón đoàn sinh viên Đại học Uppsala, Thụy Điển</span><span lang="en">Hosting students from Uppsala University, Sweden</span></h4>
@@ -3846,7 +3848,7 @@ footer, footer * { color: var(--ink); }
       <div class="edu-grid">
       <article class="card edu-feature">
         <button class="zoom-btn" type="button" aria-label="Phóng to ảnh Quỳnh Phương nhận bằng tốt nghiệp trên sân khấu Trường Đại học Y tế công cộng" data-cap-vi="Quỳnh Phương nhận bằng tốt nghiệp trên sân khấu Trường Đại học Y tế công cộng, 12/09/2026" data-cap-en="Receiving the Bachelor of Data Science degree at HUPH, 12 September 2026">
-          <img src="images/nhan-bang.jpg" width="2048" height="1366" loading="lazy" alt="Quỳnh Phương nhận bằng tốt nghiệp trên sân khấu Trường Đại học Y tế công cộng">
+          <img src="images/nho/nhan-bang.webp" data-full="images/nhan-bang.jpg" width="2048" height="1366" loading="lazy" alt="Quỳnh Phương nhận bằng tốt nghiệp trên sân khấu Trường Đại học Y tế công cộng">
         </button>
         <div class="edu-details">
           <div class="edu-item">
@@ -3861,7 +3863,7 @@ footer, footer * { color: var(--ink); }
       </article>
       <article class="card edu-feature">
         <button class="zoom-btn" type="button" aria-label="Phóng to ảnh lễ bế giảng AI Thực Chiến" data-cap-vi="Lễ bế giảng chương trình Đào tạo Nhân tài AI Thực Chiến, Vingroup và VinUniversity" data-cap-en="Closing ceremony of the AI in Action talent program, Vingroup and VinUniversity">
-          <img src="images/be-giang-ai-thuc-chien.webp" width="1600" height="1067" loading="lazy" alt="Quỳnh Phương cùng các học viên tại lễ bế giảng AI Thực Chiến">
+          <img src="images/nho/be-giang-ai-thuc-chien.webp" data-full="images/be-giang-ai-thuc-chien.webp" width="1600" height="1067" loading="lazy" alt="Quỳnh Phương cùng các học viên tại lễ bế giảng AI Thực Chiến">
         </button>
         <div class="edu-details">
           <div class="edu-item">
@@ -4042,7 +4044,7 @@ footer, footer * { color: var(--ink); }
         <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh cùng HEAL Lab ở Ecopark">
-              <img src="images/travel/ecopark-heal-lab.jpg" width="1276" height="956" loading="lazy" alt="Cùng HEAL Lab ở Ecopark, Hưng Yên, 5/12/2026">
+              <img src="images/nho/travel/ecopark-heal-lab.webp" data-full="images/travel/ecopark-heal-lab.jpg" width="1276" height="956" loading="lazy" alt="Cùng HEAL Lab ở Ecopark, Hưng Yên, 5/12/2026">
             </button>
             <figcaption class="fig-cap">
               <span lang="vi">Cùng HEAL Lab ở Ecopark, Hưng Yên, 5/12/2026</span>
@@ -4054,7 +4056,7 @@ footer, footer * { color: var(--ink); }
         <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh đoàn Trường Đại học Y tế công cộng trước Trường ĐH Y Dược Hải Phòng">
-              <img src="images/doan-huph-hai-phong-2026.jpg" width="1600" height="1200" loading="lazy" style="object-position:50% 45%" alt="Đoàn Trường Đại học Y tế công cộng trước Trường Đại học Y Dược Hải Phòng">
+              <img src="images/nho/doan-huph-hai-phong-2026.webp" data-full="images/doan-huph-hai-phong-2026.jpg" width="1600" height="1200" loading="lazy" style="object-position:50% 45%" alt="Đoàn Trường Đại học Y tế công cộng trước Trường Đại học Y Dược Hải Phòng">
             </button>
             <figcaption class="fig-cap">
               <span lang="vi">Đoàn Trường Đại học Y tế công cộng trước Trường Đại học Y Dược Hải Phòng, 11/2026. Ảnh: nhà trường</span>
@@ -4066,7 +4068,7 @@ footer, footer * { color: var(--ink); }
         <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh nhận bằng cử nhân cùng thầy hiệu trưởng">
-              <img src="images/nhan-bang-thay-hieu-truong.webp" width="1320" height="990" loading="lazy" alt="Nhận bằng cử nhân cùng thầy hiệu trưởng, 12/09/2026">
+              <img src="images/nho/nhan-bang-thay-hieu-truong.webp" data-full="images/nhan-bang-thay-hieu-truong.webp" width="1320" height="990" loading="lazy" alt="Nhận bằng cử nhân cùng thầy hiệu trưởng, 12/09/2026">
             </button>
             <figcaption class="fig-cap">
               <span lang="vi">Nhận bằng cử nhân cùng thầy hiệu trưởng, 12/09/2026</span>
@@ -4078,7 +4080,7 @@ footer, footer * { color: var(--ink); }
         <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh ngày tốt nghiệp cùng bạn bè">
-              <img src="images/tot-nghiep-ban-be.jpg" width="2048" height="1366" loading="lazy" style="object-position:50% 35%" alt="Ngày tốt nghiệp cùng bạn bè, 09/2026">
+              <img src="images/nho/tot-nghiep-ban-be.webp" data-full="images/tot-nghiep-ban-be.jpg" width="2048" height="1366" loading="lazy" style="object-position:50% 35%" alt="Ngày tốt nghiệp cùng bạn bè, 09/2026">
             </button>
             <figcaption class="fig-cap">
               <span lang="vi">Ngày tốt nghiệp cùng bạn bè, 09/2026</span>
@@ -4090,7 +4092,7 @@ footer, footer * { color: var(--ink); }
         <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh cùng nhóm nghiên cứu tại hội nghị Trường Đại học Y tế công cộng">
-              <img src="images/nhom-nckh.jpg" width="900" height="812" loading="lazy" style="object-position:50% 28%" alt="Cùng nhóm nghiên cứu tại hội nghị Trường Đại học Y tế công cộng, 07/2026">
+              <img src="images/nho/nhom-nckh.webp" data-full="images/nhom-nckh.jpg" width="900" height="812" loading="lazy" style="object-position:50% 28%" alt="Cùng nhóm nghiên cứu tại hội nghị Trường Đại học Y tế công cộng, 07/2026">
             </button>
             <figcaption class="fig-cap">
               <span lang="vi">Cùng nhóm nghiên cứu tại hội nghị Trường Đại học Y tế công cộng, 07/2026</span>
@@ -4102,7 +4104,7 @@ footer, footer * { color: var(--ink); }
         <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh: Chụp ảnh Tết cùng bạn bè, 01/2026">
-              <img src="images/ban-be-tet-2026.webp" width="1440" height="960" loading="lazy" alt="Chụp ảnh Tết cùng bạn bè, 01/2026">
+              <img src="images/nho/ban-be-tet-2026.webp" data-full="images/ban-be-tet-2026.webp" width="1440" height="960" loading="lazy" alt="Chụp ảnh Tết cùng bạn bè, 01/2026">
             </button>
             <figcaption class="fig-cap">
               <span lang="vi">Chụp ảnh Tết cùng bạn bè, 01/2026</span>
@@ -4114,7 +4116,7 @@ footer, footer * { color: var(--ink); }
         <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh: Cùng hội bạn, 01/2026">
-              <img src="images/nhom-ban.jpg" width="1000" height="640" loading="lazy" alt="Cùng hội bạn, 01/2026">
+              <img src="images/nho/nhom-ban.webp" data-full="images/nhom-ban.jpg" width="1000" height="640" loading="lazy" alt="Cùng hội bạn, 01/2026">
             </button>
             <figcaption class="fig-cap">
               <span lang="vi">Cùng hội bạn, 01/2026</span>
@@ -4126,7 +4128,7 @@ footer, footer * { color: var(--ink); }
         <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh thực tập tại Viện Vệ sinh Dịch tễ Trung ương">
-              <img src="images/thuc-tap-nihe.jpg" width="972" height="931" loading="lazy" alt="Trong thời gian thực tập tại Viện Vệ sinh Dịch tễ Trung ương, 11/2025">
+              <img src="images/nho/thuc-tap-nihe.webp" data-full="images/thuc-tap-nihe.jpg" width="972" height="931" loading="lazy" alt="Trong thời gian thực tập tại Viện Vệ sinh Dịch tễ Trung ương, 11/2025">
             </button>
             <figcaption class="fig-cap">
               <span lang="vi">Trong thời gian thực tập tại Viện Vệ sinh Dịch tễ Trung ương (NIHE), 11/2025</span>
@@ -4138,7 +4140,7 @@ footer, footer * { color: var(--ink); }
         <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh: Bữa tối cùng các chị em, 11/2025">
-              <img src="images/ban-be-bua-toi-2025.webp" width="1020" height="1020" loading="lazy" alt="Bữa tối cùng các chị em, 11/2025">
+              <img src="images/nho/ban-be-bua-toi-2025.webp" data-full="images/ban-be-bua-toi-2025.webp" width="1020" height="1020" loading="lazy" alt="Bữa tối cùng các chị em, 11/2025">
             </button>
             <figcaption class="fig-cap">
               <span lang="vi">Bữa tối cùng các chị em, 11/2025</span>
@@ -4150,7 +4152,7 @@ footer, footer * { color: var(--ink); }
         <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh buổi xét duyệt đề cương NCKH sinh viên">
-              <img src="images/xet-duyet-de-cuong.jpg" width="972" height="524" loading="lazy" style="object-position:50% 30%" alt="Buổi xét duyệt đề cương nghiên cứu khoa học sinh viên">
+              <img src="images/nho/xet-duyet-de-cuong.webp" data-full="images/xet-duyet-de-cuong.jpg" width="972" height="524" loading="lazy" style="object-position:50% 30%" alt="Buổi xét duyệt đề cương nghiên cứu khoa học sinh viên">
             </button>
             <figcaption class="fig-cap">
               <span lang="vi">Buổi xét duyệt đề cương nghiên cứu khoa học sinh viên</span>
@@ -4162,7 +4164,7 @@ footer, footer * { color: var(--ink); }
         <div class="gallery-item">
           <figure>
             <button class="zoom-btn" type="button" aria-label="Phóng to ảnh tập thể đoàn NGƯỚC tại Đại sứ quán Hoa Kỳ">
-              <img src="images/tap-the-nguoc.jpg" width="1000" height="620" loading="lazy" style="object-position:50% 35%" alt="Cả đoàn NGƯỚC nhận chứng nhận tại Đại sứ quán Hoa Kỳ, 2023">
+              <img src="images/nho/tap-the-nguoc.webp" data-full="images/tap-the-nguoc.jpg" width="1000" height="620" loading="lazy" style="object-position:50% 35%" alt="Cả đoàn NGƯỚC nhận chứng nhận tại Đại sứ quán Hoa Kỳ, 2023">
             </button>
             <figcaption class="fig-cap">
               <span lang="vi">Cả đoàn NGƯỚC nhận chứng nhận tại Đại sứ quán Hoa Kỳ, 2023</span>
@@ -4174,11 +4176,11 @@ footer, footer * { color: var(--ink); }
       <p class="ring-cap" id="ringCap" aria-live="off"></p>
       <div class="story-grid">
         <a class="card story-card" href="travel/">
-          <img src="images/travel/cat-ba-bien.jpg" width="1400" height="1400" loading="lazy" alt="">
+          <img src="images/nho/travel/cat-ba-bien.webp" data-full="images/travel/cat-ba-bien.jpg" width="1400" height="1400" loading="lazy" alt="">
           <span class="story-text"><b><span lang="vi">Nơi đã đến</span><span lang="en">Places I have been</span></b><span><span lang="vi">Bản đồ và ảnh các chuyến đi.</span><span lang="en">A map and photos of my trips.</span></span><span class="btn btn-secondary btn-sm"><span lang="vi">Mở bản đồ</span><span lang="en">Open the map</span></span></span>
         </a>
         <a class="card story-card" href="birthday/">
-          <img src="images/birthday/banh-kem.webp" width="640" height="960" loading="lazy" alt="">
+          <img src="images/nho/birthday/banh-kem.webp" data-full="images/birthday/banh-kem.webp" width="640" height="960" loading="lazy" alt="">
           <span class="story-text"><b><span lang="vi">Sinh nhật 12/09</span><span lang="en">Birthday, 12 September</span></b><span><span lang="vi">Ảnh và năm ngọn nến để thổi.</span><span lang="en">Photos and five candles to blow out.</span></span><span class="btn btn-secondary btn-sm"><span lang="vi">Vào thổi nến</span><span lang="en">Blow the candles</span></span></span>
         </a>
       </div>
@@ -4914,7 +4916,12 @@ footer, footer * { color: var(--ink); }
       if (!img) return;
       var caption = getCaption(btn, img);
       openMorph(img, btn, box, boxImg, 'morph-photo', function () {
+        /* Hiện bản nhỏ ngay, tải xong bản gốc thì thay vào, khung giữ nguyên cỡ */
+        var full = img.dataset.full, w = +img.getAttribute('width'), h = +img.getAttribute('height');
+        boxImg.style.width = full && w && h ? 'min(92vw, ' + w + 'px, ' + (78 * w / h).toFixed(2) + 'vh)' : '';
         boxImg.src = img.currentSrc || img.src;
+        boxImg.dataset.want = full || '';
+        if (full) { var pre = new Image(); pre.onload = function () { if (boxImg.dataset.want === full) boxImg.src = full; }; pre.src = full; }
         boxImg.alt = caption;
         boxCap.textContent = caption;
       });
@@ -5392,6 +5399,25 @@ footer, footer * { color: var(--ink); }
 })();
 </script>
 <script src="sky/sky.js?v=4"></script>
+<script id="anh-script">
+/* Trang mở xong thì tải dần ảnh phía dưới, để cuộn hay bấm tên mục là có ảnh ngay */
+(function () {
+  var net = navigator.connection || {};
+  function wake(img) { return new Promise(function (ok) { if (img.complete && img.naturalWidth) return ok(); img.onload = img.onerror = function () { ok(); }; img.loading = 'eager'; setTimeout(ok, 8000); }); }
+  /* Bấm hoặc rê vào tên mục: ảnh của phần đó được tải trước */
+  function first(e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'), sec = a && a.hash.length > 1 && document.getElementById(a.hash.slice(1));
+    if (sec) sec.querySelectorAll('img[loading="lazy"]').forEach(function (m) { m.loading = 'eager'; });
+  }
+  addEventListener('pointerover', first, { passive: true }); addEventListener('pointerdown', first, { passive: true }); addEventListener('focusin', first);
+  if (net.saveData || /2g/.test(net.effectiveType || '')) return;
+  addEventListener('load', function () {
+    var list = Array.prototype.slice.call(document.querySelectorAll('main img[loading="lazy"]'));
+    function next() { var m = list.shift(); if (m) wake(m).then(next); }
+    for (var k = 0; k < 4; k++) next();
+  });
+})();
+</script>
 <script id="zalo-script">
 document.getElementById('zaloBtn').addEventListener('click', function () {
   window.open('https://zalo.me/' + atob(this.dataset.z).split('').reverse().join(''), '_blank', 'noopener');

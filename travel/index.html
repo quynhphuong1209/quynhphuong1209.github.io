@@ -416,10 +416,12 @@ var STOPS = [
     t.ready.catch(no); t.updateCallbackDone.catch(no);
     t.finished.catch(no).then(function () { clearTimeout(stop); if (done && mine === turn) done(); });
   }
+  /* Bản nhỏ cho danh sách và bản đồ; ảnh lớn lấy bản gốc */
+  function mini(f) { return '../images/nho/' + f.replace(/\.\w+$/, '.webp'); }
   var box = $('box'), big = box.querySelector('img'), album = [], thumbs = [], at = 0;
   function show(i) {
     at = (i + album.length) % album.length; var h = album[at];
-    big.src = '../images/' + h[0]; big.width = h[1]; big.height = h[2]; big.alt = root.lang === 'en' ? h[4] : h[3];
+    big.src = '../images/' + h[0]; big.style.background = 'url(' + mini(h[0]) + ') center / 100% 100%'; big.style.width = 'min(94vw, ' + h[1] + 'px, ' + (78 * h[1] / h[2]).toFixed(2) + 'vh)'; big.style.aspectRatio = h[1] + '/' + h[2]; big.width = h[1]; big.height = h[2]; big.alt = root.lang === 'en' ? h[4] : h[3];
     box.querySelector('p').innerHTML = both(h[3], h[4]) + ' <span class="count">' + (at + 1) + '/' + album.length + '</span>';
     box.classList.toggle('single', album.length < 2);
   }
@@ -467,7 +469,7 @@ var STOPS = [
     j = j || 0; if (seen === p.id && shot === j) return; seen = p.id; shot = j;
     var k = STOPS.indexOf(p), d = blob(k), g = PLACES[p.place], x = X(g.lon), y = Y(g.lat), up = $('lens' + front), back = $('lens' + (front === 'A' ? 'B' : 'A'));
     ['lensBlob', 'lensRing'].forEach(function (i) { $(i).setAttribute('d', d); $(i).style.setProperty('d', 'path("' + d + '")'); });
-    back.setAttribute('href', '../images/' + p.shots[j][0]); back.style.opacity = 1; up.style.opacity = 0; front = front === 'A' ? 'B' : 'A';
+    back.setAttribute('href', mini(p.shots[j][0])); back.style.opacity = 1; up.style.opacity = 0; front = front === 'A' ? 'B' : 'A';
     var ex = 302 - 44, ey = 98 + Math.max(-26, Math.min(34, (y - 98) * .3));
     $('tether').setAttribute('d', 'M' + (x + 6) + ' ' + y + 'C' + (x + 40) + ' ' + y + ' ' + (ex - 40) + ' ' + ey + ' ' + ex + ' ' + ey);
     var nm = root.lang === 'en' ? 'en' : 'vi'; $('lensName').textContent = p[nm].length > 24 ? PLACES[p.place][nm] : p[nm]; $('lensTime').textContent = p.time;
@@ -489,10 +491,10 @@ var STOPS = [
     var all = [], k = 0; STOPS.forEach(function (s) { if (s.place === id) s.shots.forEach(function (h, j) { all.push([s, j]); }); });
     lens(all[0][0], all[0][1]);
     if (calm || all.length < 2) return;
-    var next = new Image(); next.src = '../images/' + all[1][0].shots[all[1][1]][0];
+    var next = new Image(); next.src = mini(all[1][0].shots[all[1][1]][0]);
     timer = setInterval(function () {
       k = (k + 1) % all.length; lens(all[k][0], all[k][1]);
-      var n = all[(k + 1) % all.length]; next = new Image(); next.src = '../images/' + n[0].shots[n[1]][0];
+      var n = all[(k + 1) % all.length]; next = new Image(); next.src = mini(n[0].shots[n[1]][0]);
     }, 1700);
   }
   function near(e, reach) {
@@ -535,7 +537,7 @@ var STOPS = [
       var row = document.createElement('div'); row.className = 'row';
       r.forEach(function (i) {
         var h = p.shots[i], b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--r', (h[1] / h[2]).toFixed(4));
-        b.innerHTML = '<img loading="lazy" decoding="async" src="../images/' + h[0] + '" width="' + h[1] + '" height="' + h[2] + '">';
+        b.innerHTML = '<img loading="lazy" decoding="async" src="' + mini(h[0]) + '" width="' + h[1] + '" height="' + h[2] + '">';
         b.firstChild.alt = h[3];
         b.addEventListener('click', function () { openBox(p.shots, s.querySelectorAll('.shots img'), i); });
         row.appendChild(b);
